@@ -1,0 +1,177 @@
+/// Modular exponentiation for RSA and Diffie-Hellman. `std.bigint` has no `modpow`, and dividing
+/// after every step would be slow, so this is Montgomery multiplication over 64-bit limbs.
+namespace hemogram.crypto
+
+/// An odd modulus together with what Montgomery reduction needs to know about it.
+struct Mont {
+    /// Little-endian limbs.
+    n: Vec<u64>
+    /// `-n^-1 mod 2^64`.
+    n0: u64
+    /// `R^2 mod n`, where `R = 2^(64 * limbs)`.
+    rr: Vec<u64>
+}
+
+priv fn limbs_from_be(bytes: [u8], count: u64) -> Vec<u64> {
+    let v: Vec<u64> = Vec.filled(count, 0)
+    for i in 0..bytes.len() {
+        let pos = bytes.len() - 1 - i
+        if i / 8 < count { v[i / 8] |= bytes[pos].to_u64() << ((i % 8) * 8) }
+    }
+    v
+}
+
+priv fn limbs_to_be(v: [u64]) -> Vec<u8> {
+    let out: Vec<u8> = Vec.zeroed_u8(v.len() * 8)
+    for i in 0..out.len() {
+        out[out.len() - 1 - i] = (v[i / 8] >> ((i % 8) * 8)).to_u8()
+    }
+    out
+}
+
+/// `x -= n` when `carry` is set or `x >= n`, touching memory the same way in both cases.
+priv fn reduce_once(mut x: [u64], carry: u64, n: [u64]) {
+    let borrow: u64 = 0
+    for i in 0..n.len() {
+        let d = x[i].wrapping_sub(n[i])
+        let r = d.wrapping_sub(borrow)
+        borrow = std.crypto.ct_borrow_u64(x[i], n[i], d) | std.crypto.ct_borrow_u64(d, borrow, r)
+    }
+    // Subtract exactly when the comparison above did not underflow, or a bit fell off the top.
+    let mask = std.crypto.ct_mask_u64(carry | (borrow ^ 1))
+    borrow = 0
+    for i in 0..n.len() {
+        let m = n[i] & mask
+        let d = x[i].wrapping_sub(m)
+        let r = d.wrapping_sub(borrow)
+        borrow = std.crypto.ct_borrow_u64(x[i], m, d) | std.crypto.ct_borrow_u64(d, borrow, r)
+        x[i] = r
+    }
+}
+
+priv fn Mont.new(modulus: [u8]) -> Mont requires modulus.len() > 0 && modulus[modulus.len() - 1] & 1 == 1 {
+    let count = (modulus.len() + 7) / 8
+    let n = limbs_from_be(modulus, count)
+    // Newton's iteration doubles the number of correct low bits each round.
+    let inv: u64 = 1
+    for _ in 0..6 { inv = inv.wrapping_mul(2u64.wrapping_sub(n[0].wrapping_mul(inv))) }
+    // Start at 1 and double 2 * 64 * limbs times.
+    let rr: Vec<u64> = Vec.filled(count, 0)
+    rr[0] = 1
+    for _ in 0..(count * 128) {
+        let carry: u64 = 0
+        for i in 0..count {
+            let w = rr[i]
+            rr[i] = (w << 1) | carry
+            carry = w >> 63
+        }
+        reduce_once(mut rr, carry, n)
+    }
+    Mont { n, n0: 0u64.wrapping_sub(inv), rr }
+}
+
+/// `out = a * b / R mod n`. `t` is scratch of `limbs + 2` words.
+priv fn Mont.mul(m: Mont, a: [u64], b: [u64], mut t: [u64], mut out: [u64]) {
+    let k = m.n.len()
+    let n: [u64] = m.n.view_of()
+    for i in 0..(k + 2) { t[i] = 0 }
+    for i in 0..k {
+        let bi = b[i]
+        let carry: u64 = 0
+        for j in 0..k {
+            let p = std.u64.mul_wide(a[j], bi)
+            let lo = p.lo.wrapping_add(t[j])
+            let hi = p.hi.wrapping_add(std.crypto.ct_carry_u64(p.lo, t[j], lo))
+            let sum = lo.wrapping_add(carry)
+            carry = hi.wrapping_add(std.crypto.ct_carry_u64(lo, carry, sum))
+            t[j] = sum
+        }
+        let top = t[k].wrapping_add(carry)
+        t[k + 1] = std.crypto.ct_carry_u64(t[k], carry, top)
+        t[k] = top
+
+        let q = t[0].wrapping_mul(m.n0)
+        let first = std.u64.mul_wide(q, n[0])
+        let low = first.lo.wrapping_add(t[0])
+        carry = first.hi.wrapping_add(std.crypto.ct_carry_u64(first.lo, t[0], low))
+        for j in 1..k {
+            let p = std.u64.mul_wide(q, n[j])
+            let lo = p.lo.wrapping_add(t[j])
+            let hi = p.hi.wrapping_add(std.crypto.ct_carry_u64(p.lo, t[j], lo))
+            let sum = lo.wrapping_add(carry)
+            carry = hi.wrapping_add(std.crypto.ct_carry_u64(lo, carry, sum))
+            t[j - 1] = sum
+        }
+        let up = t[k].wrapping_add(carry)
+        t[k - 1] = up
+        t[k] = t[k + 1].wrapping_add(std.crypto.ct_carry_u64(t[k], carry, up))
+    }
+    for i in 0..k { out[i] = t[i] }
+    reduce_once(mut out, t[k], n)
+}
+
+/// `base^exp mod modulus`. All numbers are big-endian; `modulus` must be odd and `base` no longer
+/// than it. The answer is padded to the modulus's length, rounded up to 8 bytes.
+///
+/// Every exponent digit does the same work, and the power table is read in full each time.
+pub fn modpow(base: [u8], exp: [u8], modulus: [u8]) -> Vec<u8> {
+    let m = Mont.new(modulus)
+    let k = m.n.len()
+    let t: Vec<u64> = Vec.filled(k + 2, 0)
+    let one: Vec<u64> = Vec.filled(k, 0)
+    one[0] = 1
+
+    // powers[i * k ..][.. k] is base^i in Montgomery form.
+    let powers: Vec<u64> = Vec.filled(16 * k, 0)
+    let cur: Vec<u64> = Vec.filled(k, 0)
+    let next: Vec<u64> = Vec.filled(k, 0)
+    let b: Vec<u64> = Vec.filled(k, 0)
+    m.mul(m.rr, one, mut t, mut cur)
+    m.mul(limbs_from_be(base, k), m.rr, mut t, mut b)
+    let acc = cur.clone()
+    for i in 0..16 {
+        for j in 0..k { powers[i * k + j] = cur[j] }
+        m.mul(cur, b, mut t, mut next)
+        std.mem.swap(mut cur, mut next)
+    }
+
+    let pick: Vec<u64> = Vec.filled(k, 0)
+    for i in 0..(exp.len() * 2) {
+        for _ in 0..4 {
+            m.mul(acc, acc, mut t, mut next)
+            std.mem.swap(mut acc, mut next)
+        }
+        let byte = exp[i / 2].to_u64()
+        let digit = if i % 2 == 0 { byte >> 4 } else { byte & 15 }
+        for j in 0..k { pick[j] = 0 }
+        for row in 0..16 {
+            let mask = std.crypto.ct_mask_u64(std.crypto.ct_is_zero_u64(row ^ digit))
+            for j in 0..k { pick[j] |= powers[row * k + j] & mask }
+        }
+        m.mul(acc, pick, mut t, mut next)
+        std.mem.swap(mut acc, mut next)
+    }
+    m.mul(acc, one, mut t, mut next)
+    limbs_to_be(next)
+}
+
+/// Big-endian bytes as a `BigInt`, for the odd sum or remainder that is not a power.
+pub fn big_from_be(bytes: [u8]) -> std.bigint.BigInt {
+    std.bigint.BigInt.parse_radix(std.enc.hex_str(bytes), 16) ?? std.bigint.BigInt.zero()
+}
+
+/// `x` as big-endian bytes, left-padded with zeros to at least `width`.
+pub fn big_to_be(x: std.bigint.BigInt, width: u64) -> Vec<u8> {
+    let digits = x.to_str_radix(16)
+    let hex = if digits.len() % 2 == 1 { "0$digits" } else { digits }
+    let raw = std.enc.hex_decode_vec(hex) ?? []
+    pad_left(raw, width)
+}
+
+/// `bytes` with zeros in front until it is `width` long.
+pub fn pad_left(bytes: [u8], width: u64) -> Vec<u8> {
+    let out: Vec<u8> = []
+    for _ in bytes.len()..std.num.max(width, bytes.len()) { out.push(0) }
+    out.push_bytes(bytes)
+    out
+}

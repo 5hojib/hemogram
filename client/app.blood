@@ -1,0 +1,293 @@
+/// The high-level API. A script:
+///
+///     let app = hemogram.start("my_account")?
+///     defer app.stop()
+///     app.reply(app.send_message("me", "hi")?, "hi yourself")?
+///
+/// A bot is a layer for [[Handlers]] given to [[run]].
+namespace hemogram
+
+/// What a program using hemogram needs from the system.
+pub bundle Online = {
+    std.sys.Net, std.sys.Poll, std.sys.Clock, std.sys.Random, std.sys.Fs, std.sys.Env, std.sys.Stdio, std.sys.Tty
+}
+
+/// What a bot does when something happens. Implement the ones you want:
+///
+///     layer Echo: hemogram.Handlers needs { hemogram.Online } {
+///         fn on_message(mut app: hemogram.Client, m: hemogram.Message) fails { hemogram.Error } {
+///             app.reply(m, m.text)?
+///         }
+///     }
+///
+/// A failure is printed and the bot carries on.
+pub service Handlers {
+    fn on_message(mut app: Client, m: Message) fails { Error } { }
+    fn on_edited(mut app: Client, m: Message) fails { Error } { }
+    fn on_callback(mut app: Client, q: Callback) fails { Error } { }
+    fn on_deleted(mut app: Client, chat: i64, ids: Vec<i32>) fails { Error } { }
+    /// Everything else.
+    fn on_update(mut app: Client, u: tl.enums.Update) fails { Error } { }
+}
+
+/// Connects and signs in, keeping the session in `<name>.session`.
+///
+/// What `options` leaves out comes from `TG_API_ID`, `TG_API_HASH` and `TG_BOT_TOKEN`. Without a
+/// bot token, the first run asks for a phone number and code on the terminal.
+pub fn start(name: str, options: Options = Options {}) -> Client needs { Online } fails { Error } {
+    let o = options.clone()
+    if o.api_id == 0 { o.api_id = std.num.parse_i32(std.sys.Env.var("TG_API_ID") ?? "") ?? 0 }
+    if o.api_hash.is_empty() { o.api_hash = std.sys.Env.var("TG_API_HASH") ?? "" }
+    if o.bot_token.is_empty() { o.bot_token = std.sys.Env.var("TG_BOT_TOKEN") ?? "" }
+    if o.api_id == 0 || o.api_hash.is_empty() {
+        fail Error.Config { what: "set api_id and api_hash, or TG_API_ID and TG_API_HASH; get them at https://my.telegram.org" }
+    }
+    let path = "$name.session"
+    let c = Client.connect(o, Login.load(path)?)?
+    c.path = path
+    let ready = try c.enter()
+    match ready {
+        .Ok(_) => c
+        .Err(e) => {
+            c.close()
+            fail e.clone()
+        }
+    }
+}
+
+priv fn Client.enter(mut c: Client) needs { Online } fails { Error } {
+    if c.login.user_id == 0 {
+        if c.options.bot_token.is_empty() {
+            c.sign_in_on_terminal()?
+        } else {
+            let token = c.options.bot_token.clone()
+            let _ = c.sign_in_bot(token)?
+        }
+        c.save()?
+    }
+    c.me = c.get_me()?
+}
+
+/// Prints a question and reads the answer. `typed` holds what was read beyond it.
+priv fn ask(question: str, mut typed: std.bytes.Bytes) -> str from {} needs { std.sys.Stdio } fails { Error } {
+    let _ = try std.sys.Stdio.write_out(question)
+    while true {
+        let text = std.text.from_utf8_lossy(typed)
+        let end = text.find("\n") ?? text.len()
+        if end < text.len() {
+            typed.consume(end + 1)
+            return text[0..end].trim().clone()
+        }
+        let n = std.sys.Stdio.read_in(mut typed) ?? 0
+        if n == 0 { fail Error.Config { what: "sign-in needs a terminal or a bot token" } }
+    }
+    ""
+}
+
+priv fn Client.sign_in_on_terminal(mut c: Client) needs { Online } fails { Error } {
+    let typed = std.bytes.Bytes.new()
+    let phone = ask("Phone number: ", mut typed)?
+    let hash = c.send_code(phone)?
+    let code = ask("Code: ", mut typed)?
+    let step = c.sign_in(phone, hash, code)?
+    if step is .PasswordNeeded(hint) {
+        let secret = std.sys.Tty.prompt_no_echo("Password (hint: $hint): ", 256) ?? { fail Error.Config { what: "cannot read a password here" } }
+        let password = std.text.from_utf8_lossy(secret)
+        step = c.check_password(password)?
+    }
+    if step is .NotRegistered { fail Error.Config { what: "that number has no Telegram account" } }
+}
+
+/// Saves the session and disconnects.
+pub fn Client.stop(move c: Client) needs { Online } {
+    try { c.save()? } catch { e => std.sys.Stdio.eprintln("hemogram: session not saved: ${e.describe()}") }
+    c.close()
+}
+
+/// Writes the session file now. [[start]], [[Client.stop]] and the event loop do this for you.
+pub fn Client.save(mut c: Client) needs { std.sys.Fs, std.sys.Clock } fails { Error } {
+    if c.path.is_empty() { return }
+    c.login().save(c.path)?
+    c.peers.dirty = false
+    c.saved_ns = std.sys.Clock.now()
+}
+
+/// Runs a bot until it is killed or its session is revoked. Returns an exit code for `main`.
+pub fn run(name: str, options: Options = Options {}) -> u8 needs { Online, Handlers } {
+    try {
+        let app = start(name, options)?
+        defer app.stop()
+        std.sys.Stdio.eprintln("hemogram: running as ${app.me.full_name()} (${app.me.id})")
+        while true {
+            let event = app.next_event()?
+            try { dispatch(mut app, event)? } catch { e => std.sys.Stdio.eprintln("hemogram: handler failed: ${e.describe()}") }
+        }
+        0
+    } catch {
+        e => {
+            std.sys.Stdio.eprintln("hemogram: ${e.describe()}")
+            1
+        }
+    }
+}
+
+priv fn dispatch(mut app: Client, event: Event) needs { Handlers } fails { Error } {
+    match event {
+        .Message(m) => Handlers.on_message(mut app, m)?
+        .Edited(m) => Handlers.on_edited(mut app, m)?
+        .Callback(q) => Handlers.on_callback(mut app, q)?
+        .Deleted { chat, ids } => Handlers.on_deleted(mut app, chat, ids)?
+        .Other(u) => Handlers.on_update(mut app, u)?
+    }
+}
+
+const SAVE_EVERY_NS: u64 = 60_000_000_000
+
+/// Waits for the next thing to happen, reconnecting as often as it takes. Fails only when waiting
+/// longer cannot help, such as when the session was revoked.
+pub fn Client.next_event(mut c: Client) -> Event from {} needs { Online } fails { Error } {
+    let pause: i64 = 1
+    while c.events.len() == 0 {
+        if c.peers.dirty && std.sys.Clock.now() - c.saved_ns > SAVE_EVERY_NS { c.save()? }
+        let got = try c.next_update(60)
+        match got {
+            .Ok(u) => {
+                pause = 1
+                if u is .Some(updates) { c.events = c.peers.events(updates) }
+            }
+            .Err(e) => {
+                if !e.is_temporary() { fail e.clone() }
+                std.sys.Clock.sleep(std.time.seconds(pause))
+                pause = std.num.min(pause * 2, 60)
+            }
+        }
+    }
+    c.events.remove(0) ?? Event.Deleted { chat: 0, ids: [] }
+}
+
+/// Waits for the next new message, dropping other events.
+pub fn Client.next_message(mut c: Client) -> Message from {} needs { Online } fails { Error } {
+    while true {
+        let event = c.next_event()?
+        if event is .Message(m) { return m.clone() }
+    }
+    fail Error.Closed { code: 0 }
+}
+
+/// The account that is signed in.
+pub fn Client.get_me(mut c: Client) -> User from {} needs { Network } fails { Error } {
+    let users = tl.fns.users.GetUsers { id: [.Self_] }.send(mut c)?
+    c.peers.learn_users(users)
+    if users.len() > 0 && users[0] is .User(u) { return friendly_user(u) }
+    fail Error.Protocol { what: "the server does not know who we are" }
+}
+
+/// Looks up anyone a message can be sent to.
+pub fn Client.resolve<T: ToChat>(mut c: Client, to: T) -> tl.enums.InputPeer from {} needs { Network } fails { Error } {
+    match to.target() {
+        .Peer(p) => p.clone()
+        .Id(id) => c.resolve_id(id)?
+        .Name(name) => c.resolve_name(name)?
+    }
+}
+
+priv fn Client.resolve_id(c: Client, id: i64) -> tl.enums.InputPeer from {} fails { Error } {
+    if id == c.login.user_id { return .Self_ }
+    if c.peers.input(id) is .Some(p) { return p.clone() }
+    // Bots may leave the hash out for anyone who has talked to them.
+    if c.login.bot { return input_with(id, 0) }
+    fail Error.UnknownPeer { who: "$id" }
+}
+
+priv fn Client.resolve_name(mut c: Client, name: str) -> tl.enums.InputPeer from {} needs { Network } fails { Error } {
+    if name == "me" || name == "self" { return .Self_ }
+    let username = std.text.ascii_lower_str(name.replace("https://t.me/", "").replace("@", ""))
+    if c.peers.names.lookup(username) is .Some(id) { return c.resolve_id(id)? }
+    let .ResolvedPeer(r) = tl.fns.contacts.ResolveUsername { username: username.clone() }.send(mut c)?
+    c.peers.learn_users(r.users)
+    c.peers.learn_chats(r.chats)
+    c.resolve_id(marked_id(r.peer))?
+}
+
+/// Sends text to an id, `"me"`, `"@username"`, or the chat of a message:
+/// `app.send_message("me", "hi", silent: true)?`.
+pub fn Client.send_message<T: ToChat>(mut c: Client, to: T, text: str, extras: Extras = Extras {}) -> Message from {} needs { Network } fails { Error } {
+    let peer = c.resolve(to)?
+    c.post_message(peer, text, extras)?
+}
+
+priv fn Client.post_message(mut c: Client, peer: tl.enums.InputPeer, text: str, extras: Extras) -> Message from {} needs { Network } fails { Error } {
+    let reply: Option<tl.enums.InputReplyTo> = .None
+    if extras.reply_to != 0 { reply = .Some(.Message(tl.types.InputReplyToMessage { reply_to_msg_id: extras.reply_to })) }
+    let sent = tl.fns.messages.SendMessage {
+        peer: peer.clone(),
+        message: text.clone(),
+        random_id: random_id()?,
+        reply_to: reply,
+        silent: extras.silent,
+        no_webpage: extras.no_preview,
+        reply_markup: extras.markup(),
+    }.send(mut c)?
+    c.sent_message(sent, peer, text)?
+}
+
+priv fn random_id() -> i64 needs { std.sys.Random } fails { Error } { std.bytes.load_u64_le(random_bytes(8)?, 0).to_i64() }
+
+/// The message in the answer to a request that made or changed one.
+priv fn Client.sent_message(mut c: Client, answer: tl.enums.Updates, peer: tl.enums.InputPeer, text: str) -> Message from {} fails { Error } {
+    if answer is .UpdateShortSentMessage(s) {
+        let to: tl.enums.Peer = match peer {
+            .User(x) => .User(tl.types.PeerUser { user_id: x.user_id })
+            .Chat(x) => .Chat(tl.types.PeerChat { chat_id: x.chat_id })
+            .Channel(x) => .Channel(tl.types.PeerChannel { channel_id: x.channel_id })
+            _ => .User(tl.types.PeerUser { user_id: c.login.user_id })
+        }
+        return c.peers.message(tl.types.Message {
+            id: s.id, out: true, date: s.date, peer_id: to, message: text.clone(), media: s.media.clone(), entities: s.entities.clone(),
+        })
+    }
+    for e in c.peers.events(answer) {
+        if e is .Message(m) { return m.clone() }
+        if e is .Edited(m) { return m.clone() }
+    }
+    fail Error.Protocol { what: "the server did not say what it sent" }
+}
+
+/// Answers a message in its chat, quoting it. Returns nothing so it can end a handler; to keep the
+/// new message, use `app.send_message(m, text, reply_to: m.id)`.
+pub fn Client.reply(mut c: Client, m: Message, text: str, extras: Extras = Extras {}) needs { Network } fails { Error } {
+    let x = extras.clone()
+    if x.reply_to == 0 { x.reply_to = m.id }
+    let peer = c.resolve_id(m.chat.id)?
+    let _ = c.post_message(peer, text, x)?
+}
+
+/// Replaces the text and buttons of a message this account sent.
+pub fn Client.edit(mut c: Client, m: Message, text: str, extras: Extras = Extras {}) needs { Network } fails { Error } {
+    let peer = c.resolve_id(m.chat.id)?
+    let _ = tl.fns.messages.EditMessage {
+        peer, id: m.id, message: .Some(text.clone()), no_webpage: extras.no_preview, reply_markup: extras.markup(),
+    }.send(mut c)?
+}
+
+/// Deletes a message for everyone.
+pub fn Client.delete(mut c: Client, m: Message) needs { Network } fails { Error } {
+    if c.resolve_id(m.chat.id)? is .Channel(x) {
+        let channel: tl.enums.InputChannel = .InputChannel(tl.types.InputChannel { channel_id: x.channel_id, access_hash: x.access_hash })
+        let _ = tl.fns.channels.DeleteMessages { channel, id: [m.id] }.send(mut c)?
+    } else {
+        let _ = tl.fns.messages.DeleteMessages { revoke: true, id: [m.id] }.send(mut c)?
+    }
+}
+
+pub fn Client.forward<T: ToChat>(mut c: Client, m: Message, to: T) needs { Network } fails { Error } {
+    let from_peer = c.resolve_id(m.chat.id)?
+    let to_peer = c.resolve(to)?
+    let _ = tl.fns.messages.ForwardMessages { from_peer, id: [m.id], random_id: [random_id()?], to_peer }.send(mut c)?
+}
+
+/// Stops the spinner on a pressed button, optionally showing `text`, as a dialog if `alert`.
+pub fn Client.answer(mut c: Client, q: Callback, text: str = "", alert: bool = false) needs { Network } fails { Error } {
+    let message: Option<str> = if text.is_empty() { .None } else { .Some(text.clone()) }
+    let _ = tl.fns.messages.SetBotCallbackAnswer { query_id: q.id, message, alert, cache_time: 0 }.send(mut c)?
+}

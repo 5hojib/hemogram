@@ -1,0 +1,74 @@
+namespace tl
+
+priv fn round_trip(s: [u8]) -> bool fails { Bad } {
+    let out = std.bytes.Bytes.new()
+    put_bytes(mut out, s)
+    let r = Reader.new(out)
+    let back = r.bytes()?
+    out.len() % 4 == 0 && r.remaining() == 0 && std.bytes.eq(back, s)
+}
+
+test "byte strings of every awkward length survive" {
+    for n in [0u64, 1, 2, 3, 4, 252, 253, 254, 255, 256, 257, 70000] {
+        let s: Vec<u8> = Vec.filled(n, 7)
+        assert round_trip(s)?
+    }
+}
+
+test "optional fields travel in the flags" {
+    let m = tl.fns.messages.SendMessage {
+        peer: .Self_,
+        message: "hi",
+        random_id: -5,
+        silent: true,
+        reply_to: .Some(.Message(tl.types.InputReplyToMessage { reply_to_msg_id: 9 })),
+    }
+    let out = std.bytes.Bytes.new()
+    m.write(mut out)
+    let r = Reader.new(out)
+    let _ = r.u32()?
+    assert r.u32()? == (1 << 5) | 1
+}
+
+test "a message with nested and lazy parts round-trips" {
+    let media = tl.enums.MessageMedia.Dice(tl.types.MessageMediaDice { value: 6, emoticon: "die" })
+    let m = tl.types.Message {
+        id: 42,
+        peer_id: .User(tl.types.PeerUser { user_id: 1 << 40 }),
+        date: 1700000000,
+        message: "ol\u{e1}",
+        out: true,
+        media: .Some(media.to_raw()),
+        entities: .Some([.Bold(tl.types.MessageEntityBold { offset: 0, length: 3 })]),
+    }
+    let out = std.bytes.Bytes.new()
+    tl.enums.Message.Message(m).write(mut out)
+    let r = Reader.new(out)
+    let back = tl.enums.Message.read(mut r)?
+    assert r.remaining() == 0
+    let .Message(b) = back else { return }
+    assert b.id == 42 && b.out && !b.silent && b.message == "ol\u{e1}" && b.reply_to is .None
+    assert b.peer_id is .User(u) && u.user_id == 1 << 40
+    assert b.entities is .Some(es) && es.len() == 1 && es[0] is .Bold(e) && e.length == 3
+    let raw = b.media ?? Raw { data: [] }
+    assert tl.enums.MessageMedia.from_raw(raw)? is .Dice(d) && d.value == 6
+}
+
+test "bad data fails instead of trapping" {
+    let r = Reader.new([1u8, 2, 3])
+    assert (try r.u32()) is .Err
+    let unknown = Reader.new([1u8, 2, 3, 4])
+    assert (try tl.enums.Peer.read(mut unknown)) is .Err(e) && e.id == 0x04030201
+    // A vector claiming four billion elements.
+    let huge = Reader.new([0x15u8, 0xc4, 0xb5, 0x1c, 255, 255, 255, 255])
+    assert (try huge.vec_len()) is .Err
+}
+
+test "random bytes never trap the update decoder" (seed: u64, mut t: std.Tape) {
+    let out = std.bytes.Bytes.new()
+    out.push_u32_le(0x74ae4240)
+    for _ in 0..t.pick(200) { out.push_byte(t.draw<u8>()) }
+    let r = Reader.new(out)
+    let _ = try tl.enums.Updates.read(mut r)
+    assert r.pos() <= out.len()
+}

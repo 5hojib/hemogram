@@ -1,0 +1,85 @@
+namespace hemogram
+
+priv fn sample() -> Login {
+    Login { dc: 4, test_servers: false, key: [i.to_u8() for i in 0..256], salt: -9, time_offset: 3, user_id: 1 << 40, bot: true, peers: [(5, 99), (-1000000000007, -3)] }
+}
+
+test "a login survives the disk" {
+    provide { std.sys.MemFs } {
+        assert Login.load("/a.session")? is .None
+        sample().save("/a.session")?
+        assert Login.load("/a.session")? is .Some(l) && l == sample()
+        sample().save("/a.session")?
+        std.sys.write_text("/b.session", "nonsense")?
+        assert (try Login.load("/b.session")) is .Err(Error.BadSession { path: _ })
+    }
+}
+
+test "login files are private" {
+    provide { std.sys.Host } {
+        let dir = std.r#test.TempDir.with_prefix("hemogram")?
+        defer { let _ = try dir.close() }
+        let path = dir.join("x.session")?
+        sample().save(path)?
+        assert std.sys.Fs.stat(path)?.mode & 511 == 384
+    }
+}
+
+test "numbers inside rpc errors" {
+    let e = Error.Rpc { code: 303, name: "USER_MIGRATE_4" }
+    assert e.rpc_value("USER_MIGRATE_") is .Some(4)
+    assert e.rpc_value("FLOOD_WAIT_") is .None
+    assert moved_to(e) is .Some(4)
+    assert e.describe() == "USER_MIGRATE_4 (code 303)"
+}
+
+priv fn person(id: i64, name: str) -> tl.enums.User { .User(tl.types.User { id, first_name: .Some(name.clone()), username: .Some("Ana"), access_hash: .Some(99) }) }
+
+test "peers need an access hash" {
+    let p = Peers.new()
+    assert p.input(5) is .None
+    p.learn_users([person(5, "Ana")])
+    assert p.input(5) is .Some(.User(u)) && u.access_hash == 99
+    // Basic groups have none.
+    assert p.input(-7) is .Some(.Chat(c)) && c.chat_id == 7
+    assert p.names.lookup("ana") is .Some(5)
+    let again = Peers.restore(p.known())
+    assert again.input(5) is .Some(.User(u)) && u.access_hash == 99
+    assert again.user(5).first_name == "" && again.user(5).id == 5
+}
+
+test "an update becomes a message with its people filled in" {
+    let raw = tl.types.Message { id: 3, peer_id: .User(tl.types.PeerUser { user_id: 5 }), date: 1, message: "/start  now " }
+    let p = Peers.new()
+    let events = p.events(.Updates(tl.types.Updates {
+        updates: [.NewMessage(tl.types.UpdateNewMessage { message: .Message(raw), pts: 1, pts_count: 1 })],
+        users: [person(5, "Ana")], chats: [], date: 1, seq: 0,
+    }))
+    assert events.len() == 1
+    let .Message(m) = events[0] else { assert false; return }
+    assert m.id == 3 && m.is_private() && !m.is_group() && m.chat.title == "Ana" && m.reply_to == 0
+    assert m.from_user is .Some(u) && u.full_name() == "Ana" && u.id == 5
+    assert m.is_command("start") && m.args() == "now"
+}
+
+test "short group messages keep their author" {
+    let p = Peers.new()
+    let events = p.events(.UpdateShortChatMessage(tl.types.UpdateShortChatMessage {
+        id: 9, from_id: 5, chat_id: 7, message: "hi", pts: 1, pts_count: 1, date: 1,
+    }))
+    let .Message(m) = events[0] else { assert false; return }
+    assert m.chat.id == -7 && m.is_group() && m.from_user is .Some(u) && u.id == 5
+    assert m.command() == "" && !m.is_command("hi")
+}
+
+test "commands addressed to a bot by name" {
+    let p = Peers.new()
+    let m = p.message(tl.types.Message { id: 1, peer_id: .Channel(tl.types.PeerChannel { channel_id: 7 }), date: 1, message: "/ban@my_bot @ana" })
+    assert m.command() == "ban" && m.args() == "@ana" && m.chat.id == -1000000000007
+}
+
+test "buttons become an inline keyboard" {
+    assert Extras {}.markup() is .None
+    let x = Extras { buttons: [[.Callback { text: "Yes", data: "y" }, .Url { text: "Site", url: "https://example.com" }]] }
+    assert x.markup() is .Some(.ReplyInlineMarkup(k)) && k.rows.len() == 1
+}

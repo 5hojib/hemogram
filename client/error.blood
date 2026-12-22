@@ -1,0 +1,73 @@
+namespace hemogram
+
+/// Everything that can go wrong while talking to Telegram.
+@derive(Eq)
+pub enum Error {
+    /// The socket failed.
+    Io { kind: std.sys.IoKind }
+    /// The server closed the connection, or answered with a bare transport code such as -404
+    /// ("I don't know this auth key").
+    Closed { code: i32 }
+    /// The server refused the request: `FLOOD_WAIT_30`, `PHONE_CODE_INVALID`...
+    Rpc { code: i32, name: str }
+    /// A reply did not match the schema.
+    Decode { at: u64, id: u32 }
+    /// The key exchange failed or looked tampered with.
+    Handshake { what: str }
+    /// The server broke the MTProto rules, so the connection cannot be trusted.
+    Protocol { what: str }
+    /// The session file could not be understood.
+    BadSession { path: str }
+    /// No way to address this user or chat: it was never seen, or the id is wrong.
+    UnknownPeer { who: str }
+    /// The program or its environment is missing something.
+    Config { what: str }
+    /// The operating system had no randomness to give.
+    NoRandom
+}
+
+/// A one-line description for logs.
+pub fn Error.describe(e: Error) -> str {
+    match e {
+        .Io { kind } => match kind {
+            .TimedOut => "network error: timed out"
+            .Other { code } => "network error: errno $code"
+            _ => "network error"
+        }
+        .Closed { code } => if code == 0 { "the server closed the connection" } else { "the server closed the connection (code $code)" }
+        .Rpc { code, name } => "$name (code $code)"
+        .Decode { at, id } => "unexpected data at byte $at (constructor ${std.text.fmt_hex_u64_upper(id.to_u64(), 8)})"
+        .Handshake { what } => "key exchange failed: $what"
+        .Protocol { what } => "protocol violation: $what"
+        .BadSession { path } => "$path is not a hemogram session"
+        .UnknownPeer { who } => "never met $who; use a @username, or wait for a message from there"
+        .Config { what } => what.clone()
+        .NoRandom => "no secure randomness available"
+    }
+}
+
+/// The number at the end of an RPC error with this prefix: 30 for `FLOOD_WAIT_30` and
+/// `"FLOOD_WAIT_"`.
+pub fn Error.rpc_value(e: Error, prefix: str) -> Option<i32> {
+    if e is .Rpc { name, .. } && name.starts_with(prefix) {
+        let n = std.num.parse_i32(name[prefix.len()..name.len()]) ?? { return .None }
+        return .Some(n)
+    }
+    .None
+}
+
+/// Whether a new connection may fix it. -404 means the server forgot our key, which stays so.
+pub fn Error.is_temporary(e: Error) -> bool {
+    match e {
+        .Io { .. } => true
+        .Closed { code } => code != -404
+        .Protocol { .. } => true
+        _ => false
+    }
+}
+
+pub fn Error.is_rpc(e: Error, name: str) -> bool { e is .Rpc { name: got, .. } && got == name }
+
+priv fn random_bytes(n: u64) -> Vec<u8> needs { std.sys.Random } fails { Error } {
+    std.sys.Random.bytes(n) ?? { fail Error.NoRandom }
+}

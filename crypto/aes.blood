@@ -1,0 +1,235 @@
+/// AES-256 in IGE (Infinite Garble Extension) mode, the cipher MTProto uses everywhere.
+///
+/// `std.crypto` only exposes AES through GCM, so the block cipher lives here. It is the classic
+/// 32-bit table implementation, with every table computed at compile time.
+///
+/// Table lookups depend on secret data, so this is NOT constant-time: a process sharing the CPU
+/// could learn key bits through cache timing.
+namespace hemogram.crypto
+
+const SBOX: [u8; 256] = make_sbox()
+const INV_SBOX: [u8; 256] = make_inv_sbox()
+const TE0: [u32; 256] = make_te(0)
+const TE1: [u32; 256] = make_te(8)
+const TE2: [u32; 256] = make_te(16)
+const TE3: [u32; 256] = make_te(24)
+const TD0: [u32; 256] = make_td(0)
+const TD1: [u32; 256] = make_td(8)
+const TD2: [u32; 256] = make_td(16)
+const TD3: [u32; 256] = make_td(24)
+
+const ROUNDS: u64 = 14
+const SCHEDULE_WORDS: u64 = 60
+
+/// Multiplication in GF(2^8) modulo x^8 + x^4 + x^3 + x + 1.
+priv fn gf_mul(a: u32, b: u32) -> u32 {
+    let x = a
+    let y = b
+    let acc: u32 = 0
+    for _ in 0..8 {
+        if y & 1 == 1 { acc ^= x }
+        x = x << 1
+        if x & 0x100 != 0 { x ^= 0x11b }
+        y = y >> 1
+    }
+    acc
+}
+
+priv fn make_sbox() -> [u8; 256] {
+    let t: [u8; 256] = [0; 256]
+    // 3 generates the multiplicative group and 0xf6 is its inverse, so p and q stay inverses.
+    let p: u32 = 1
+    let q: u32 = 1
+    for _ in 0..255 {
+        p = gf_mul(p, 3)
+        q = gf_mul(q, 0xf6)
+        let b = q.to_u8()
+        t[p.to_u64()] = b ^ b.rotate_left(1) ^ b.rotate_left(2) ^ b.rotate_left(3) ^ b.rotate_left(4) ^ 0x63
+    }
+    t[0] = 0x63
+    t
+}
+
+priv fn make_inv_sbox() -> [u8; 256] {
+    let s = make_sbox()
+    let t: [u8; 256] = [0; 256]
+    for i in 0..256 { t[s[i].to_u64()] = i.to_u8() }
+    t
+}
+
+priv fn make_te(rot: u32) -> [u32; 256] {
+    let s = make_sbox()
+    let t: [u32; 256] = [0; 256]
+    for i in 0..256 {
+        let x = s[i].to_u32()
+        let w = (gf_mul(x, 2) << 24) | (x << 16) | (x << 8) | gf_mul(x, 3)
+        t[i] = w.rotate_right(rot)
+    }
+    t
+}
+
+priv fn make_td(rot: u32) -> [u32; 256] {
+    let s = make_inv_sbox()
+    let t: [u32; 256] = [0; 256]
+    for i in 0..256 {
+        let x = s[i].to_u32()
+        let w = (gf_mul(x, 14) << 24) | (gf_mul(x, 9) << 16) | (gf_mul(x, 13) << 8) | gf_mul(x, 11)
+        t[i] = w.rotate_right(rot)
+    }
+    t
+}
+
+priv fn sub_word(w: u32) -> u32 {
+    (SBOX[(w >> 24).to_u64()].to_u32() << 24)
+        | (SBOX[((w >> 16) & 255).to_u64()].to_u32() << 16)
+        | (SBOX[((w >> 8) & 255).to_u64()].to_u32() << 8)
+        | SBOX[(w & 255).to_u64()].to_u32()
+}
+
+priv fn inv_mix(w: u32) -> u32 {
+    TD0[SBOX[(w >> 24).to_u64()].to_u64()]
+        ^ TD1[SBOX[((w >> 16) & 255).to_u64()].to_u64()]
+        ^ TD2[SBOX[((w >> 8) & 255).to_u64()].to_u64()]
+        ^ TD3[SBOX[(w & 255).to_u64()].to_u64()]
+}
+
+priv fn expand_encrypt(key: [u8]) -> [u32; 60] {
+    let w: [u32; 60] = [0; 60]
+    for i in 0..8 { w[i] = std.bytes.load_u32_be(key, i * 4) }
+    let rcon: u32 = 1
+    for i in 8..SCHEDULE_WORDS {
+        let t = w[i - 1]
+        if i % 8 == 0 {
+            t = sub_word(t.rotate_left(8)) ^ (rcon << 24)
+            rcon = gf_mul(rcon, 2)
+        } else if i % 8 == 4 {
+            t = sub_word(t)
+        }
+        w[i] = w[i - 8] ^ t
+    }
+    w
+}
+
+/// Round keys for the equivalent inverse cipher: reversed, inner rounds through InvMixColumns.
+priv fn expand_decrypt(key: [u8]) -> [u32; 60] {
+    let e = expand_encrypt(key)
+    let d: [u32; 60] = [0; 60]
+    for round in 0..=ROUNDS {
+        for col in 0..4 {
+            let k = e[(ROUNDS - round) * 4 + col]
+            d[round * 4 + col] = if round == 0 || round == ROUNDS { k } else { inv_mix(k) }
+        }
+    }
+    d
+}
+
+@derive(Copy)
+struct Block { a: u32, b: u32, c: u32, d: u32 }
+
+priv fn Block.load(bytes: [u8], at: u64) -> Block {
+    Block {
+        a: std.bytes.load_u32_be(bytes, at),
+        b: std.bytes.load_u32_be(bytes, at + 4),
+        c: std.bytes.load_u32_be(bytes, at + 8),
+        d: std.bytes.load_u32_be(bytes, at + 12),
+    }
+}
+
+priv fn Block.store(x: Block, mut bytes: [u8], at: u64) {
+    std.bytes.store_u32_be_slice(mut bytes, at, x.a)
+    std.bytes.store_u32_be_slice(mut bytes, at + 4, x.b)
+    std.bytes.store_u32_be_slice(mut bytes, at + 8, x.c)
+    std.bytes.store_u32_be_slice(mut bytes, at + 12, x.d)
+}
+
+priv fn Block.xor(x: Block, y: Block) -> Block {
+    Block { a: x.a ^ y.a, b: x.b ^ y.b, c: x.c ^ y.c, d: x.d ^ y.d }
+}
+
+@inline
+priv fn te_col(a: u32, b: u32, c: u32, d: u32) -> u32 {
+    TE0[(a >> 24).to_u64()] ^ TE1[((b >> 16) & 255).to_u64()] ^ TE2[((c >> 8) & 255).to_u64()] ^ TE3[(d & 255).to_u64()]
+}
+
+@inline
+priv fn td_col(a: u32, b: u32, c: u32, d: u32) -> u32 {
+    TD0[(a >> 24).to_u64()] ^ TD1[((b >> 16) & 255).to_u64()] ^ TD2[((c >> 8) & 255).to_u64()] ^ TD3[(d & 255).to_u64()]
+}
+
+@inline
+priv fn last_col(box: [u8; 256], a: u32, b: u32, c: u32, d: u32) -> u32 {
+    (box[(a >> 24).to_u64()].to_u32() << 24)
+        | (box[((b >> 16) & 255).to_u64()].to_u32() << 16)
+        | (box[((c >> 8) & 255).to_u64()].to_u32() << 8)
+        | box[(d & 255).to_u64()].to_u32()
+}
+
+priv fn encrypt_block(k: [u32; 60], x: Block) -> Block {
+    let s = Block { a: x.a ^ k[0], b: x.b ^ k[1], c: x.c ^ k[2], d: x.d ^ k[3] }
+    for round in 1..ROUNDS {
+        let i = round * 4
+        s = Block {
+            a: te_col(s.a, s.b, s.c, s.d) ^ k[i],
+            b: te_col(s.b, s.c, s.d, s.a) ^ k[i + 1],
+            c: te_col(s.c, s.d, s.a, s.b) ^ k[i + 2],
+            d: te_col(s.d, s.a, s.b, s.c) ^ k[i + 3],
+        }
+    }
+    Block {
+        a: last_col(SBOX, s.a, s.b, s.c, s.d) ^ k[56],
+        b: last_col(SBOX, s.b, s.c, s.d, s.a) ^ k[57],
+        c: last_col(SBOX, s.c, s.d, s.a, s.b) ^ k[58],
+        d: last_col(SBOX, s.d, s.a, s.b, s.c) ^ k[59],
+    }
+}
+
+priv fn decrypt_block(k: [u32; 60], x: Block) -> Block {
+    let s = Block { a: x.a ^ k[0], b: x.b ^ k[1], c: x.c ^ k[2], d: x.d ^ k[3] }
+    for round in 1..ROUNDS {
+        let i = round * 4
+        s = Block {
+            a: td_col(s.a, s.d, s.c, s.b) ^ k[i],
+            b: td_col(s.b, s.a, s.d, s.c) ^ k[i + 1],
+            c: td_col(s.c, s.b, s.a, s.d) ^ k[i + 2],
+            d: td_col(s.d, s.c, s.b, s.a) ^ k[i + 3],
+        }
+    }
+    Block {
+        a: last_col(INV_SBOX, s.a, s.d, s.c, s.b) ^ k[56],
+        b: last_col(INV_SBOX, s.b, s.a, s.d, s.c) ^ k[57],
+        c: last_col(INV_SBOX, s.c, s.b, s.a, s.d) ^ k[58],
+        d: last_col(INV_SBOX, s.d, s.c, s.b, s.a) ^ k[59],
+    }
+}
+
+/// Encrypts `data` in place. `data` must be a whole number of 16-byte blocks.
+pub fn ige_encrypt(mut data: [u8], key: [u8], iv: [u8]) requires data.len() % 16 == 0 && key.len() == 32 && iv.len() == 32 {
+    let k = expand_encrypt(key)
+    let prev_cipher = Block.load(iv, 0)
+    let prev_plain = Block.load(iv, 16)
+    let at: u64 = 0
+    while at + 16 <= data.len() {
+        let plain = Block.load(data, at)
+        let cipher = encrypt_block(k, plain.xor(prev_cipher)).xor(prev_plain)
+        cipher.store(mut data, at)
+        prev_cipher = cipher
+        prev_plain = plain
+        at += 16
+    }
+}
+
+/// Decrypts `data` in place. `data` must be a whole number of 16-byte blocks.
+pub fn ige_decrypt(mut data: [u8], key: [u8], iv: [u8]) requires data.len() % 16 == 0 && key.len() == 32 && iv.len() == 32 {
+    let k = expand_decrypt(key)
+    let prev_cipher = Block.load(iv, 0)
+    let prev_plain = Block.load(iv, 16)
+    let at: u64 = 0
+    while at + 16 <= data.len() {
+        let cipher = Block.load(data, at)
+        let plain = decrypt_block(k, cipher.xor(prev_plain)).xor(prev_cipher)
+        plain.store(mut data, at)
+        prev_cipher = cipher
+        prev_plain = plain
+        at += 16
+    }
+}

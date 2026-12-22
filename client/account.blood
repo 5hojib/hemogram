@@ -1,0 +1,96 @@
+/// Signing in, one step at a time. [[start]] does all of this for you.
+namespace hemogram
+
+pub enum SignIn {
+    Done { user_id: i64 }
+    /// The account has two-step verification: continue with [[Client.check_password]].
+    PasswordNeeded { hint: str }
+    /// The number has no account yet. hemogram does not create accounts.
+    NotRegistered
+}
+
+/// Sends the login code to `phone`, returning the hash [[Client.sign_in]] needs.
+pub fn Client.send_code(mut c: Client, phone: str) -> str from {} needs { Network } fails { Error } {
+    let request = tl.fns.auth.SendCode {
+        phone_number: phone.clone(),
+        api_id: c.options.api_id,
+        api_hash: c.options.api_hash.clone(),
+        settings: .CodeSettings(tl.types.CodeSettings {}),
+    }
+    let sent = try { request.send(mut c)? } catch {
+        e => {
+            migrate(mut c, moved_to(e) ?? { fail e.clone() })?
+            request.send(mut c)?
+        }
+    }
+    if sent is .SentCode(s) { return s.phone_code_hash.clone() }
+    fail Error.Rpc { code: 400, name: "UNSUPPORTED_SENT_CODE" }
+}
+
+/// The data center an account lives in, when the server says it is not this one.
+priv fn moved_to(e: Error) -> Option<i32> {
+    for prefix in ["PHONE_MIGRATE_", "USER_MIGRATE_", "NETWORK_MIGRATE_"] {
+        if e.rpc_value(prefix) is .Some(dc) { return .Some(dc) }
+    }
+    .None
+}
+
+priv fn Client.signed_in(mut c: Client, a: tl.enums.auth.Authorization) -> SignIn from {} {
+    match a {
+        .Authorization(x) => {
+            let user_id: i64 = match x.user { .User(u) => u.id, .Empty(u) => u.id }
+            c.login.bot = x.user is .User(u) && u.bot
+            c.login.user_id = user_id
+            .Done(user_id)
+        }
+        .SignUpRequired(_) => .NotRegistered
+    }
+}
+
+pub fn Client.sign_in(mut c: Client, phone: str, code_hash: str, code: str) -> SignIn from {} needs { Network } fails { Error } {
+    let request = tl.fns.auth.SignIn { phone_number: phone.clone(), phone_code_hash: code_hash.clone(), phone_code: .Some(code.clone()) }
+    let a = try { request.send(mut c)? } catch {
+        e => {
+            if !e.is_rpc("SESSION_PASSWORD_NEEDED") { fail e.clone() }
+            let .Password(p) = tl.fns.account.GetPassword {}.send(mut c)?
+            return .PasswordNeeded(p.hint ?? "")
+        }
+    }
+    c.signed_in(a)
+}
+
+/// Finishes signing in to an account with two-step verification. The password never leaves this
+/// machine; the server gets a proof that we know it.
+pub fn Client.check_password(mut c: Client, password: str) -> SignIn from {} needs { Network } fails { Error } {
+    let .Password(p) = tl.fns.account.GetPassword {}.send(mut c)?
+    let algo = p.current_algo ?? { fail Error.Rpc { code: 400, name: "PASSWORD_EMPTY" } }
+    let .SHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow(k) = algo else {
+        fail Error.Handshake { what: "unknown password algorithm" }
+    }
+    let g_b = p.srp_B ?? []
+    if !hemogram.crypto.known_group(k.p, k.g) || !hemogram.crypto.in_safe_range(g_b, k.p) {
+        fail Error.Handshake { what: "unsafe password parameters" }
+    }
+    let proof = hemogram.crypto.srp_proof(password, k.salt1, k.salt2, k.g, k.p, g_b, random_bytes(256)?)
+    let check = tl.types.InputCheckPasswordSRP { srp_id: p.srp_id ?? 0, A: proof.g_a.clone(), M1: proof.m1.clone() }
+    let a = tl.fns.auth.CheckPassword { password: .InputCheckPasswordSRP(check) }.send(mut c)?
+    c.signed_in(a)
+}
+
+/// Signs in as a bot with a token from @BotFather, returning the bot's user id.
+pub fn Client.sign_in_bot(mut c: Client, token: str) -> i64 needs { Network } fails { Error } {
+    let request = tl.fns.auth.ImportBotAuthorization {
+        flags: 0,
+        api_id: c.options.api_id,
+        api_hash: c.options.api_hash.clone(),
+        bot_auth_token: token.clone(),
+    }
+    let a = try { request.send(mut c)? } catch {
+        e => {
+            migrate(mut c, moved_to(e) ?? { fail e.clone() })?
+            request.send(mut c)?
+        }
+    }
+    if c.signed_in(a) is .Done(id) { return id }
+    fail Error.Rpc { code: 400, name: "BOT_NOT_REGISTERED" }
+}

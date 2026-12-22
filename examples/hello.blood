@@ -1,0 +1,12 @@
+/// Signs in, as a person or a bot, and sends a message.
+///
+///     TG_API_ID=... TG_API_HASH=... blood run hemogram.examples.hello.main -- [CHAT] [TEXT]
+namespace hemogram.examples.hello
+
+pub fn main() needs { hemogram.Online } fails { hemogram.Error } {
+    let args = std.os.args()
+    let app = hemogram.start("hello")?
+    defer app.stop()
+    std.sys.Stdio.eprintln("signed in as ${app.me.full_name()}")
+    if args.len() == 2 { let _ = app.send_message(args[0], args[1])? }
+}

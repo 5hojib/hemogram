@@ -1,0 +1,174 @@
+/// Creating an authorization key: https://core.telegram.org/mtproto/auth_key
+///
+/// Three request/response rounds, each a pure function of the previous state, the server's reply
+/// and some randomness. Nothing here touches the network, so a recorded exchange can test it all.
+namespace hemogram.mtproto
+
+/// A reply that proves the server (or someone in between) is not following the exchange.
+pub struct HandshakeError { pub what: str }
+
+pub struct AwaitPq { priv nonce: [u8; 16] }
+pub struct AwaitDhParams { priv nonce: [u8; 16], priv server_nonce: [u8; 16], priv new_nonce: Vec<u8> }
+pub struct AwaitDhResult { priv nonce: [u8; 16], priv server_nonce: [u8; 16], priv new_nonce: Vec<u8>, priv auth_key: Vec<u8>, priv time_offset: i64 }
+
+/// A finished key and what else the exchange taught us.
+pub struct AuthKey {
+    pub key: Vec<u8>
+    /// Server time minus local time, in seconds.
+    pub time_offset: i64
+    pub salt: i64
+}
+
+pub const STEP1_RANDOM: u64 = 16
+pub const STEP2_RANDOM: u64 = 256
+pub const STEP3_RANDOM: u64 = 272
+
+priv fn check(ok: bool, what: str) fails { HandshakeError } { if !ok { fail HandshakeError { what: what.clone() } } }
+
+priv fn malformed(e: tl.Bad) -> HandshakeError { HandshakeError { what: "undecodable reply (byte ${e.at})" } }
+
+priv fn to_16(bytes: [u8]) -> [u8; 16] {
+    let out: [u8; 16] = [0; 16]
+    for i in 0..16 { out[i] = bytes[i] }
+    out
+}
+
+/// A prime as the exchange wants it: big-endian without leading zeros.
+priv fn short_be(n: u64) -> Vec<u8> {
+    let out: Vec<u8> = []
+    for i in 0..8 {
+        let b = (n >> (56 - i * 8)).to_u8()
+        if b != 0 || out.len() > 0 { out.push(b) }
+    }
+    out
+}
+
+/// Round 1: ask for a challenge.
+pub fn start(random: [u8]) -> (Vec<u8>, AwaitPq) requires random.len() == STEP1_RANDOM {
+    let nonce = to_16(random)
+    let out = std.bytes.Bytes.new()
+    tl.fns.ReqPqMulti { nonce }.write(mut out)
+    (out.into_vec(), AwaitPq { nonce })
+}
+
+/// Round 2: factor the challenge and send a fresh secret only the real server can read.
+pub fn AwaitPq.next(s: AwaitPq, reply: [u8], random: [u8]) -> (Vec<u8>, AwaitDhParams) fails { HandshakeError } requires random.len() == STEP2_RANDOM {
+    let r = tl.Reader.new(reply)
+    let res = try { tl.enums.ResPQ.read(mut r)? } catch { e => fail malformed(e) }
+    let .ResPQ(pq) = res
+    check(pq.nonce == s.nonce, "nonce mismatch")?
+    check(pq.pq.len() == 8, "pq is not 64 bits long")?
+    let n = std.bytes.load_u64_be(pq.pq, 0)
+    let (p, q) = hemogram.crypto.factorize(n) ?? { fail HandshakeError { what: "pq does not factor" } }
+
+    let chosen: Option<i64> = .None
+    for fp in pq.server_public_key_fingerprints {
+        if chosen is .None && hemogram.crypto.server_key(fp) is .Some(_) { chosen = .Some(fp) }
+    }
+    let fingerprint = chosen ?? { fail HandshakeError { what: "the server offered no key we trust" } }
+    let modulus = hemogram.crypto.server_key(fingerprint) ?? []
+
+    let new_nonce = std.slice.to_vec(random[0..32])
+    let secret: [u8; 32] = [0; 32]
+    for i in 0..32 { secret[i] = new_nonce[i] }
+    let inner = std.bytes.Bytes.new()
+    tl.types.PQInnerData {
+        pq: pq.pq.clone(),
+        p: short_be(p),
+        q: short_be(q),
+        nonce: s.nonce,
+        server_nonce: pq.server_nonce,
+        new_nonce: secret,
+    }.write(mut inner)
+
+    let out = std.bytes.Bytes.new()
+    tl.fns.ReqDHParams {
+        nonce: s.nonce,
+        server_nonce: pq.server_nonce,
+        p: short_be(p),
+        q: short_be(q),
+        public_key_fingerprint: fingerprint,
+        encrypted_data: hemogram.crypto.rsa_encrypt(inner, modulus, random[32..]),
+    }.write(mut out)
+    (out.into_vec(), AwaitDhParams { nonce: s.nonce, server_nonce: pq.server_nonce, new_nonce })
+}
+
+/// Round 3: check the server's half of the Diffie-Hellman exchange and answer with ours.
+/// `now` is local unix time.
+pub fn AwaitDhParams.next(s: AwaitDhParams, reply: [u8], random: [u8], now: i64) -> (Vec<u8>, AwaitDhResult) fails { HandshakeError } requires random.len() == STEP3_RANDOM {
+    let r = tl.Reader.new(reply)
+    let res = try { tl.enums.ServerDHParams.read(mut r)? } catch { e => fail malformed(e) }
+    let .Ok(params) = res else { fail HandshakeError { what: "the server refused our parameters" } }
+    check(params.nonce == s.nonce && params.server_nonce == s.server_nonce, "nonce mismatch")?
+    check(params.encrypted_answer.len() % 16 == 0 && params.encrypted_answer.len() > 32, "badly padded answer")?
+
+    let k = hemogram.crypto.nonce_keys(s.server_nonce, s.new_nonce)
+    let plain = params.encrypted_answer.clone()
+    hemogram.crypto.ige_decrypt(mut plain, k.key, k.iv)
+    let body = tl.Reader.new(plain[20..])
+    let answer = try { tl.enums.ServerDHInnerData.read(mut body)? } catch { e => fail malformed(e) }
+    let .ServerDHInnerData(dh) = answer
+    check(std.crypto.ct_eq(plain[0..20], std.crypto.sha1(plain[20..20 + body.pos()])), "answer hash mismatch")?
+    check(dh.nonce == s.nonce && dh.server_nonce == s.server_nonce, "nonce mismatch")?
+    check(hemogram.crypto.known_group(dh.dh_prime, dh.g), "unknown Diffie-Hellman group")?
+    check(dh.g_a.len() <= 256 && hemogram.crypto.in_safe_range(dh.g_a, dh.dh_prime), "g_a out of range")?
+
+    let b = random[0..256]
+    let g_b = hemogram.crypto.modpow([dh.g.to_u8()], b, dh.dh_prime)
+    check(hemogram.crypto.in_safe_range(g_b, dh.dh_prime), "g_b out of range")?
+    let auth_key = hemogram.crypto.modpow(dh.g_a, b, dh.dh_prime)
+
+    let inner = std.bytes.Bytes.new()
+    tl.types.ClientDHInnerData { nonce: s.nonce, server_nonce: s.server_nonce, retry_id: 0, g_b }.write(mut inner)
+    let sealed = std.slice.to_vec(std.crypto.sha1(inner)[..])
+    sealed.push_bytes(inner)
+    sealed.push_bytes(random[256..256 + (16 - sealed.len() % 16) % 16])
+    hemogram.crypto.ige_encrypt(mut sealed, k.key, k.iv)
+
+    let out = std.bytes.Bytes.new()
+    tl.fns.SetClientDHParams { nonce: s.nonce, server_nonce: s.server_nonce, encrypted_data: sealed }.write(mut out)
+    let next = AwaitDhResult {
+        nonce: s.nonce,
+        server_nonce: s.server_nonce,
+        new_nonce: s.new_nonce.clone(),
+        auth_key,
+        time_offset: dh.server_time.to_i64() - now,
+    }
+    (out.into_vec(), next)
+}
+
+/// The server confirms by hashing the key together with our secret.
+pub fn AwaitDhResult.finish(s: AwaitDhResult, reply: [u8]) -> AuthKey fails { HandshakeError } {
+    let r = tl.Reader.new(reply)
+    let res = try { tl.enums.SetClientDHParamsAnswer.read(mut r)? } catch { e => fail malformed(e) }
+    let .DhGenOk(ok) = res else { fail HandshakeError { what: "the server wants another exchange" } }
+    check(ok.nonce == s.nonce && ok.server_nonce == s.server_nonce, "nonce mismatch")?
+
+    let key_hash = std.crypto.sha1(s.auth_key)
+    let proof = s.new_nonce.clone()
+    proof.push(1)
+    proof.push_bytes(key_hash[0..8])
+    let want = std.crypto.sha1(proof)
+    check(std.crypto.ct_eq(ok.new_nonce_hash1, want[4..20]), "key confirmation mismatch")?
+
+    let salt = std.bytes.load_u64_le(s.new_nonce, 0) ^ std.bytes.load_u64_le(s.server_nonce, 0)
+    AuthKey { key: s.auth_key.clone(), time_offset: s.time_offset, salt: salt.to_i64() }
+}
+
+/// Wraps a request that is sent before there is a key.
+pub fn plain_message(msg_id: i64, body: [u8]) -> Vec<u8> {
+    let out = std.bytes.Bytes.new()
+    out.push_u64_le(0)
+    out.push_u64_le(msg_id.to_u64())
+    out.push_u32_le(body.len().to_u32())
+    out.push_bytes(body)
+    out.into_vec()
+}
+
+/// The body of an unencrypted reply.
+pub fn open_plain(packet: [u8]) -> Vec<u8> fails { HandshakeError } {
+    check(packet.len() >= 20 && std.bytes.load_u64_le(packet, 0) == 0, "expected an unencrypted reply")?
+    let len = std.bytes.load_u32_le(packet, 16).to_u64()
+    check(len <= packet.len() - 20, "truncated reply")?
+    std.slice.to_vec(packet[20..20 + len])
+}

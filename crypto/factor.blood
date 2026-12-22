@@ -1,0 +1,70 @@
+/// Splitting the server's `pq` challenge into its two primes.
+namespace hemogram.crypto
+
+priv fn mul_mod(a: u64, b: u64, n: u64) -> u64 {
+    let w = std.u64.mul_wide(a, b)
+    // a, b < n, so the high half is below n and the quotient always fits.
+    let (_, r) = std.u64.div_rem_wide(w, n) ?? (0, 0)
+    r
+}
+
+priv fn gcd(a: u64, b: u64) -> u64 {
+    let x = a
+    let y = b
+    while y != 0 {
+        let r = x % y
+        x = y
+        y = r
+    }
+    x
+}
+
+/// Pollard's rho with Brent's cycle finding, for one choice of constant. `.None` when it only
+/// finds trivial factors.
+priv fn rho(n: u64, c: u64) -> Option<u64> {
+    let y: u64 = 2
+    let x: u64 = 2
+    let saved: u64 = 2
+    let q: u64 = 1
+    let g: u64 = 1
+    let r: u64 = 1
+    let step: u64 = 128
+    // A 63-bit pq needs about 2^16 steps; far past that this constant is a dud.
+    while g == 1 && r < 1 << 22 {
+        x = y
+        for _ in 0..r { y = (mul_mod(y, y, n) + c) % n }
+        let k: u64 = 0
+        while k < r && g == 1 {
+            saved = y
+            for _ in 0..std.num.min(step, r - k) {
+                y = (mul_mod(y, y, n) + c) % n
+                q = mul_mod(q, if x > y { x - y } else { y - x }, n)
+            }
+            g = gcd(q, n)
+            k += step
+        }
+        r *= 2
+    }
+    if g == n || g == 0 {
+        g = 1
+        while g == 1 {
+            saved = (mul_mod(saved, saved, n) + c) % n
+            g = gcd(if x > saved { x - saved } else { saved - x }, n)
+        }
+    }
+    if g == 1 || g == n { .None } else { .Some(g) }
+}
+
+/// The factors of `pq`, smaller first, or `.None` if it does not split. Expects `pq < 2^63`,
+/// which is what the server promises.
+pub fn factorize(pq: u64) -> Option<(u64, u64)> {
+    if pq < 4 || pq >= 1 << 63 { return .None }
+    if pq % 2 == 0 { return .Some((2, pq / 2)) }
+    for c in 1..32 {
+        if rho(pq, c) is .Some(p) {
+            let other = pq / p
+            return .Some((std.num.min(p, other), std.num.max(p, other)))
+        }
+    }
+    .None
+}

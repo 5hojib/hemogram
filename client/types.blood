@@ -1,0 +1,134 @@
+/// The friendly side of Telegram's types: what `tl.types` says in fifty fields, said in six.
+namespace hemogram
+
+pub struct User {
+    pub id: i64
+    pub first_name: str = ""
+    pub last_name: str = ""
+    /// Without the `@`; empty if there is none.
+    pub username: str = ""
+    pub is_bot: bool = false
+}
+
+pub enum ChatKind { Private, Group, Supergroup, Channel }
+
+pub struct Chat {
+    /// As in the Bot API: a user's id, minus a group's id, or -100 followed by a channel's id.
+    pub id: i64
+    pub kind: ChatKind
+    /// The title, or the user's name in a private chat.
+    pub title: str = ""
+    pub username: str = ""
+}
+
+pub struct Message {
+    pub id: i32
+    pub chat: Chat
+    /// Who wrote it, unless it was posted in a channel's or group's own name.
+    pub from_user: Option<User>
+    /// The text, or the caption of a photo or file.
+    pub text: str
+    pub date: i32
+    /// Whether this account sent it.
+    pub outgoing: bool
+    /// The message this one replies to, or 0.
+    pub reply_to: i32
+    /// Everything Telegram said about it, including the media.
+    pub raw: tl.types.Message
+}
+
+/// Someone pressed an inline button.
+pub struct Callback {
+    pub id: i64
+    pub from_user: User
+    pub chat: Chat
+    pub message_id: i32
+    pub data: str
+}
+
+pub enum Event {
+    Message(Message)
+    Edited(Message)
+    Callback(Callback)
+    /// `chat` is 0 when Telegram does not say, which is always so outside channels.
+    Deleted { chat: i64, ids: Vec<i32> }
+    /// Anything without a friendly form yet.
+    Other(tl.enums.Update)
+}
+
+pub fn User.full_name(u: User) -> str {
+    if u.last_name.is_empty() { u.first_name.clone() } else { "${u.first_name} ${u.last_name}" }
+}
+
+pub fn Message.is_private(m: Message) -> bool { m.chat.kind is .Private }
+pub fn Message.is_group(m: Message) -> bool { m.chat.kind is .Group || m.chat.kind is .Supergroup }
+pub fn Message.is_channel(m: Message) -> bool { m.chat.kind is .Channel }
+
+/// `start` for `/start`, `/start now` and `/start@some_bot`; empty if this is not a command.
+pub fn Message.command(m: Message) -> str {
+    if !m.text.starts_with("/") { return "" }
+    let end: u64 = 1
+    while end < m.text.len() && !is_space(m.text.byte(end)) && m.text.byte(end) != '@' { end += 1 }
+    m.text[1..end].clone()
+}
+
+pub fn Message.is_command(m: Message, name: str) -> bool { m.command() == name }
+
+/// What follows the command: `now` for `/start now`.
+pub fn Message.args(m: Message) -> str {
+    let end: u64 = 0
+    while end < m.text.len() && !is_space(m.text.byte(end)) { end += 1 }
+    m.text[end..m.text.len()].trim().clone()
+}
+
+priv fn is_space(c: u8) -> bool { c == ' ' || c == '\n' || c == '\t' }
+
+/// Anything that names a chat: an id, `"me"`, `"@username"`, a [[Chat]], [[User]] or [[Message]].
+pub enum Target { Id(i64), Name(str), Peer(tl.enums.InputPeer) }
+pub trait ToChat { fn target(x: Self) -> Target; }
+impl ToChat for i64 { fn target(x: i64) -> Target { .Id(x) } }
+impl ToChat for str { fn target(x: str) -> Target { .Name(x.clone()) } }
+impl ToChat for Chat { fn target(x: Chat) -> Target { .Id(x.id) } }
+impl ToChat for User { fn target(x: User) -> Target { .Id(x.id) } }
+impl ToChat for Message { fn target(x: Message) -> Target { .Id(x.chat.id) } }
+impl ToChat for tl.enums.InputPeer { fn target(x: tl.enums.InputPeer) -> Target { .Peer(x.clone()) } }
+
+/// A button under a message.
+pub enum Button {
+    /// Sends `data` back as a [[Callback]].
+    Callback { text: str, data: str }
+    Url { text: str, url: str }
+}
+
+/// Optional extras for messages, given as labelled arguments:
+/// `app.send_message("me", "hi", silent: true)`.
+pub struct Extras {
+    pub reply_to: i32 = 0
+    pub silent: bool = false
+    pub no_preview: bool = false
+    /// Rows of buttons. Only bots can send them.
+    pub buttons: Vec<Vec<Button>> = []
+}
+
+fn Extras.markup(x: Extras) -> Option<tl.enums.ReplyMarkup> from {} {
+    if x.buttons.len() == 0 { return .None }
+    let rows: Vec<tl.enums.KeyboardInlineButtonRow> = []
+    for row in x.buttons {
+        let buttons: Vec<tl.enums.KeyboardInlineButton> = []
+        for b in row {
+            let made: tl.types.KeyboardInlineButton = match b {
+                .Callback { text, data } => tl.types.KeyboardInlineButton {
+                    text: text.clone(),
+                    type: .Callback(tl.types.InlineButtonTypeCallback { data: std.slice.to_vec(data) }),
+                }
+                .Url { text, url } => tl.types.KeyboardInlineButton {
+                    text: text.clone(),
+                    type: .Url(tl.types.InlineButtonTypeUrl { url: url.clone() }),
+                }
+            }
+            buttons.push(.KeyboardInlineButton(made))
+        }
+        rows.push(.KeyboardInlineButtonRow(tl.types.KeyboardInlineButtonRow { buttons }))
+    }
+    .Some(.ReplyInlineMarkup(tl.types.ReplyInlineMarkup { rows }))
+}

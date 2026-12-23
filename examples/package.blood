@@ -1,0 +1,7 @@
+/// `hemogram.examples`: runnable programs. A package of its own so that projects depending on
+/// `hemogram` do not fetch or check them.
+Package {
+    name: "hemogram.examples"
+    caps: [.Fs, .Net, .Env, .Stdio, .Tty, .Clock, .Random]
+    deps: [Dep { name: "hemogram", caps: [.Fs, .Net, .Env, .Stdio, .Tty, .Clock, .Random] }]
+}

@@ -1,4 +1,7 @@
+/// `hemogram`: a Telegram client library. One package: its folders are plain subfolders that share
+/// `namespace hemogram`, except `tl/`, which keeps its many generated names under `hemogram.tl`.
 Package {
     name: "hemogram"
     version: "0.1.0"
+    caps: [.Fs, .Net, .Env, .Stdio, .Tty, .Clock, .Random]
 }

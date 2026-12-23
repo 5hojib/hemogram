@@ -1,5 +1,5 @@
 /// Splitting the server's `pq` challenge into its two primes.
-namespace hemogram.crypto
+namespace hemogram
 
 priv fn mul_mod(a: u64, b: u64, n: u64) -> u64 {
     let w = std.u64.mul_wide(a, b)
@@ -57,7 +57,7 @@ priv fn rho(n: u64, c: u64) -> Option<u64> {
 
 /// The factors of `pq`, smaller first, or `.None` if it does not split. Expects `pq < 2^63`,
 /// which is what the server promises.
-pub fn factorize(pq: u64) -> Option<(u64, u64)> {
+priv fn factorize(pq: u64) -> Option<(u64, u64)> {
     if pq < 4 || pq >= 1 << 63 { return .None }
     if pq % 2 == 0 { return .Some((2, pq / 2)) }
     for c in 1..32 {

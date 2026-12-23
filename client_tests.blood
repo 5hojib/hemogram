@@ -35,7 +35,7 @@ test "numbers inside rpc errors" {
 
 priv fn names_key() -> std.crypto.SipKey { std.crypto.SipKey.from_bytes([7; 16]) }
 
-priv fn person(id: i64, name: str) -> tl.enums.User { .User(tl.types.User { id, first_name: .Some(name.clone()), username: .Some("Ana"), access_hash: .Some(99) }) }
+priv fn person(id: i64, name: str) -> hemogram.tl.enums.User { .User(hemogram.tl.types.User { id, first_name: .Some(name.clone()), username: .Some("Ana"), access_hash: .Some(99) }) }
 
 test "peers need an access hash" {
     let p = Peers.new(names_key())
@@ -51,10 +51,10 @@ test "peers need an access hash" {
 }
 
 test "an update becomes a message with its people filled in" {
-    let raw = tl.types.Message { id: 3, peer_id: .User(tl.types.PeerUser { user_id: 5 }), date: 1, message: "/start  now " }
+    let raw = hemogram.tl.types.Message { id: 3, peer_id: .User(hemogram.tl.types.PeerUser { user_id: 5 }), date: 1, message: "/start  now " }
     let p = Peers.new(names_key())
-    let events = p.events(.Updates(tl.types.Updates {
-        updates: [tl.enums.Update.NewMessage(tl.types.UpdateNewMessage { message: .Message(raw), pts: 1, pts_count: 1 }).to_raw()],
+    let events = p.events(.Updates(hemogram.tl.types.Updates {
+        updates: [hemogram.tl.enums.Update.NewMessage(hemogram.tl.types.UpdateNewMessage { message: .Message(raw), pts: 1, pts_count: 1 }).to_raw()],
         users: [person(5, "Ana")], chats: [], date: 1, seq: 0,
     }))
     assert events.len() == 1
@@ -66,7 +66,7 @@ test "an update becomes a message with its people filled in" {
 
 test "short group messages keep their author" {
     let p = Peers.new(names_key())
-    let events = p.events(.UpdateShortChatMessage(tl.types.UpdateShortChatMessage {
+    let events = p.events(.UpdateShortChatMessage(hemogram.tl.types.UpdateShortChatMessage {
         id: 9, from_id: 5, chat_id: 7, message: "hi", pts: 1, pts_count: 1, date: 1,
     }))
     let .Message(m) = events[0] else { assert false; return }
@@ -76,7 +76,7 @@ test "short group messages keep their author" {
 
 test "commands addressed to a bot by name" {
     let p = Peers.new(names_key())
-    let m = p.message(tl.types.Message { id: 1, peer_id: .Channel(tl.types.PeerChannel { channel_id: 7 }), date: 1, message: "/ban@my_bot @ana" })
+    let m = p.message(hemogram.tl.types.Message { id: 1, peer_id: .Channel(hemogram.tl.types.PeerChannel { channel_id: 7 }), date: 1, message: "/ban@my_bot @ana" })
     assert m.command() == "ban" && m.args() == "@ana" && m.chat.id == -1000000000007
 }
 

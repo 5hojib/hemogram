@@ -26,8 +26,8 @@ pub service Handlers {
     fn on_edited(mut app: Client, m: Message) fails { Error } { }
     fn on_callback(mut app: Client, q: Callback) fails { Error } { }
     fn on_deleted(mut app: Client, chat: i64, ids: Vec<i32>) fails { Error } { }
-    /// Everything else: decode it with `tl.enums.Update.from_raw(raw)`.
-    fn on_update(mut app: Client, raw: tl.Raw) fails { Error } { }
+    /// Everything else: decode it with `hemogram.tl.enums.Update.from_raw(raw)`.
+    fn on_update(mut app: Client, raw: hemogram.tl.Raw) fails { Error } { }
 }
 
 /// Connects and signs in, keeping the session in `<name>.session`.
@@ -178,14 +178,14 @@ pub fn Client.next_message(mut c: Client) -> Message from {} needs { Online } fa
 
 /// The account that is signed in.
 pub fn Client.get_me(mut c: Client) -> User from {} needs { Network } fails { Error } {
-    let users = tl.fns.users.GetUsers { id: [.Self_] }.send(mut c)?
+    let users = hemogram.tl.fns.users.GetUsers { id: [.Self_] }.send(mut c)?
     c.peers.learn_users(users)
     if users.len() > 0 && users[0] is .User(u) { return friendly_user(u) }
     fail Error.Protocol { what: "the server does not know who we are" }
 }
 
 /// Looks up anyone a message can be sent to.
-pub fn Client.resolve<T: ToChat>(mut c: Client, to: T) -> tl.enums.InputPeer from {} needs { Network } fails { Error } {
+pub fn Client.resolve<T: ToChat>(mut c: Client, to: T) -> hemogram.tl.enums.InputPeer from {} needs { Network } fails { Error } {
     match to.target() {
         .Peer(p) => p.clone()
         .Id(id) => c.resolve_id(id)?
@@ -193,7 +193,7 @@ pub fn Client.resolve<T: ToChat>(mut c: Client, to: T) -> tl.enums.InputPeer fro
     }
 }
 
-priv fn Client.resolve_id(c: Client, id: i64) -> tl.enums.InputPeer from {} fails { Error } {
+priv fn Client.resolve_id(c: Client, id: i64) -> hemogram.tl.enums.InputPeer from {} fails { Error } {
     if id == c.login.user_id { return .Self_ }
     if c.peers.input(id) is .Some(p) { return p.clone() }
     // Bots may leave the hash out for anyone who has talked to them.
@@ -201,11 +201,11 @@ priv fn Client.resolve_id(c: Client, id: i64) -> tl.enums.InputPeer from {} fail
     fail Error.UnknownPeer { who: "$id" }
 }
 
-priv fn Client.resolve_name(mut c: Client, name: str) -> tl.enums.InputPeer from {} needs { Network } fails { Error } {
+priv fn Client.resolve_name(mut c: Client, name: str) -> hemogram.tl.enums.InputPeer from {} needs { Network } fails { Error } {
     if name == "me" || name == "self" { return .Self_ }
     let username = std.text.ascii_lower_str(name.replace("https://t.me/", "").replace("@", ""))
     if c.peers.names.get_cloned(username) is .Some(id) { return c.resolve_id(id)? }
-    let .ResolvedPeer(r) = tl.fns.contacts.ResolveUsername { username: username.clone() }.send(mut c)?
+    let .ResolvedPeer(r) = hemogram.tl.fns.contacts.ResolveUsername { username: username.clone() }.send(mut c)?
     c.peers.learn_users(r.users)
     c.peers.learn_chats(r.chats)
     c.resolve_id(marked_id(r.peer))?
@@ -218,10 +218,10 @@ pub fn Client.send_message<T: ToChat>(mut c: Client, to: T, text: str, extras: E
     c.post_message(peer, text, extras)?
 }
 
-priv fn Client.post_message(mut c: Client, peer: tl.enums.InputPeer, text: str, extras: Extras) -> Message from {} needs { Network } fails { Error } {
-    let reply: Option<tl.enums.InputReplyTo> = .None
-    if extras.reply_to != 0 { reply = .Some(.Message(tl.types.InputReplyToMessage { reply_to_msg_id: extras.reply_to })) }
-    let sent = tl.fns.messages.SendMessage {
+priv fn Client.post_message(mut c: Client, peer: hemogram.tl.enums.InputPeer, text: str, extras: Extras) -> Message from {} needs { Network } fails { Error } {
+    let reply: Option<hemogram.tl.enums.InputReplyTo> = .None
+    if extras.reply_to != 0 { reply = .Some(.Message(hemogram.tl.types.InputReplyToMessage { reply_to_msg_id: extras.reply_to })) }
+    let sent = hemogram.tl.fns.messages.SendMessage {
         peer: peer.clone(),
         message: text.clone(),
         random_id: random_id()?,
@@ -236,15 +236,15 @@ priv fn Client.post_message(mut c: Client, peer: tl.enums.InputPeer, text: str, 
 priv fn random_id() -> i64 needs { std.sys.Random } fails { Error } { std.bytes.load_u64_le(random_bytes(8)?, 0).to_i64() }
 
 /// The message in the answer to a request that made or changed one.
-priv fn Client.sent_message(mut c: Client, answer: tl.enums.Updates, peer: tl.enums.InputPeer, text: str) -> Message from {} fails { Error } {
+priv fn Client.sent_message(mut c: Client, answer: hemogram.tl.enums.Updates, peer: hemogram.tl.enums.InputPeer, text: str) -> Message from {} fails { Error } {
     if answer is .UpdateShortSentMessage(s) {
-        let to: tl.enums.Peer = match peer {
-            .User(x) => .User(tl.types.PeerUser { user_id: x.user_id })
-            .Chat(x) => .Chat(tl.types.PeerChat { chat_id: x.chat_id })
-            .Channel(x) => .Channel(tl.types.PeerChannel { channel_id: x.channel_id })
-            _ => .User(tl.types.PeerUser { user_id: c.login.user_id })
+        let to: hemogram.tl.enums.Peer = match peer {
+            .User(x) => .User(hemogram.tl.types.PeerUser { user_id: x.user_id })
+            .Chat(x) => .Chat(hemogram.tl.types.PeerChat { chat_id: x.chat_id })
+            .Channel(x) => .Channel(hemogram.tl.types.PeerChannel { channel_id: x.channel_id })
+            _ => .User(hemogram.tl.types.PeerUser { user_id: c.login.user_id })
         }
-        return c.peers.message(tl.types.Message {
+        return c.peers.message(hemogram.tl.types.Message {
             id: s.id, out: true, date: s.date, peer_id: to, message: text.clone(), media: s.media.clone(), entities: s.entities.clone(),
         })
     }
@@ -267,7 +267,7 @@ pub fn Client.reply(mut c: Client, m: Message, text: str, extras: Extras = Extra
 /// Replaces the text and buttons of a message this account sent.
 pub fn Client.edit(mut c: Client, m: Message, text: str, extras: Extras = Extras {}) needs { Network } fails { Error } {
     let peer = c.resolve_id(m.chat.id)?
-    let _ = tl.fns.messages.EditMessage {
+    let _ = hemogram.tl.fns.messages.EditMessage {
         peer, id: m.id, message: .Some(text.clone()), no_webpage: extras.no_preview, reply_markup: extras.markup(),
     }.send(mut c)?
 }
@@ -275,21 +275,21 @@ pub fn Client.edit(mut c: Client, m: Message, text: str, extras: Extras = Extras
 /// Deletes a message for everyone.
 pub fn Client.delete(mut c: Client, m: Message) needs { Network } fails { Error } {
     if c.resolve_id(m.chat.id)? is .Channel(x) {
-        let channel: tl.enums.InputChannel = .InputChannel(tl.types.InputChannel { channel_id: x.channel_id, access_hash: x.access_hash })
-        let _ = tl.fns.channels.DeleteMessages { channel, id: [m.id] }.send(mut c)?
+        let channel: hemogram.tl.enums.InputChannel = .InputChannel(hemogram.tl.types.InputChannel { channel_id: x.channel_id, access_hash: x.access_hash })
+        let _ = hemogram.tl.fns.channels.DeleteMessages { channel, id: [m.id] }.send(mut c)?
     } else {
-        let _ = tl.fns.messages.DeleteMessages { revoke: true, id: [m.id] }.send(mut c)?
+        let _ = hemogram.tl.fns.messages.DeleteMessages { revoke: true, id: [m.id] }.send(mut c)?
     }
 }
 
 pub fn Client.forward<T: ToChat>(mut c: Client, m: Message, to: T) needs { Network } fails { Error } {
     let from_peer = c.resolve_id(m.chat.id)?
     let to_peer = c.resolve(to)?
-    let _ = tl.fns.messages.ForwardMessages { from_peer, id: [m.id], random_id: [random_id()?], to_peer }.send(mut c)?
+    let _ = hemogram.tl.fns.messages.ForwardMessages { from_peer, id: [m.id], random_id: [random_id()?], to_peer }.send(mut c)?
 }
 
 /// Stops the spinner on a pressed button, optionally showing `text`, as a dialog if `alert`.
 pub fn Client.answer(mut c: Client, q: Callback, text: str = "", alert: bool = false) needs { Network } fails { Error } {
     let message: Option<str> = if text.is_empty() { .None } else { .Some(text.clone()) }
-    let _ = tl.fns.messages.SetBotCallbackAnswer { query_id: q.id, message, alert, cache_time: 0 }.send(mut c)?
+    let _ = hemogram.tl.fns.messages.SetBotCallbackAnswer { query_id: q.id, message, alert, cache_time: 0 }.send(mut c)?
 }

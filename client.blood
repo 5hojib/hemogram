@@ -30,7 +30,7 @@ pub struct Options {
 /// Linear: a client must end in [[Client.close]].
 pub linear struct Client {
     priv conn: Conn
-    priv session: hemogram.mtproto.Session
+    priv session: Session
     priv login: Login
     priv options: Options
     /// Whether this connection has been told who we are.
@@ -77,26 +77,26 @@ priv fn dial(dc: i32, test_servers: bool) -> Conn needs { std.sys.Net, std.sys.P
 
 /// Sends one unencrypted request and waits for the answer.
 priv fn exchange(mut c: Conn, body: [u8], msg_id: i64, deadline: u64) -> Vec<u8> from {} needs { std.sys.Net, std.sys.Poll, std.sys.Clock } fails { Error } {
-    c.send(hemogram.mtproto.plain_message(msg_id, body))?
+    c.send(plain_message(msg_id, body))?
     let packet = c.recv(deadline)? ?? { fail Error.Io { kind: .TimedOut } }
-    hemogram.mtproto.open_plain(packet) catch { hemogram.mtproto.HandshakeError { what } => fail Error.Handshake { what } }
+    open_plain(packet) catch { HandshakeError { what } => fail Error.Handshake { what } }
 }
 
 /// Creates a new authorization key over `c`.
-priv fn create_key(mut c: Conn, timeout_s: u64) -> hemogram.mtproto.AuthKey from {} needs { Network } fails { Error } {
+priv fn create_key(mut c: Conn, timeout_s: u64) -> AuthKey from {} needs { Network } fails { Error } {
     let deadline = std.sys.Clock.now() + timeout_s * NS
     let base_id = (std.sys.Clock.wall().ns / 1_000_000_000) << 32
-    let r1 = random_bytes(hemogram.mtproto.STEP1_RANDOM)?
-    let r2 = random_bytes(hemogram.mtproto.STEP2_RANDOM)?
-    let r3 = random_bytes(hemogram.mtproto.STEP3_RANDOM)?
+    let r1 = random_bytes(STEP1_RANDOM)?
+    let r2 = random_bytes(STEP2_RANDOM)?
+    let r3 = random_bytes(STEP3_RANDOM)?
     try {
-        let (ask1, s1) = hemogram.mtproto.start(r1)
+        let (ask1, s1) = start_handshake(r1)
         let (ask2, s2) = s1.next(exchange(mut c, ask1, base_id, deadline)?, r2)?
         let reply2 = exchange(mut c, ask2, base_id + 4, deadline)?
         let (ask3, s3) = s2.next(reply2, r3, std.sys.Clock.wall().ns / 1_000_000_000)?
         s3.finish(exchange(mut c, ask3, base_id + 8, deadline)?)?
     } catch {
-        hemogram.mtproto.HandshakeError { what } => fail Error.Handshake { what }
+        HandshakeError { what } => fail Error.Handshake { what }
         _ => ?
     }
 }
@@ -106,9 +106,9 @@ priv fn new_login(mut c: Conn, dc: i32, test_servers: bool, timeout_s: u64) -> L
     Login { dc, test_servers, key: k.key.clone(), salt: k.salt, time_offset: k.time_offset }
 }
 
-priv fn new_session(l: Login) -> hemogram.mtproto.Session needs { std.sys.Random } fails { Error } {
+priv fn new_session(l: Login) -> Session needs { std.sys.Random } fails { Error } {
     let id = std.bytes.load_u64_le(random_bytes(8)?, 0).to_i64()
-    hemogram.mtproto.Session.new(l.key.clone(), id, l.salt, l.time_offset)
+    Session.new(l.key.clone(), id, l.salt, l.time_offset)
 }
 
 /// Connects, reusing `login` if there is one and creating a new key otherwise.
@@ -180,7 +180,7 @@ priv fn migrate(mut c: Client, dc: i32) needs { Network } fails { Error } {
 /// Wraps the first request of a connection with the layer and client description.
 priv fn introduce(o: Options, body: [u8]) -> Vec<u8> {
     let init = std.bytes.Bytes.new()
-    tl.fns.InitConnection {
+    hemogram.tl.fns.InitConnection {
         api_id: o.api_id,
         device_model: o.device_model.clone(),
         system_version: o.system_version.clone(),
@@ -188,10 +188,10 @@ priv fn introduce(o: Options, body: [u8]) -> Vec<u8> {
         system_lang_code: o.lang_code.clone(),
         lang_pack: "",
         lang_code: o.lang_code.clone(),
-        query: tl.Raw { data: std.slice.to_vec(body) },
+        query: hemogram.tl.Raw { data: std.slice.to_vec(body) },
     }.write(mut init)
     let out = std.bytes.Bytes.new()
-    tl.fns.InvokeWithLayer { layer: tl.LAYER, query: tl.Raw { data: init.into_vec() } }.write(mut out)
+    hemogram.tl.fns.InvokeWithLayer { layer: hemogram.tl.LAYER, query: hemogram.tl.Raw { data: init.into_vec() } }.write(mut out)
     out.into_vec()
 }
 
@@ -205,12 +205,12 @@ priv fn Client.post(mut c: Client, body: [u8]) -> i64 needs { std.sys.Net, std.s
 
 /// Waits for one packet and queues the updates in it; the other events are returned.
 /// `.None` at the deadline.
-priv fn Client.poll(mut c: Client, deadline: u64) -> Option<Vec<hemogram.mtproto.Event>> from {} needs { std.sys.Net, std.sys.Poll, std.sys.Clock } fails { Error } {
+priv fn Client.poll(mut c: Client, deadline: u64) -> Option<Vec<Session.Event>> from {} needs { std.sys.Net, std.sys.Poll, std.sys.Clock } fails { Error } {
     let packet = c.conn.recv(deadline)? ?? { return .None }
     let events = c.session.open(packet, std.sys.Clock.wall().ns) catch {
-        hemogram.mtproto.Violation { what } => fail Error.Protocol { what }
+        Violation { what } => fail Error.Protocol { what }
     }
-    let rest: Vec<hemogram.mtproto.Event> = []
+    let rest: Vec<Session.Event> = []
     for e in move events {
         if e is .Update(body) { c.updates.push_back(body.clone()) } else { rest.push(e) }
     }
@@ -218,7 +218,7 @@ priv fn Client.poll(mut c: Client, deadline: u64) -> Option<Vec<hemogram.mtproto
 }
 
 /// Sends a serialized request and waits for the serialized answer. Generated methods wrap this:
-/// `tl.fns.help.GetConfig {}.send(mut client)?`.
+/// `hemogram.tl.fns.help.GetConfig {}.send(mut client)?`.
 ///
 /// Fails without retrying if the connection drops, because the server may or may not have acted on
 /// the request. The next call reconnects.
@@ -276,7 +276,7 @@ priv fn Client.call_once(mut c: Client, body: [u8]) -> Vec<u8> from {} needs { N
 pub fn Client.ping(mut c: Client) -> u64 needs { Network } fails { Error } {
     let began = std.sys.Clock.now()
     let body = std.bytes.Bytes.new()
-    tl.fns.Ping { ping_id: began.to_i64() }.write(mut body)
+    hemogram.tl.fns.Ping { ping_id: began.to_i64() }.write(mut body)
     let id = c.post(body)?
     let resends: u64 = 0
     while true {
@@ -297,21 +297,21 @@ pub fn Client.ping(mut c: Client) -> u64 needs { Network } fails { Error } {
 /// while waiting. `.None` when nothing came.
 ///
 /// There is no gap recovery yet: updates sent while disconnected are lost.
-pub fn Client.next_update(mut c: Client, timeout_s: u64) -> Option<tl.enums.Updates> from {} needs { Network } fails { Error } {
+pub fn Client.next_update(mut c: Client, timeout_s: u64) -> Option<hemogram.tl.enums.Updates> from {} needs { Network } fails { Error } {
     // The server only sends updates to a connection that has made a call.
-    if (c.broken || !c.introduced) && c.login.user_id != 0 { let _ = tl.fns.updates.GetState {}.send(mut c)? }
+    if (c.broken || !c.introduced) && c.login.user_id != 0 { let _ = hemogram.tl.fns.updates.GetState {}.send(mut c)? }
     let got = try c.wait_update(timeout_s)
     if got is .Err(e) && e.is_temporary() { c.broken = true }
     got?
 }
 
-priv fn Client.wait_update(mut c: Client, timeout_s: u64) -> Option<tl.enums.Updates> from {} needs { Network } fails { Error } {
+priv fn Client.wait_update(mut c: Client, timeout_s: u64) -> Option<hemogram.tl.enums.Updates> from {} needs { Network } fails { Error } {
     let deadline = std.sys.Clock.now() + timeout_s * NS
     while true {
         while c.updates.pop_front() is .Some(body) {
-            let r = tl.Reader.new(body)
+            let r = hemogram.tl.Reader.new(body)
             // A newer layer may send constructors this schema lacks; skip those.
-            if (try tl.enums.Updates.read(mut r)) is .Ok(u) { return .Some(u.clone()) }
+            if (try hemogram.tl.enums.Updates.read(mut r)) is .Ok(u) { return .Some(u.clone()) }
         }
         if c.session.has_notes() { let _ = c.post([])? }
         let now = std.sys.Clock.now()
@@ -319,7 +319,7 @@ priv fn Client.wait_update(mut c: Client, timeout_s: u64) -> Option<tl.enums.Upd
         let ping_at = c.last_sent_ns + PING_EVERY_S * NS
         if now >= ping_at {
             let ping = std.bytes.Bytes.new()
-            tl.fns.PingDelayDisconnect { ping_id: now.to_i64(), disconnect_delay: HANGUP_AFTER_S }.write(mut ping)
+            hemogram.tl.fns.PingDelayDisconnect { ping_id: now.to_i64(), disconnect_delay: HANGUP_AFTER_S }.write(mut ping)
             let _ = c.post(ping)?
             continue
         }

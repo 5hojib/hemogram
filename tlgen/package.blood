@@ -1,4 +1,6 @@
+/// `tlgen`: compiles the schemas in `schema/` into `tl/gen/`.
 Package {
     name: "tlgen"
     entry: "tlgen.main"
+    caps: [.Fs, .Stdio]
 }

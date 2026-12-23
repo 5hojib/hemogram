@@ -1,0 +1,70 @@
+/// Reading a `.tl` schema into definitions.
+namespace tlgen
+
+/// The MTProto schema has bare types and TLS padding templates that no message we handle uses.
+const SKIPPED: [str; 12] = ["get_future_salts", "future_salt", "future_salts", "ipPort", "ipPortSecret", "accessPointRule", "help.configSimple", "vector", "int128", "int256", "boolTrue", "boolFalse"]
+
+pub struct Field {
+    name: str
+    ty: str
+    /// The flags field and bit this one depends on.
+    flag: Option<(str, u32)>
+}
+
+pub struct Def {
+    /// `messages.sendMessage`.
+    name: str
+    id: u32
+    fields: Vec<Field>
+    result: str
+    function: bool
+}
+
+pub struct SyntaxError { line: u64, text: str }
+
+/// Parses one schema, adding to `defs`.
+pub fn parse(source: str, mut defs: Vec<Def>) fails { SyntaxError } {
+    let function = false
+    let line_no: u64 = 0
+    for raw in source.lines() {
+        line_no += 1
+        let comment = raw.find("//") ?? raw.len()
+        let line = raw[0..comment].trim()
+        if line == "---functions---" { function = true; continue }
+        if line == "---types---" { function = false; continue }
+        if line.is_empty() { continue }
+        let bad = SyntaxError { line: line_no, text: line.clone() }
+        let words = line.split(" ")
+        let (name, hex) = split_pair(words[0], "#")
+        // Definitions without an id are the core types and templates.
+        if hex.is_empty() || has(SKIPPED, name) { continue }
+        let id = (std.num.parse_u64_radix(hex, 16) ?? { fail bad }).to_u32()
+        let eq = line.find(" = ") ?? { fail bad }
+        let tail = line[eq + 3..line.len()].clone().replace(";", "")
+        let result = tail.trim().clone()
+        let fields: Vec<Field> = []
+        for i in 1..words.len() {
+            let w = words[i]
+            if w == "=" { break }
+            if w.starts_with("{") || w.is_empty() { continue }
+            let (field, spec) = split_pair(w, ":")
+            if spec.is_empty() { fail bad }
+            let (cond, ty) = split_pair(spec, "?")
+            if ty.is_empty() {
+                fields.push(Field { name: field, ty: cond, flag: .None })
+            } else {
+                let (flags, bit) = split_pair(cond, ".")
+                let n = std.num.parse_u32(bit) ?? { fail bad }
+                fields.push(Field { name: field, ty, flag: .Some((flags, n)) })
+            }
+        }
+        defs.push(Def { name, id, fields, result, function })
+    }
+}
+
+priv fn has(list: [str], x: str) -> bool { list.any { item => item == x } }
+
+priv fn split_pair(s: str, sep: str) -> (str, str) {
+    let at = s.find(sep) ?? { return (s.clone(), "") }
+    (s[0..at].clone(), s[at + sep.len()..s.len()].clone())
+}

@@ -34,7 +34,7 @@ fn Peers.known(p: Peers) -> Vec<(i64, i64)> {
     out
 }
 
-pub fn marked_id(p: tl.enums.Peer) -> i64 {
+pub fn marked_id(p: hemogram.tl.enums.Peer) -> i64 {
     match p {
         .User(x) => x.user_id
         .Chat(x) => -x.chat_id
@@ -48,7 +48,7 @@ priv fn Peers.remember(mut p: Peers, id: i64, hash: i64) {
     p.dirty = true
 }
 
-pub fn Peers.learn_users(mut p: Peers, users: Vec<tl.enums.User>) {
+pub fn Peers.learn_users(mut p: Peers, users: Vec<hemogram.tl.enums.User>) {
     for u in users {
         let .User(x) = u else { continue }
         // "min" entries carry a hash that is only good for downloading the photo.
@@ -59,7 +59,7 @@ pub fn Peers.learn_users(mut p: Peers, users: Vec<tl.enums.User>) {
     }
 }
 
-fn friendly_user(x: tl.types.User) -> User from {} {
+fn friendly_user(x: hemogram.tl.types.User) -> User from {} {
     User {
         id: x.id,
         first_name: x.first_name.clone() ?? "",
@@ -69,7 +69,7 @@ fn friendly_user(x: tl.types.User) -> User from {} {
     }
 }
 
-pub fn Peers.learn_chats(mut p: Peers, chats: Vec<tl.enums.Chat>) {
+pub fn Peers.learn_chats(mut p: Peers, chats: Vec<hemogram.tl.enums.Chat>) {
     for c in chats {
         match c {
             .Channel(x) => {
@@ -87,16 +87,16 @@ pub fn Peers.learn_chats(mut p: Peers, chats: Vec<tl.enums.Chat>) {
 }
 
 /// `peer` in the form methods take, or `.None` if its access hash was never seen.
-pub fn Peers.input(p: Peers, id: i64) -> Option<tl.enums.InputPeer> from {} {
-    if id < 0 && id > -CHANNEL_MARK { return .Some(.Chat(tl.types.InputPeerChat { chat_id: -id })) }
+pub fn Peers.input(p: Peers, id: i64) -> Option<hemogram.tl.enums.InputPeer> from {} {
+    if id < 0 && id > -CHANNEL_MARK { return .Some(.Chat(hemogram.tl.types.InputPeerChat { chat_id: -id })) }
     let access_hash = p.hashes.lookup(id) ?? { return .None }
     .Some(input_with(id, access_hash))
 }
 
-fn input_with(id: i64, access_hash: i64) -> tl.enums.InputPeer from {} {
-    if id >= 0 { return .User(tl.types.InputPeerUser { user_id: id, access_hash }) }
-    if id > -CHANNEL_MARK { return .Chat(tl.types.InputPeerChat { chat_id: -id }) }
-    .Channel(tl.types.InputPeerChannel { channel_id: -id - CHANNEL_MARK, access_hash })
+fn input_with(id: i64, access_hash: i64) -> hemogram.tl.enums.InputPeer from {} {
+    if id >= 0 { return .User(hemogram.tl.types.InputPeerUser { user_id: id, access_hash }) }
+    if id > -CHANNEL_MARK { return .Chat(hemogram.tl.types.InputPeerChat { chat_id: -id }) }
+    .Channel(hemogram.tl.types.InputPeerChannel { channel_id: -id - CHANNEL_MARK, access_hash })
 }
 
 /// What is known about a user; just the id if nothing is.
@@ -110,7 +110,7 @@ pub fn Peers.chat(p: Peers, id: i64) -> Chat from {} {
     p.chats.get_cloned(id) ?? Chat { id, kind: if id > -CHANNEL_MARK { .Group } else { .Supergroup } }
 }
 
-pub fn Peers.message(p: Peers, m: tl.types.Message) -> Message from {} {
+pub fn Peers.message(p: Peers, m: hemogram.tl.types.Message) -> Message from {} {
     let chat = p.chat(marked_id(m.peer_id))
     let from_user: Option<User> = .None
     if m.from_id is .Some(f) {
@@ -125,7 +125,7 @@ pub fn Peers.message(p: Peers, m: tl.types.Message) -> Message from {} {
 }
 
 /// Splits what the server sent into events, learning the users and chats it mentions.
-pub fn Peers.events(mut p: Peers, u: tl.enums.Updates) -> Vec<Event> from {} {
+pub fn Peers.events(mut p: Peers, u: hemogram.tl.enums.Updates) -> Vec<Event> from {} {
     let out: Vec<Event> = []
     match u {
         .Updates(x) => {
@@ -140,17 +140,17 @@ pub fn Peers.events(mut p: Peers, u: tl.enums.Updates) -> Vec<Event> from {} {
         }
         .UpdateShort(x) => out.push(p.event(x.update))
         .UpdateShortMessage(x) => {
-            let peer: tl.enums.Peer = .User(tl.types.PeerUser { user_id: x.user_id })
-            out.push(.Message(p.message(tl.types.Message {
+            let peer: hemogram.tl.enums.Peer = .User(hemogram.tl.types.PeerUser { user_id: x.user_id })
+            out.push(.Message(p.message(hemogram.tl.types.Message {
                 id: x.id, out: x.out, silent: x.silent, mentioned: x.mentioned, date: x.date,
                 peer_id: peer, message: x.message.clone(), reply_to: x.reply_to.clone(), entities: x.entities.clone(),
                 fwd_from: x.fwd_from.clone(), via_bot_id: x.via_bot_id,
             })))
         }
         .UpdateShortChatMessage(x) => {
-            let peer: tl.enums.Peer = .Chat(tl.types.PeerChat { chat_id: x.chat_id })
-            let author: tl.enums.Peer = .User(tl.types.PeerUser { user_id: x.from_id })
-            out.push(.Message(p.message(tl.types.Message {
+            let peer: hemogram.tl.enums.Peer = .Chat(hemogram.tl.types.PeerChat { chat_id: x.chat_id })
+            let author: hemogram.tl.enums.Peer = .User(hemogram.tl.types.PeerUser { user_id: x.from_id })
+            out.push(.Message(p.message(hemogram.tl.types.Message {
                 id: x.id, out: x.out, silent: x.silent, mentioned: x.mentioned, date: x.date, from_id: .Some(author),
                 peer_id: peer, message: x.message.clone(), reply_to: x.reply_to.clone(), entities: x.entities.clone(),
                 fwd_from: x.fwd_from.clone(), via_bot_id: x.via_bot_id,
@@ -162,31 +162,31 @@ pub fn Peers.events(mut p: Peers, u: tl.enums.Updates) -> Vec<Event> from {} {
 }
 
 /// Decodes the kinds of update that have a friendly form, and passes the others on as they are.
-/// Matching ids instead of decoding a `tl.enums.Update` keeps some 150 decoders out of programs.
-priv fn Peers.event(p: Peers, u: tl.Raw) -> Event from {} {
-    let r = tl.Reader.new(u.data)
-    let known = try { p.friendly(u.id(), mut r)? } catch { tl.Bad { .. } => .None }
+/// Matching ids instead of decoding a `hemogram.tl.enums.Update` keeps some 150 decoders out of programs.
+priv fn Peers.event(p: Peers, u: hemogram.tl.Raw) -> Event from {} {
+    let r = hemogram.tl.Reader.new(u.data)
+    let known = try { p.friendly(u.id(), mut r)? } catch { hemogram.tl.Bad { .. } => .None }
     known ?? .Other(u.clone())
 }
 
-priv fn Peers.friendly(p: Peers, id: u32, mut r: tl.Reader) -> Option<Event> from {} fails { tl.Bad } {
+priv fn Peers.friendly(p: Peers, id: u32, mut r: hemogram.tl.Reader) -> Option<Event> from {} fails { hemogram.tl.Bad } {
     let _ = r.u32()?
-    if id == tl.types.UpdateNewMessage.id() {
-        if tl.types.UpdateNewMessage.read(mut r)?.message is .Message(m) { return .Some(.Message(p.message(m))) }
-    } else if id == tl.types.UpdateNewChannelMessage.id() {
-        if tl.types.UpdateNewChannelMessage.read(mut r)?.message is .Message(m) { return .Some(.Message(p.message(m))) }
-    } else if id == tl.types.UpdateEditMessage.id() {
-        if tl.types.UpdateEditMessage.read(mut r)?.message is .Message(m) { return .Some(.Edited(p.message(m))) }
-    } else if id == tl.types.UpdateEditChannelMessage.id() {
-        if tl.types.UpdateEditChannelMessage.read(mut r)?.message is .Message(m) { return .Some(.Edited(p.message(m))) }
-    } else if id == tl.types.UpdateDeleteMessages.id() {
-        let x = tl.types.UpdateDeleteMessages.read(mut r)?
+    if id == hemogram.tl.types.UpdateNewMessage.id() {
+        if hemogram.tl.types.UpdateNewMessage.read(mut r)?.message is .Message(m) { return .Some(.Message(p.message(m))) }
+    } else if id == hemogram.tl.types.UpdateNewChannelMessage.id() {
+        if hemogram.tl.types.UpdateNewChannelMessage.read(mut r)?.message is .Message(m) { return .Some(.Message(p.message(m))) }
+    } else if id == hemogram.tl.types.UpdateEditMessage.id() {
+        if hemogram.tl.types.UpdateEditMessage.read(mut r)?.message is .Message(m) { return .Some(.Edited(p.message(m))) }
+    } else if id == hemogram.tl.types.UpdateEditChannelMessage.id() {
+        if hemogram.tl.types.UpdateEditChannelMessage.read(mut r)?.message is .Message(m) { return .Some(.Edited(p.message(m))) }
+    } else if id == hemogram.tl.types.UpdateDeleteMessages.id() {
+        let x = hemogram.tl.types.UpdateDeleteMessages.read(mut r)?
         return .Some(.Deleted { chat: 0, ids: x.messages.clone() })
-    } else if id == tl.types.UpdateDeleteChannelMessages.id() {
-        let x = tl.types.UpdateDeleteChannelMessages.read(mut r)?
+    } else if id == hemogram.tl.types.UpdateDeleteChannelMessages.id() {
+        let x = hemogram.tl.types.UpdateDeleteChannelMessages.read(mut r)?
         return .Some(.Deleted { chat: -CHANNEL_MARK - x.channel_id, ids: x.messages.clone() })
-    } else if id == tl.types.UpdateBotCallbackQuery.id() {
-        let x = tl.types.UpdateBotCallbackQuery.read(mut r)?
+    } else if id == hemogram.tl.types.UpdateBotCallbackQuery.id() {
+        let x = hemogram.tl.types.UpdateBotCallbackQuery.read(mut r)?
         return .Some(.Callback(Callback {
             id: x.query_id,
             from_user: p.user(x.user_id),

@@ -2,36 +2,36 @@
 /// messages around them. https://core.telegram.org/mtproto/service_messages
 ///
 /// Like the handshake this does no I/O. [[Session.pack]] turns a request into a packet and
-/// [[Session.open]] turns a packet into [[Event]]s.
-namespace hemogram.mtproto
+/// [[Session.open]] turns a packet into [[Session.Event]]s.
+namespace hemogram
 
-const RPC_RESULT: u32 = 0xf35c6d01
-const RPC_ERROR: u32 = 0x2144ca19
-const GZIP_PACKED: u32 = 0x3072cfa1
-const MSG_CONTAINER: u32 = 0x73f1f8dc
-const MSGS_ACK: u32 = 0x62d6b459
-const BAD_MSG: u32 = 0xa7eff811
-const BAD_SALT: u32 = 0xedab447b
-const NEW_SESSION: u32 = 0x9ec20908
-const PONG: u32 = 0x347773c5
-const DETAILED_INFO: u32 = 0x276d3ec6
-const NEW_DETAILED_INFO: u32 = 0x809db6df
+priv const RPC_RESULT: u32 = 0xf35c6d01
+priv const RPC_ERROR: u32 = 0x2144ca19
+priv const GZIP_PACKED: u32 = 0x3072cfa1
+priv const MSG_CONTAINER: u32 = 0x73f1f8dc
+priv const MSGS_ACK: u32 = 0x62d6b459
+priv const BAD_MSG: u32 = 0xa7eff811
+priv const BAD_SALT: u32 = 0xedab447b
+priv const NEW_SESSION: u32 = 0x9ec20908
+priv const PONG: u32 = 0x347773c5
+priv const DETAILED_INFO: u32 = 0x276d3ec6
+priv const NEW_DETAILED_INFO: u32 = 0x809db6df
 
 /// Service messages that need nothing from us.
-const IGNORED: [u32; 7] = [0xda69fb52, 0x04deb57d, 0x8cc0d131, 0x7d861a08, 0xe22045fc, 0x62d350c9, 0xae500895]
+priv const IGNORED: [u32; 7] = [0xda69fb52, 0x04deb57d, 0x8cc0d131, 0x7d861a08, 0xe22045fc, 0x62d350c9, 0xae500895]
 
 /// The largest reply we agree to unpack, so a small packet cannot fill memory.
-const MAX_UNPACKED: u64 = 64 << 20
+priv const MAX_UNPACKED: u64 = 64 << 20
 /// How many received ids to remember in order to drop replays.
-const REMEMBERED: u64 = 1024
+priv const REMEMBERED: u64 = 1024
 
-pub enum Event {
+pub enum Session.Event {
     /// The answer to the request sent as `id`.
     Result { id: i64, body: Vec<u8> }
     Failed { id: i64, code: i32, name: str }
     /// The server ignored message `id`; send it again. The session has already been corrected.
     Resend { id: i64 }
-    /// Something the server says on its own: usually a `tl.enums.Updates`.
+    /// Something the server says on its own: usually a `hemogram.tl.enums.Updates`.
     Update { body: Vec<u8> }
 }
 
@@ -88,14 +88,14 @@ pub fn Session.pack(mut s: Session, body: [u8], padding: [u8], now_ns: i64) -> (
     let count: u32 = 0
     if s.acks.len() > 0 {
         let ack = std.bytes.Bytes.new()
-        tl.types.MsgsAck { msg_ids: std.mem.take(mut s.acks) }.write(mut ack)
+        hemogram.tl.types.MsgsAck { msg_ids: std.mem.take(mut s.acks) }.write(mut ack)
         let ack_id = next_id(mut s, now_ns)
         put_message(mut inner, ack_id, s.content_count * 2, ack)
         count += 1
     }
     if s.missing.len() > 0 {
         let ask = std.bytes.Bytes.new()
-        tl.types.MsgResendReq { msg_ids: std.mem.take(mut s.missing) }.write(mut ask)
+        hemogram.tl.types.MsgResendReq { msg_ids: std.mem.take(mut s.missing) }.write(mut ask)
         let ask_id = next_id(mut s, now_ns)
         put_message(mut inner, ask_id, s.content_count * 2, ask)
         count += 1
@@ -123,16 +123,16 @@ pub fn Session.pack(mut s: Session, body: [u8], padding: [u8], now_ns: i64) -> (
         list.push_bytes(inner)
         put_message(mut plain, outer, s.content_count * 2, list)
     }
-    plain.push_bytes(padding[0..hemogram.crypto.padding_len(plain.len())])
-    (id, hemogram.crypto.encrypt_message(s.key, plain.into_vec(), .Client))
+    plain.push_bytes(padding[0..padding_len(plain.len())])
+    (id, encrypt_message(s.key, plain.into_vec(), .Client))
 }
 
 /// Opens a packet from the server. `now_ns` is local unix time in nanoseconds.
-pub fn Session.open(mut s: Session, packet: [u8], now_ns: i64) -> Vec<Event> from {} fails { Violation } {
-    let plain = try { hemogram.crypto.decrypt_message(s.key, packet, .Server)? } catch {
-        hemogram.crypto.DecryptError.BadLength => fail Violation { what: "packet has an impossible length" }
-        hemogram.crypto.DecryptError.WrongAuthKey => fail Violation { what: "packet is for another key" }
-        hemogram.crypto.DecryptError.WrongMsgKey => fail Violation { what: "packet was corrupted or forged" }
+pub fn Session.open(mut s: Session, packet: [u8], now_ns: i64) -> Vec<Session.Event> from {} fails { Violation } {
+    let plain = try { decrypt_message(s.key, packet, .Server)? } catch {
+        DecryptError.BadLength => fail Violation { what: "packet has an impossible length" }
+        DecryptError.WrongAuthKey => fail Violation { what: "packet is for another key" }
+        DecryptError.WrongMsgKey => fail Violation { what: "packet was corrupted or forged" }
     }
     // salt, session, id, seq, length
     if plain.len() < 32 { fail Violation { what: "packet is too short" } }
@@ -141,7 +141,7 @@ pub fn Session.open(mut s: Session, packet: [u8], now_ns: i64) -> Vec<Event> fro
     if len % 4 != 0 || len + 32 > plain.len() || plain.len() - 32 - len < 12 || plain.len() - 32 - len > 1024 {
         fail Violation { what: "packet padding is out of bounds" }
     }
-    let events: Vec<Event> = []
+    let events: Vec<Session.Event> = []
     let id = std.bytes.load_u64_le(plain, 16).to_i64()
     let seq = std.bytes.load_u32_le(plain, 24)
     receive(mut s, id, seq, plain[32..32 + len], now_ns, 0, mut events)?
@@ -160,12 +160,12 @@ priv fn remember(mut s: Session, id: i64) -> bool {
     true
 }
 
-priv fn undecodable(e: tl.Bad) -> Violation { Violation { what: "undecodable service message (byte ${e.at})" } }
+priv fn undecodable(e: hemogram.tl.Bad) -> Violation { Violation { what: "undecodable service message (byte ${e.at})" } }
 
 /// The request an error about `id` is really about.
 priv fn blamed(s: Session, id: i64) -> i64 { if s.container_id == id { s.contained_id } else { id } }
 
-priv fn receive(mut s: Session, id: i64, seq: u32, body: [u8], now_ns: i64, depth: u64, mut events: Vec<Event>) fails { Violation } {
+priv fn receive(mut s: Session, id: i64, seq: u32, body: [u8], now_ns: i64, depth: u64, mut events: Vec<Session.Event>) fails { Violation } {
     if id & 1 == 0 { fail Violation { what: "server message has a client id" } }
     if body.len() < 4 { fail Violation { what: "empty message" } }
     let kind = std.bytes.load_u32_le(body, 0)
@@ -187,7 +187,7 @@ priv fn receive(mut s: Session, id: i64, seq: u32, body: [u8], now_ns: i64, dept
 
     if kind == GZIP_PACKED {
         if depth > 1 { fail Violation { what: "nested compression" } }
-        let plain = try { unpack(body)? } catch { tl.Bad { at, id: bad } => fail undecodable(tl.Bad { at, id: bad }), Violation { what } => fail Violation { what } }
+        let plain = try { unpack(body)? } catch { hemogram.tl.Bad { at, id: bad } => fail undecodable(hemogram.tl.Bad { at, id: bad }), Violation { what } => fail Violation { what } }
         return receive(mut s, id, seq, plain, now_ns, depth + 1, mut events)?
     }
 
@@ -195,7 +195,7 @@ priv fn receive(mut s: Session, id: i64, seq: u32, body: [u8], now_ns: i64, dept
     if seq & 1 == 1 { s.acks.push(id) }
     if !remember(mut s, id) { return }
 
-    let r = tl.Reader.new(body)
+    let r = hemogram.tl.Reader.new(body)
     try {
         if kind == RPC_RESULT {
             let _ = r.u32()?
@@ -203,14 +203,14 @@ priv fn receive(mut s: Session, id: i64, seq: u32, body: [u8], now_ns: i64, dept
             let result = r.rest().data
             if result.len() >= 4 && std.bytes.load_u32_le(result, 0) == GZIP_PACKED { result = unpack(result)? }
             if result.len() >= 4 && std.bytes.load_u32_le(result, 0) == RPC_ERROR {
-                let e = tl.Reader.new(result)
-                let .RpcError(err) = tl.enums.RpcError.read(mut e)?
+                let e = hemogram.tl.Reader.new(result)
+                let .RpcError(err) = hemogram.tl.enums.RpcError.read(mut e)?
                 events.push(.Failed { id: request, code: err.error_code, name: err.error_message.clone() })
             } else {
                 events.push(.Result { id: request, body: result })
             }
         } else if kind == BAD_SALT || kind == BAD_MSG {
-            match tl.enums.BadMsgNotification.read(mut r)? {
+            match hemogram.tl.enums.BadMsgNotification.read(mut r)? {
                 .BadServerSalt(x) => {
                     s.salt = x.new_server_salt
                     events.push(.Resend(blamed(s, x.bad_msg_id)))
@@ -229,13 +229,13 @@ priv fn receive(mut s: Session, id: i64, seq: u32, body: [u8], now_ns: i64, dept
                 }
             }
         } else if kind == NEW_SESSION {
-            let .Created(x) = tl.enums.NewSession.read(mut r)?
+            let .Created(x) = hemogram.tl.enums.NewSession.read(mut r)?
             s.salt = x.server_salt
         } else if kind == PONG {
-            let .Pong(x) = tl.enums.Pong.read(mut r)?
+            let .Pong(x) = hemogram.tl.enums.Pong.read(mut r)?
             events.push(.Result { id: x.msg_id, body: std.slice.to_vec(body) })
         } else if kind == DETAILED_INFO || kind == NEW_DETAILED_INFO {
-            let answer = match tl.enums.MsgDetailedInfo.read(mut r)? {
+            let answer = match hemogram.tl.enums.MsgDetailedInfo.read(mut r)? {
                 .MsgDetailedInfo(x) => x.answer_msg_id
                 .MsgNewDetailedInfo(x) => x.answer_msg_id
             }
@@ -244,14 +244,14 @@ priv fn receive(mut s: Session, id: i64, seq: u32, body: [u8], now_ns: i64, dept
             events.push(.Update(std.slice.to_vec(body)))
         }
     } catch {
-        tl.Bad { at, id: bad } => fail undecodable(tl.Bad { at, id: bad })
+        hemogram.tl.Bad { at, id: bad } => fail undecodable(hemogram.tl.Bad { at, id: bad })
         Violation { what } => fail Violation { what }
     }
 }
 
 /// The contents of `gzip_packed#3072cfa1 packed_data:bytes`.
-priv fn unpack(body: [u8]) -> Vec<u8> fails { tl.Bad, Violation } {
-    let r = tl.Reader.new(body)
+priv fn unpack(body: [u8]) -> Vec<u8> fails { hemogram.tl.Bad, Violation } {
+    let r = hemogram.tl.Reader.new(body)
     let _ = r.u32()?
     let packed = r.bytes()?
     std.compress.gzip.decompress(packed, MAX_UNPACKED) ?? { fail Violation { what: "corrupt gzip data" } }

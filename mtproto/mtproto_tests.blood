@@ -1,12 +1,10 @@
-namespace hemogram.mtproto
+namespace hemogram
 
-priv fn hex(s: str) -> Vec<u8> { std.enc.hex_decode_vec(s) ?? [] }
-priv fn same(a: [u8], b: [u8]) -> bool { std.enc.hex_str(a) == std.enc.hex_str(b) }
 
 /// A real exchange with Telegram, recorded by grammers (MIT OR Apache-2.0): given the same
 /// randomness we must send the same bytes and arrive at the same key.
 test "a recorded key exchange replays byte for byte" {
-    let (ask1, s1) = start(hex("4e44b426241e8b839153122d44585ac6"))
+    let (ask1, s1) = start_handshake(hex("4e44b426241e8b839153122d44585ac6"))
     assert same(ask1, hex("f18e7ebe4e44b426241e8b839153122d44585ac6"))
     let (ask2, s2) = s1.next(hex("632416054e44b426241e8b839153122d44585ac665ba0b393e1094329eda2c42d62833030819546f942a11278d00000015c4b51c0300000003268d20df9858b2029f4ba16d109296216be86c022bb4c3"), hex("b9dce68b05ef760fa7edfefeff45aaa8afbac11dc3d333bc3132fd16ab816d63ed93c5bef9d0452add8164a2d5df5804277ee5a06fd4523372707ddbd8106d03766d76fb8bec672bdcddcd225f7766b83663b32a0fda1055175c5582edd10430937666be4fd15510ba5f19aa645973b6e4e9270efac25b58741635fe84dd0af07a4686f750bf34de1073f1e7fa24e9b01a76e537504bd52b8195e5b78c9af2baa982454e1a99eeae0f35944089ad12726d2433a2c18c9698a725364f9c4e939ce4f1aee3891e58b85de90c88cc2eaef5db1841a594c0edc13cb4b7480a7e564fe892f82282d03ed07eb5ceac6644247bb137241166fe194756dfcffd68c6c345"))?
     assert same(ask2, hex("bee412d74e44b426241e8b839153122d44585ac665ba0b393e1094329eda2c42d62833030444b2e50d000000045e63ac8100000003268d20df9858b2fe0001007ec37ca8a84aa1b26d21bc8ac28b261ffa57b44e29f0d6722261e9b436059cc80ae9768a3ae4fbefe46cfbb76b88a1f80a1ebd95ae5d17bf655ed1015755e04c483a01cf4094a0830864054a71a0ac8a5ec34d6b24a69bf66c9654b32a8c65b0302718351b28f72a9a49610d5259b6edb6da37acc5fedc47d1a09c58df2c7eccbfaf54dfe123ebc253d9069f74e8be128051e5d280b3c9a5e8d3c6da344cb7374a6d410d4e088cc0eda3d8b1108ba4f4a85d79fbd2758000723780bc5459f59fd1cea1b511b77cc1411781d3feb57b14a97726cf3d2146cf43e648a69ff9cb5d48a31f543bd5bc3a023cf382d86d36bbfbbcb5e4a136acee25fd8e3e597e714d"))
@@ -19,7 +17,7 @@ test "a recorded key exchange replays byte for byte" {
 }
 
 test "a key exchange with altered replies is refused" {
-    let (_, s1) = start(hex("4e44b426241e8b839153122d44585ac6"))
+    let (_, s1) = start_handshake(hex("4e44b426241e8b839153122d44585ac6"))
     let pq = hex("632416054e44b426241e8b839153122d44585ac665ba0b393e1094329eda2c42d62833030819546f942a11278d00000015c4b51c0300000003268d20df9858b2029f4ba16d109296216be86c022bb4c3")
     pq[5] ^= 1
     assert (try s1.next(pq, hex("b9dce68b05ef760fa7edfefeff45aaa8afbac11dc3d333bc3132fd16ab816d63ed93c5bef9d0452add8164a2d5df5804277ee5a06fd4523372707ddbd8106d03766d76fb8bec672bdcddcd225f7766b83663b32a0fda1055175c5582edd10430937666be4fd15510ba5f19aa645973b6e4e9270efac25b58741635fe84dd0af07a4686f750bf34de1073f1e7fa24e9b01a76e537504bd52b8195e5b78c9af2baa982454e1a99eeae0f35944089ad12726d2433a2c18c9698a725364f9c4e939ce4f1aee3891e58b85de90c88cc2eaef5db1841a594c0edc13cb4b7480a7e564fe892f82282d03ed07eb5ceac6644247bb137241166fe194756dfcffd68c6c345"))) is .Err
@@ -33,17 +31,17 @@ test "a key exchange with altered replies is refused" {
     assert (try s3.finish(confirm)) is .Err
 }
 
-const NOW: i64 = 1_700_000_000_000_000_000
+priv const NOW: i64 = 1_700_000_000_000_000_000
 
 priv fn test_key() -> Vec<u8> { [(i * 7 + 3).to_u8() for i in 0..256] }
 priv fn client() -> Session { Session.new(test_key(), 77, 1234, 0) }
 priv fn pad() -> Vec<u8> { Vec.filled(32, 9) }
 
 /// What the server sees in a packet of ours: salt, session, id, sequence number and body.
-struct Seen { salt: i64, session: i64, id: i64, seq: u32, body: Vec<u8> }
+priv struct Seen { salt: i64, session: i64, id: i64, seq: u32, body: Vec<u8> }
 
-priv fn serve_open(packet: [u8]) -> Seen fails { hemogram.crypto.DecryptError } {
-    let p = hemogram.crypto.decrypt_message(test_key(), packet, .Client)?
+priv fn serve_open(packet: [u8]) -> Seen fails { DecryptError } {
+    let p = decrypt_message(test_key(), packet, .Client)?
     let len = std.bytes.load_u32_le(p, 28).to_u64()
     Seen {
         salt: std.bytes.load_u64_le(p, 0).to_i64(),
@@ -63,8 +61,8 @@ priv fn serve(session: i64, id: i64, seq: u32, body: [u8]) -> Vec<u8> {
     out.push_u32_le(seq)
     out.push_u32_le(body.len().to_u32())
     out.push_bytes(body)
-    out.push_bytes(pad()[0..hemogram.crypto.padding_len(out.len())])
-    hemogram.crypto.encrypt_message(test_key(), out.into_vec(), .Server)
+    out.push_bytes(pad()[0..padding_len(out.len())])
+    encrypt_message(test_key(), out.into_vec(), .Server)
 }
 
 priv fn result_for(id: i64, body: [u8]) -> Vec<u8> {
@@ -75,7 +73,7 @@ priv fn result_for(id: i64, body: [u8]) -> Vec<u8> {
     out.into_vec()
 }
 
-const SERVER_ID: i64 = (1_700_000_000i64 << 32) + 1
+priv const SERVER_ID: i64 = (1_700_000_000i64 << 32) + 1
 
 test "a request goes out and its answer comes back" {
     let s = client()
@@ -113,7 +111,7 @@ test "message ids keep growing when the clock does not" {
 test "rpc errors name the request" {
     let s = client()
     let err = std.bytes.Bytes.new()
-    tl.types.RpcError { error_code: 420, error_message: "FLOOD_WAIT_7" }.write(mut err)
+    hemogram.tl.types.RpcError { error_code: 420, error_message: "FLOOD_WAIT_7" }.write(mut err)
     let events = s.open(serve(77, SERVER_ID, 1, result_for(8, err)), NOW)?
     assert events[0] is .Failed { id, code, name } && id == 8 && code == 420 && name == "FLOOD_WAIT_7"
 }
@@ -124,7 +122,7 @@ test "a wrong salt is adopted and the request resent, even from a container" {
     let (id, packet) = s.pack([1u8, 2, 3, 4], pad(), NOW)
     let container = serve_open(packet)?.id
     let bad = std.bytes.Bytes.new()
-    tl.types.BadServerSalt { bad_msg_id: container, bad_msg_seqno: 0, error_code: 48, new_server_salt: 999 }.write(mut bad)
+    hemogram.tl.types.BadServerSalt { bad_msg_id: container, bad_msg_seqno: 0, error_code: 48, new_server_salt: 999 }.write(mut bad)
     let events = s.open(serve(77, SERVER_ID + 4, 0, bad), NOW)?
     assert events[0] is .Resend(of) && of == id
     let (_, again) = s.pack([1u8, 2, 3, 4], pad(), NOW)
@@ -136,7 +134,7 @@ test "a wrong clock is corrected from the server's message id" {
     let fast = NOW + 3_600_000_000_000
     let (id, _) = s.pack([1u8, 2, 3, 4], pad(), fast)
     let bad = std.bytes.Bytes.new()
-    tl.types.BadMsgNotification { bad_msg_id: id, bad_msg_seqno: 1, error_code: 17 }.write(mut bad)
+    hemogram.tl.types.BadMsgNotification { bad_msg_id: id, bad_msg_seqno: 1, error_code: 17 }.write(mut bad)
     let events = s.open(serve(77, SERVER_ID, 0, bad), fast)?
     assert events[0] is .Resend(of) && of == id
     assert s.time_offset == -3600
@@ -149,7 +147,7 @@ test "containers and gzip are unpacked" {
     let zipped = std.bytes.Bytes.new()
     zipped.push_u32_le(GZIP_PACKED)
     let long: Vec<u8> = Vec.filled(4000, 42)
-    tl.put_bytes(mut zipped, std.compress.gzip.compress(long))
+    hemogram.tl.put_bytes(mut zipped, std.compress.gzip.compress(long))
     let one = result_for(12, zipped)
     let list = std.bytes.Bytes.new()
     list.push_u32_le(MSG_CONTAINER)
@@ -173,12 +171,12 @@ test "replays are acknowledged but not delivered twice" {
 test "an answer we missed is asked for again" {
     let s = client()
     let info = std.bytes.Bytes.new()
-    tl.types.MsgNewDetailedInfo { answer_msg_id: SERVER_ID, bytes: 100, status: 0 }.write(mut info)
+    hemogram.tl.types.MsgNewDetailedInfo { answer_msg_id: SERVER_ID, bytes: 100, status: 0 }.write(mut info)
     let _ = s.open(serve(77, SERVER_ID + 4, 0, info), NOW)?
     let (_, packet) = s.pack([], pad(), NOW)
     let seen = serve_open(packet)?
-    let r = tl.Reader.new(seen.body)
-    assert tl.enums.MsgResendReq.read(mut r)? is .MsgResendReq(q) && q.msg_ids.len() == 1 && q.msg_ids[0] == SERVER_ID
+    let r = hemogram.tl.Reader.new(seen.body)
+    assert hemogram.tl.enums.MsgResendReq.read(mut r)? is .MsgResendReq(q) && q.msg_ids.len() == 1 && q.msg_ids[0] == SERVER_ID
 }
 
 test "packets that break the rules end the connection" {

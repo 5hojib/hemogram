@@ -1,4 +1,4 @@
-/// The friendly side of Telegram's types: what `tl.types` says in fifty fields, said in six.
+/// The friendly side of Telegram's types: what `hemogram.tl.types` says in fifty fields, said in six.
 namespace hemogram
 
 pub struct User {
@@ -35,7 +35,7 @@ pub struct Message {
     /// The message this one replies to, or 0.
     pub reply_to: i32
     /// Everything Telegram said about it, including the media.
-    pub raw: tl.types.Message
+    pub raw: hemogram.tl.types.Message
 }
 
 /// Someone pressed an inline button.
@@ -53,8 +53,8 @@ pub enum Event {
     Callback(Callback)
     /// `chat` is 0 when Telegram does not say, which is always so outside channels.
     Deleted { chat: i64, ids: Vec<i32> }
-    /// Anything without a friendly form yet: decode it with `tl.enums.Update.from_raw(raw)`.
-    Other(tl.Raw)
+    /// Anything without a friendly form yet: decode it with `hemogram.tl.enums.Update.from_raw(raw)`.
+    Other(hemogram.tl.Raw)
 }
 
 pub fn User.full_name(u: User) -> str {
@@ -85,14 +85,14 @@ pub fn Message.args(m: Message) -> str {
 priv fn is_space(c: u8) -> bool { c == ' ' || c == '\n' || c == '\t' }
 
 /// Anything that names a chat: an id, `"me"`, `"@username"`, a [[Chat]], [[User]] or [[Message]].
-pub enum Target { Id(i64), Name(str), Peer(tl.enums.InputPeer) }
+pub enum Target { Id(i64), Name(str), Peer(hemogram.tl.enums.InputPeer) }
 pub trait ToChat { fn target(x: Self) -> Target; }
 impl ToChat for i64 { fn target(x: i64) -> Target { .Id(x) } }
 impl ToChat for str { fn target(x: str) -> Target { .Name(x.clone()) } }
 impl ToChat for Chat { fn target(x: Chat) -> Target { .Id(x.id) } }
 impl ToChat for User { fn target(x: User) -> Target { .Id(x.id) } }
 impl ToChat for Message { fn target(x: Message) -> Target { .Id(x.chat.id) } }
-impl ToChat for tl.enums.InputPeer { fn target(x: tl.enums.InputPeer) -> Target { .Peer(x.clone()) } }
+impl ToChat for hemogram.tl.enums.InputPeer { fn target(x: hemogram.tl.enums.InputPeer) -> Target { .Peer(x.clone()) } }
 
 /// A button under a message.
 pub enum Button {
@@ -111,25 +111,25 @@ pub struct Extras {
     pub buttons: Vec<Vec<Button>> = []
 }
 
-fn Extras.markup(x: Extras) -> Option<tl.enums.ReplyMarkup> from {} {
+fn Extras.markup(x: Extras) -> Option<hemogram.tl.enums.ReplyMarkup> from {} {
     if x.buttons.len() == 0 { return .None }
-    let rows: Vec<tl.enums.KeyboardInlineButtonRow> = []
+    let rows: Vec<hemogram.tl.enums.KeyboardInlineButtonRow> = []
     for row in x.buttons {
-        let buttons: Vec<tl.enums.KeyboardInlineButton> = []
+        let buttons: Vec<hemogram.tl.enums.KeyboardInlineButton> = []
         for b in row {
-            let made: tl.types.KeyboardInlineButton = match b {
-                .Callback { text, data } => tl.types.KeyboardInlineButton {
+            let made: hemogram.tl.types.KeyboardInlineButton = match b {
+                .Callback { text, data } => hemogram.tl.types.KeyboardInlineButton {
                     text: text.clone(),
-                    type: .Callback(tl.types.InlineButtonTypeCallback { data: std.slice.to_vec(data) }),
+                    type: .Callback(hemogram.tl.types.InlineButtonTypeCallback { data: std.slice.to_vec(data) }),
                 }
-                .Url { text, url } => tl.types.KeyboardInlineButton {
+                .Url { text, url } => hemogram.tl.types.KeyboardInlineButton {
                     text: text.clone(),
-                    type: .Url(tl.types.InlineButtonTypeUrl { url: url.clone() }),
+                    type: .Url(hemogram.tl.types.InlineButtonTypeUrl { url: url.clone() }),
                 }
             }
             buttons.push(.KeyboardInlineButton(made))
         }
-        rows.push(.KeyboardInlineButtonRow(tl.types.KeyboardInlineButtonRow { buttons }))
+        rows.push(.KeyboardInlineButtonRow(hemogram.tl.types.KeyboardInlineButtonRow { buttons }))
     }
-    .Some(.ReplyInlineMarkup(tl.types.ReplyInlineMarkup { rows }))
+    .Some(.ReplyInlineMarkup(hemogram.tl.types.ReplyInlineMarkup { rows }))
 }

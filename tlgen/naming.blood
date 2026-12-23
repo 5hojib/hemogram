@@ -1,0 +1,34 @@
+/// From TL names to Blood names.
+namespace tlgen
+
+/// Field names Blood reserves; they get a trailing underscore.
+const RESERVED: [str; 31] = ["if", "else", "match", "self", "test", "for", "let", "mut", "struct", "move", "enum", "fn", "provide", "const", "break", "continue", "while", "return", "loop", "defer", "is", "requires", "true", "false", "ensures", "namespace", "priv", "try", "region", "recur", "errdefer"]
+
+/// `inputPeerSelf` -> `InputPeerSelf`, `req_DH_params` -> `ReqDHParams`; keeps no namespace.
+pub fn pascal(name: str) -> str {
+    let out = ""
+    for word in name.split("_") {
+        if word.is_empty() { continue }
+        let c = word.byte(0)
+        if c >= 'a' && c <= 'z' {
+            out.push_byte(c - 32)
+            out.push(word[1..word.len()])
+        } else {
+            out.push(word)
+        }
+    }
+    out
+}
+
+/// `messages.sendMessage` -> `messages.SendMessage`.
+priv fn path(name: str) -> str {
+    let (space, rest) = split_pair(name, ".")
+    if rest.is_empty() { pascal(space) } else { "$space.${pascal(rest)}" }
+}
+
+priv fn base(name: str) -> str {
+    let (first, rest) = split_pair(name, ".")
+    pascal(if rest.is_empty() { first } else { rest })
+}
+
+priv fn ident(name: str) -> str { if has(RESERVED, name) { "${name}_" } else { name.clone() } }

@@ -1,24 +1,24 @@
 /// The SRP proof that answers a two-step verification password check without sending the password.
 /// https://core.telegram.org/api/srp
-namespace hemogram.crypto
+namespace hemogram
 
 /// The 2048-bit safe prime Telegram has always used. Checking a fresh prime means running a
 /// primality test on the server's say-so, so hemogram refuses any other one instead.
-const DH_PRIME: str = "c71caeb9c6b1c9048e6c522f70f13f73980d40238e3e21c14934d037563d930f48198a0aa7c14058229493d22530f4dbfa336f6e0ac925139543aed44cce7c3720fd51f69458705ac68cd4fe6b6b13abdc9746512969328454f18faf8c595f642477fe96bb2a941d5bcd1d4ac8cc49880708fa9b378e3c4f3a9060bee67cf9a4a4a695811051907e162753b56b0f6b410dba74d8a84b2a14b3144e0ef1284754fd17ed950d5965b4b9dd46582db1178d169c6bc465b0d6ff9ca3928fef5b9ae4e418fc15e83ebea0f87fa9ff5eed70050ded2849f47bf959d956850ce929851f0d8115f635b105ee2e4e15d04b2454bf6f4fadf034b10403119cd8e3b92fcc5b"
+priv const DH_PRIME: str = "c71caeb9c6b1c9048e6c522f70f13f73980d40238e3e21c14934d037563d930f48198a0aa7c14058229493d22530f4dbfa336f6e0ac925139543aed44cce7c3720fd51f69458705ac68cd4fe6b6b13abdc9746512969328454f18faf8c595f642477fe96bb2a941d5bcd1d4ac8cc49880708fa9b378e3c4f3a9060bee67cf9a4a4a695811051907e162753b56b0f6b410dba74d8a84b2a14b3144e0ef1284754fd17ed950d5965b4b9dd46582db1178d169c6bc465b0d6ff9ca3928fef5b9ae4e418fc15e83ebea0f87fa9ff5eed70050ded2849f47bf959d956850ce929851f0d8115f635b105ee2e4e15d04b2454bf6f4fadf034b10403119cd8e3b92fcc5b"
 
 /// Whether `(prime, g)` is a group we accept: the known prime with a generator valid for it.
-pub fn known_group(prime: [u8], g: i32) -> bool {
+priv fn known_group(prime: [u8], g: i32) -> bool {
     (g == 3 || g == 4 || g == 5 || g == 7) && std.enc.hex_str(prime) == DH_PRIME
 }
 
 /// Whether `2^(2048-64) < x < prime - 2^(2048-64)`, the range the documentation asks for.
-pub fn in_safe_range(x: [u8], prime: [u8]) -> bool {
+priv fn in_safe_range(x: [u8], prime: [u8]) -> bool {
     let low = std.bigint.BigInt.one().shl(2048 - 64)
     let v = big_from_be(x)
     v > low && v < big_from_be(prime).sub(low)
 }
 
-pub struct SrpProof { pub m1: Vec<u8>, pub g_a: Vec<u8> }
+priv struct SrpProof { pub m1: Vec<u8>, pub g_a: Vec<u8> }
 
 priv fn salted(data: [u8], salt: [u8]) -> [u8; 32] { sha256_of([salt, data, salt]) }
 
@@ -40,7 +40,7 @@ priv fn pbkdf2_block(password: [u8], salt: [u8], rounds: u64) -> [u8; 64] {
 }
 
 /// Computes `M1` and `A` for `inputCheckPasswordSRP`. `a` is 256 bytes of fresh randomness.
-pub fn srp_proof(password: [u8], salt1: [u8], salt2: [u8], g: i32, prime: [u8], g_b: [u8], a: [u8]) -> SrpProof requires prime.len() == 256 {
+priv fn srp_proof(password: [u8], salt1: [u8], salt2: [u8], g: i32, prime: [u8], g_b: [u8], a: [u8]) -> SrpProof requires prime.len() == 256 {
     let p = big_from_be(prime)
     let g_bytes = pad_left([g.to_u8()], 256)
     let gb = pad_left(g_b, 256)

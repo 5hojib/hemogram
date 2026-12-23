@@ -1,0 +1,61 @@
+/// The TL schema compiler: reads `.tl` files and writes the Blood definitions in `tl/gen/`.
+///
+///     cd tlgen && blood run --release
+///
+/// Each constructor becomes a struct in `hemogram.tl.types`, each type an enum in `hemogram.tl.enums`, and each
+/// method a struct in `hemogram.tl.fns`, all with `read` and `write`.
+namespace tlgen
+
+pub struct Output { types: std.bytes.Bytes, enums: std.bytes.Bytes, fns: std.bytes.Bytes, shapes: std.bytes.Bytes }
+
+/// Compiles the two schemas. MTProto's own methods get no `send`: they are not RPC calls.
+pub fn generate(mtproto: str, api: str) -> Output fails { SyntaxError } {
+    let defs: Vec<Def> = []
+    parse(mtproto, mut defs)?
+    let first_api = defs.len()
+    parse(api, mut defs)?
+    let _ = check_depth(defs)?
+    let plain = plain_types(defs)
+
+    let layer = std.num.parse_u32(split_pair(split_pair(api, "LAYER ").1, "\n").0.trim()) ?? 0
+    let types = std.bytes.Bytes.new()
+    let enums = std.bytes.Bytes.new()
+    let fns = std.bytes.Bytes.new()
+    types.push_str(HEADER)
+    enums.push_str(HEADER)
+    fns.push_str(HEADER)
+    fns.push_str("/// The API layer the schema describes.\npub const LAYER: i32 = $layer\n")
+
+    let groups = std.OrderedMap.new<str, Vec<u64>>()
+    for i in 0..defs.len() {
+        let d: view Def = defs[i]
+        if d.function { emit_fn(mut fns, d, i >= first_api, plain); continue }
+        let group = groups.get_cloned(d.result) ?? []
+        group.push(i)
+        groups.insert(d.result.clone(), group)
+        if d.fields.len() == 0 { continue }
+        let full = "hemogram.tl.types.${path(d.name)}"
+        emit_struct(mut types, full, d, true, plain)
+        emit_write(mut types, full, d, true)
+        emit_read(mut types, full, d)
+        if has(LAZY, d.result) { emit_id(mut types, full, d) }
+    }
+    groups.for_each { ty, group => emit_enum(mut enums, ty, group, defs, plain) }
+    Output { types, enums, fns, shapes: emit_shapes(defs)? }
+}
+
+pub fn main() -> u8 needs { std.sys.Fs, std.sys.Stdio } {
+    try {
+        let out = generate(std.sys.Fs.read_text("../schema/mtproto.tl")?, std.sys.Fs.read_text("../schema/api.tl")?)?
+        std.sys.Fs.make_dir_all("../tl/gen")?
+        std.sys.Fs.write("../tl/gen/types.blood", out.types.into_vec())?
+        std.sys.Fs.write("../tl/gen/enums.blood", out.enums.into_vec())?
+        std.sys.Fs.write("../tl/gen/fns.blood", out.fns.into_vec())?
+        std.sys.Fs.write("../tl/gen/shapes.blood", out.shapes.into_vec())?
+        0
+    } catch {
+        SyntaxError { line, text } => { std.sys.Stdio.eprintln("schema line $line: $text"); 1 }
+        std.sys.IoError { path: p, .. } => { std.sys.Stdio.eprintln("cannot read or write $p"); 1 }
+        std.Malformed { .. } => { std.sys.Stdio.eprintln("a schema is not UTF-8"); 1 }
+    }
+}

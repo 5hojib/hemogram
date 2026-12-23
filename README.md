@@ -113,3 +113,8 @@ it still runs when the code it generates does not compile.
 ## Credits
 
 The design and the cryptographic test vectors come from grammers (MIT OR Apache-2.0).
+grammers is Copyright (c) 2021 Lonami.
+
+## License
+
+[MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option.

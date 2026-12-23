@@ -1,4 +1,4 @@
-/// A bot that repeats what it is told in private chats.
+/// A bot that repeats what it is told in private chats. `/ping` answers with how long sending a message takes.
 ///
 ///     TG_API_ID=... TG_API_HASH=... TG_BOT_TOKEN=... blood run hemogram.examples.echo_bot.main
 namespace hemogram.examples.echo_bot
@@ -8,6 +8,11 @@ layer Echo: hemogram.Handlers needs { hemogram.Online } {
         if m.outgoing || !m.is_private() { return }
         if m.is_command("start") {
             app.reply(m, "Say something!")?
+        } else if m.is_command("ping") {
+            let began = std.sys.Clock.now()
+            let sent = app.send_message(m, "Pong!", reply_to: m.id)?
+            let took_ms = (std.sys.Clock.now() - began) / 1_000_000
+            app.edit(sent, "Pong! $took_ms ms")?
         } else {
             app.reply(m, m.text)?
         }

@@ -35,7 +35,7 @@ pub linear struct Client {
     priv options: Options
     /// Whether this connection has been told who we are.
     priv introduced: bool = false
-    priv updates: Vec<Vec<u8>> = []
+    priv updates: std.VecDeque<Vec<u8>> = std.VecDeque.new()
     priv last_sent_ns: u64 = 0
     pub peers: Peers
     /// The signed-in account, once [[start]] has asked.
@@ -211,7 +211,7 @@ priv fn Client.poll(mut c: Client, deadline: u64) -> Option<Vec<hemogram.mtproto
     }
     let rest: Vec<hemogram.mtproto.Event> = []
     for e in move events {
-        if e is .Update(body) { c.updates.push(body.clone()) } else { rest.push(e) }
+        if e is .Update(body) { c.updates.push_back(body.clone()) } else { rest.push(e) }
     }
     .Some(rest)
 }
@@ -307,8 +307,7 @@ pub fn Client.next_update(mut c: Client, timeout_s: u64) -> Option<tl.enums.Upda
 priv fn Client.wait_update(mut c: Client, timeout_s: u64) -> Option<tl.enums.Updates> from {} needs { Network } fails { Error } {
     let deadline = std.sys.Clock.now() + timeout_s * NS
     while true {
-        while c.updates.len() > 0 {
-            let body = c.updates.remove(0) ?? []
+        while c.updates.pop_front() is .Some(body) {
             let r = tl.Reader.new(body)
             // A newer layer may send constructors this schema lacks; skip those.
             if (try tl.enums.Updates.read(mut r)) is .Ok(u) { return .Some(u.clone()) }

@@ -7,6 +7,7 @@ namespace hemogram.mtproto
 /// A reply that proves the server (or someone in between) is not following the exchange.
 pub struct HandshakeError { pub what: str }
 
+@derive(Copy)
 pub struct AwaitPq { priv nonce: [u8; 16] }
 pub struct AwaitDhParams { priv nonce: [u8; 16], priv server_nonce: [u8; 16], priv new_nonce: Vec<u8> }
 pub struct AwaitDhResult { priv nonce: [u8; 16], priv server_nonce: [u8; 16], priv new_nonce: Vec<u8>, priv auth_key: Vec<u8>, priv time_offset: i64 }

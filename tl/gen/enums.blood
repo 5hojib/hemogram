@@ -43,6 +43,7 @@ pub fn tl.enums.PQInnerData.read(mut r: tl.Reader) -> tl.enums.PQInnerData from 
     }
 }
 /// `BindAuthKeyInner`
+@derive(Copy)
 pub enum tl.enums.BindAuthKeyInner {
     BindAuthKeyInner(tl.types.BindAuthKeyInner)
 }
@@ -110,6 +111,7 @@ pub fn tl.enums.ClientDHInnerData.read(mut r: tl.Reader) -> tl.enums.ClientDHInn
     }
 }
 /// `Set_client_DH_params_answer`
+@derive(Copy)
 pub enum tl.enums.SetClientDHParamsAnswer {
     DhGenOk(tl.types.DhGenOk)
     DhGenRetry(tl.types.DhGenRetry)
@@ -132,6 +134,7 @@ pub fn tl.enums.SetClientDHParamsAnswer.read(mut r: tl.Reader) -> tl.enums.SetCl
     }
 }
 /// `DestroyAuthKeyRes`
+@derive(Copy)
 pub enum tl.enums.DestroyAuthKeyRes {
     DestroyAuthKeyOk
     DestroyAuthKeyNone
@@ -170,6 +173,7 @@ pub fn tl.enums.MsgsAck.read(mut r: tl.Reader) -> tl.enums.MsgsAck from {} fails
     }
 }
 /// `BadMsgNotification`
+@derive(Copy)
 pub enum tl.enums.BadMsgNotification {
     BadMsgNotification(tl.types.BadMsgNotification)
     BadServerSalt(tl.types.BadServerSalt)
@@ -237,6 +241,7 @@ pub fn tl.enums.MsgsAllInfo.read(mut r: tl.Reader) -> tl.enums.MsgsAllInfo from 
     }
 }
 /// `MsgDetailedInfo`
+@derive(Copy)
 pub enum tl.enums.MsgDetailedInfo {
     MsgDetailedInfo(tl.types.MsgDetailedInfo)
     MsgNewDetailedInfo(tl.types.MsgNewDetailedInfo)
@@ -291,6 +296,7 @@ pub fn tl.enums.RpcError.read(mut r: tl.Reader) -> tl.enums.RpcError from {} fai
     }
 }
 /// `RpcDropAnswer`
+@derive(Copy)
 pub enum tl.enums.RpcDropAnswer {
     RpcAnswerUnknown
     RpcAnswerDroppedRunning
@@ -313,6 +319,7 @@ pub fn tl.enums.RpcDropAnswer.read(mut r: tl.Reader) -> tl.enums.RpcDropAnswer f
     }
 }
 /// `Pong`
+@derive(Copy)
 pub enum tl.enums.Pong {
     Pong(tl.types.Pong)
 }
@@ -329,6 +336,7 @@ pub fn tl.enums.Pong.read(mut r: tl.Reader) -> tl.enums.Pong from {} fails { tl.
     }
 }
 /// `DestroySessionRes`
+@derive(Copy)
 pub enum tl.enums.DestroySessionRes {
     DestroySessionOk(tl.types.DestroySessionOk)
     DestroySessionNone(tl.types.DestroySessionNone)
@@ -348,6 +356,7 @@ pub fn tl.enums.DestroySessionRes.read(mut r: tl.Reader) -> tl.enums.DestroySess
     }
 }
 /// `NewSession`
+@derive(Copy)
 pub enum tl.enums.NewSession {
     Created(tl.types.NewSessionCreated)
 }
@@ -364,6 +373,7 @@ pub fn tl.enums.NewSession.read(mut r: tl.Reader) -> tl.enums.NewSession from {}
     }
 }
 /// `HttpWait`
+@derive(Copy)
 pub enum tl.enums.HttpWait {
     HttpWait(tl.types.HttpWait)
 }
@@ -380,6 +390,7 @@ pub fn tl.enums.HttpWait.read(mut r: tl.Reader) -> tl.enums.HttpWait from {} fai
     }
 }
 /// `True`
+@derive(Copy)
 pub enum tl.enums.True {
     True
 }
@@ -412,6 +423,7 @@ pub fn tl.enums.Error.read(mut r: tl.Reader) -> tl.enums.Error from {} fails { t
     }
 }
 /// `Null`
+@derive(Copy)
 pub enum tl.enums.Null {
     Null
 }
@@ -640,6 +652,7 @@ pub fn tl.enums.InputChatPhoto.read(mut r: tl.Reader) -> tl.enums.InputChatPhoto
     }
 }
 /// `InputGeoPoint`
+@derive(Copy)
 pub enum tl.enums.InputGeoPoint {
     Empty
     InputGeoPoint(tl.types.InputGeoPoint)
@@ -721,6 +734,7 @@ pub fn tl.enums.InputFileLocation.read(mut r: tl.Reader) -> tl.enums.InputFileLo
     }
 }
 /// `Peer`
+@derive(Copy)
 pub enum tl.enums.Peer {
     User(tl.types.PeerUser)
     Chat(tl.types.PeerChat)
@@ -743,6 +757,7 @@ pub fn tl.enums.Peer.read(mut r: tl.Reader) -> tl.enums.Peer from {} fails { tl.
     }
 }
 /// `storage.FileType`
+@derive(Copy)
 pub enum tl.enums.storage.FileType {
     FileUnknown
     FilePartial
@@ -824,6 +839,7 @@ pub fn tl.enums.UserProfilePhoto.read(mut r: tl.Reader) -> tl.enums.UserProfileP
     }
 }
 /// `UserStatus`
+@derive(Copy)
 pub enum tl.enums.UserStatus {
     Empty
     Online(tl.types.UserStatusOnline)
@@ -1401,6 +1417,7 @@ pub fn tl.enums.PhotoSize.read(mut r: tl.Reader) -> tl.enums.PhotoSize from {} f
     }
 }
 /// `GeoPoint`
+@derive(Copy)
 pub enum tl.enums.GeoPoint {
     Empty
     GeoPoint(tl.types.GeoPoint)
@@ -1575,6 +1592,7 @@ pub fn tl.enums.WallPaper.read(mut r: tl.Reader) -> tl.enums.WallPaper from {} f
     }
 }
 /// `ReportReason`
+@derive(Copy)
 pub enum tl.enums.ReportReason {
     InputReportReasonSpam
     InputReportReasonViolence
@@ -1634,6 +1652,7 @@ pub fn tl.enums.UserFull.read(mut r: tl.Reader) -> tl.enums.UserFull from {} fai
     }
 }
 /// `Contact`
+@derive(Copy)
 pub enum tl.enums.Contact {
     Contact(tl.types.Contact)
 }
@@ -1650,6 +1669,7 @@ pub fn tl.enums.Contact.read(mut r: tl.Reader) -> tl.enums.Contact from {} fails
     }
 }
 /// `ImportedContact`
+@derive(Copy)
 pub enum tl.enums.ImportedContact {
     ImportedContact(tl.types.ImportedContact)
 }
@@ -1666,6 +1686,7 @@ pub fn tl.enums.ImportedContact.read(mut r: tl.Reader) -> tl.enums.ImportedConta
     }
 }
 /// `ContactStatus`
+@derive(Copy)
 pub enum tl.enums.ContactStatus {
     ContactStatus(tl.types.ContactStatus)
 }
@@ -1818,6 +1839,7 @@ pub fn tl.enums.messages.ChatFull.read(mut r: tl.Reader) -> tl.enums.messages.Ch
     }
 }
 /// `messages.AffectedHistory`
+@derive(Copy)
 pub enum tl.enums.messages.AffectedHistory {
     AffectedHistory(tl.types.messages.AffectedHistory)
 }
@@ -1834,6 +1856,7 @@ pub fn tl.enums.messages.AffectedHistory.read(mut r: tl.Reader) -> tl.enums.mess
     }
 }
 /// `MessagesFilter`
+@derive(Copy)
 pub enum tl.enums.MessagesFilter {
     InputMessagesFilterEmpty
     InputMessagesFilterPhotos
@@ -2474,6 +2497,7 @@ pub fn tl.enums.Update.to_raw(x: tl.enums.Update) -> tl.Raw from {} {
     tl.Raw { data: out.into_vec() }
 }
 /// `updates.State`
+@derive(Copy)
 pub enum tl.enums.updates.State {
     State(tl.types.updates.State)
 }
@@ -2714,6 +2738,7 @@ pub fn tl.enums.EncryptedChat.read(mut r: tl.Reader) -> tl.enums.EncryptedChat f
     }
 }
 /// `InputEncryptedChat`
+@derive(Copy)
 pub enum tl.enums.InputEncryptedChat {
     InputEncryptedChat(tl.types.InputEncryptedChat)
 }
@@ -2730,6 +2755,7 @@ pub fn tl.enums.InputEncryptedChat.read(mut r: tl.Reader) -> tl.enums.InputEncry
     }
 }
 /// `EncryptedFile`
+@derive(Copy)
 pub enum tl.enums.EncryptedFile {
     Empty
     EncryptedFile(tl.types.EncryptedFile)
@@ -2812,6 +2838,7 @@ pub fn tl.enums.messages.DhConfig.read(mut r: tl.Reader) -> tl.enums.messages.Dh
     }
 }
 /// `messages.SentEncryptedMessage`
+@derive(Copy)
 pub enum tl.enums.messages.SentEncryptedMessage {
     SentEncryptedMessage(tl.types.messages.SentEncryptedMessage)
     SentEncryptedFile(tl.types.messages.SentEncryptedFile)
@@ -2885,6 +2912,7 @@ pub fn tl.enums.help.Support.read(mut r: tl.Reader) -> tl.enums.help.Support fro
     }
 }
 /// `NotifyPeer`
+@derive(Copy)
 pub enum tl.enums.NotifyPeer {
     NotifyPeer(tl.types.NotifyPeer)
     NotifyUsers
@@ -3011,6 +3039,7 @@ pub fn tl.enums.contacts.Found.read(mut r: tl.Reader) -> tl.enums.contacts.Found
     }
 }
 /// `InputPrivacyKey`
+@derive(Copy)
 pub enum tl.enums.InputPrivacyKey {
     StatusTimestamp
     ChatInvite
@@ -3066,6 +3095,7 @@ pub fn tl.enums.InputPrivacyKey.read(mut r: tl.Reader) -> tl.enums.InputPrivacyK
     }
 }
 /// `PrivacyKey`
+@derive(Copy)
 pub enum tl.enums.PrivacyKey {
     StatusTimestamp
     ChatInvite
@@ -3235,6 +3265,7 @@ pub fn tl.enums.account.PrivacyRules.read(mut r: tl.Reader) -> tl.enums.account.
     }
 }
 /// `AccountDaysTTL`
+@derive(Copy)
 pub enum tl.enums.AccountDaysTTL {
     AccountDaysTTL(tl.types.AccountDaysTTL)
 }
@@ -3342,6 +3373,7 @@ pub fn tl.enums.messages.AllStickers.read(mut r: tl.Reader) -> tl.enums.messages
     }
 }
 /// `messages.AffectedMessages`
+@derive(Copy)
 pub enum tl.enums.messages.AffectedMessages {
     AffectedMessages(tl.types.messages.AffectedMessages)
 }
@@ -3493,6 +3525,7 @@ pub fn tl.enums.auth.PasswordRecovery.read(mut r: tl.Reader) -> tl.enums.auth.Pa
     }
 }
 /// `ReceivedNotifyMessage`
+@derive(Copy)
 pub enum tl.enums.ReceivedNotifyMessage {
     ReceivedNotifyMessage(tl.types.ReceivedNotifyMessage)
 }
@@ -3852,6 +3885,7 @@ pub fn tl.enums.contacts.ResolvedPeer.read(mut r: tl.Reader) -> tl.enums.contact
     }
 }
 /// `MessageRange`
+@derive(Copy)
 pub enum tl.enums.MessageRange {
     MessageRange(tl.types.MessageRange)
 }
@@ -4225,6 +4259,7 @@ pub fn tl.enums.MessageFwdHeader.read(mut r: tl.Reader) -> tl.enums.MessageFwdHe
     }
 }
 /// `auth.CodeType`
+@derive(Copy)
 pub enum tl.enums.auth.CodeType {
     Sms
     Call
@@ -4315,6 +4350,7 @@ pub fn tl.enums.messages.BotCallbackAnswer.read(mut r: tl.Reader) -> tl.enums.me
     }
 }
 /// `messages.MessageEditData`
+@derive(Copy)
 pub enum tl.enums.messages.MessageEditData {
     MessageEditData(tl.types.messages.MessageEditData)
 }
@@ -4331,6 +4367,7 @@ pub fn tl.enums.messages.MessageEditData.read(mut r: tl.Reader) -> tl.enums.mess
     }
 }
 /// `InputBotInlineMessageID`
+@derive(Copy)
 pub enum tl.enums.InputBotInlineMessageID {
     InputBotInlineMessageID(tl.types.InputBotInlineMessageID)
     InputBotInlineMessageID64(tl.types.InputBotInlineMessageID64)
@@ -4382,6 +4419,7 @@ pub fn tl.enums.messages.PeerDialogs.read(mut r: tl.Reader) -> tl.enums.messages
     }
 }
 /// `TopPeer`
+@derive(Copy)
 pub enum tl.enums.TopPeer {
     TopPeer(tl.types.TopPeer)
 }
@@ -4398,6 +4436,7 @@ pub fn tl.enums.TopPeer.read(mut r: tl.Reader) -> tl.enums.TopPeer from {} fails
     }
 }
 /// `TopPeerCategory`
+@derive(Copy)
 pub enum tl.enums.TopPeerCategory {
     BotsPM
     BotsInline
@@ -4596,6 +4635,7 @@ pub fn tl.enums.StickerSetCovered.read(mut r: tl.Reader) -> tl.enums.StickerSetC
     }
 }
 /// `MaskCoords`
+@derive(Copy)
 pub enum tl.enums.MaskCoords {
     MaskCoords(tl.types.MaskCoords)
 }
@@ -4666,6 +4706,7 @@ pub fn tl.enums.InputGame.read(mut r: tl.Reader) -> tl.enums.InputGame from {} f
     }
 }
 /// `HighScore`
+@derive(Copy)
 pub enum tl.enums.HighScore {
     HighScore(tl.types.HighScore)
 }
@@ -5335,6 +5376,7 @@ pub fn tl.enums.InputStickerSetItem.read(mut r: tl.Reader) -> tl.enums.InputStic
     }
 }
 /// `InputPhoneCall`
+@derive(Copy)
 pub enum tl.enums.InputPhoneCall {
     InputPhoneCall(tl.types.InputPhoneCall)
 }
@@ -5739,6 +5781,7 @@ pub fn tl.enums.channels.AdminLogResults.read(mut r: tl.Reader) -> tl.enums.chan
     }
 }
 /// `ChannelAdminLogEventsFilter`
+@derive(Copy)
 pub enum tl.enums.ChannelAdminLogEventsFilter {
     ChannelAdminLogEventsFilter(tl.types.ChannelAdminLogEventsFilter)
 }
@@ -5755,6 +5798,7 @@ pub fn tl.enums.ChannelAdminLogEventsFilter.read(mut r: tl.Reader) -> tl.enums.C
     }
 }
 /// `PopularContact`
+@derive(Copy)
 pub enum tl.enums.PopularContact {
     PopularContact(tl.types.PopularContact)
 }
@@ -5882,6 +5926,7 @@ pub fn tl.enums.account.WebAuthorizations.read(mut r: tl.Reader) -> tl.enums.acc
     }
 }
 /// `InputMessage`
+@derive(Copy)
 pub enum tl.enums.InputMessage {
     ID(tl.types.InputMessageID)
     ReplyTo(tl.types.InputMessageReplyTo)
@@ -5929,6 +5974,7 @@ pub fn tl.enums.InputDialogPeer.read(mut r: tl.Reader) -> tl.enums.InputDialogPe
     }
 }
 /// `DialogPeer`
+@derive(Copy)
 pub enum tl.enums.DialogPeer {
     DialogPeer(tl.types.DialogPeer)
     Folder(tl.types.DialogPeerFolder)
@@ -6094,6 +6140,7 @@ pub fn tl.enums.SecurePlainData.read(mut r: tl.Reader) -> tl.enums.SecurePlainDa
     }
 }
 /// `SecureValueType`
+@derive(Copy)
 pub enum tl.enums.SecureValueType {
     PersonalDetails
     Passport
@@ -6317,6 +6364,7 @@ pub fn tl.enums.SavedContact.read(mut r: tl.Reader) -> tl.enums.SavedContact fro
     }
 }
 /// `account.Takeout`
+@derive(Copy)
 pub enum tl.enums.account.Takeout {
     Takeout(tl.types.account.Takeout)
 }
@@ -6744,6 +6792,7 @@ pub fn tl.enums.PollResults.read(mut r: tl.Reader) -> tl.enums.PollResults from 
     }
 }
 /// `ChatOnlines`
+@derive(Copy)
 pub enum tl.enums.ChatOnlines {
     ChatOnlines(tl.types.ChatOnlines)
 }
@@ -6776,6 +6825,7 @@ pub fn tl.enums.StatsURL.read(mut r: tl.Reader) -> tl.enums.StatsURL from {} fai
     }
 }
 /// `ChatAdminRights`
+@derive(Copy)
 pub enum tl.enums.ChatAdminRights {
     ChatAdminRights(tl.types.ChatAdminRights)
 }
@@ -6792,6 +6842,7 @@ pub fn tl.enums.ChatAdminRights.read(mut r: tl.Reader) -> tl.enums.ChatAdminRigh
     }
 }
 /// `ChatBannedRights`
+@derive(Copy)
 pub enum tl.enums.ChatBannedRights {
     ChatBannedRights(tl.types.ChatBannedRights)
 }
@@ -6881,6 +6932,7 @@ pub fn tl.enums.WallPaperSettings.read(mut r: tl.Reader) -> tl.enums.WallPaperSe
     }
 }
 /// `AutoDownloadSettings`
+@derive(Copy)
 pub enum tl.enums.AutoDownloadSettings {
     AutoDownloadSettings(tl.types.AutoDownloadSettings)
 }
@@ -7012,6 +7064,7 @@ pub fn tl.enums.InputFolderPeer.read(mut r: tl.Reader) -> tl.enums.InputFolderPe
     }
 }
 /// `FolderPeer`
+@derive(Copy)
 pub enum tl.enums.FolderPeer {
     FolderPeer(tl.types.FolderPeer)
 }
@@ -7028,6 +7081,7 @@ pub fn tl.enums.FolderPeer.read(mut r: tl.Reader) -> tl.enums.FolderPeer from {}
     }
 }
 /// `messages.SearchCounter`
+@derive(Copy)
 pub enum tl.enums.messages.SearchCounter {
     SearchCounter(tl.types.messages.SearchCounter)
 }
@@ -7085,6 +7139,7 @@ pub fn tl.enums.ChannelLocation.read(mut r: tl.Reader) -> tl.enums.ChannelLocati
     }
 }
 /// `PeerLocated`
+@derive(Copy)
 pub enum tl.enums.PeerLocated {
     PeerLocated(tl.types.PeerLocated)
     PeerSelfLocated(tl.types.PeerSelfLocated)
@@ -7196,6 +7251,7 @@ pub fn tl.enums.auth.LoginToken.read(mut r: tl.Reader) -> tl.enums.auth.LoginTok
     }
 }
 /// `account.ContentSettings`
+@derive(Copy)
 pub enum tl.enums.account.ContentSettings {
     ContentSettings(tl.types.account.ContentSettings)
 }
@@ -7228,6 +7284,7 @@ pub fn tl.enums.messages.InactiveChats.read(mut r: tl.Reader) -> tl.enums.messag
     }
 }
 /// `BaseTheme`
+@derive(Copy)
 pub enum tl.enums.BaseTheme {
     Classic
     Day
@@ -7408,6 +7465,7 @@ pub fn tl.enums.DialogFilterSuggested.read(mut r: tl.Reader) -> tl.enums.DialogF
     }
 }
 /// `StatsDateRangeDays`
+@derive(Copy)
 pub enum tl.enums.StatsDateRangeDays {
     StatsDateRangeDays(tl.types.StatsDateRangeDays)
 }
@@ -7424,6 +7482,7 @@ pub fn tl.enums.StatsDateRangeDays.read(mut r: tl.Reader) -> tl.enums.StatsDateR
     }
 }
 /// `StatsAbsValueAndPrev`
+@derive(Copy)
 pub enum tl.enums.StatsAbsValueAndPrev {
     StatsAbsValueAndPrev(tl.types.StatsAbsValueAndPrev)
 }
@@ -7440,6 +7499,7 @@ pub fn tl.enums.StatsAbsValueAndPrev.read(mut r: tl.Reader) -> tl.enums.StatsAbs
     }
 }
 /// `StatsPercentValue`
+@derive(Copy)
 pub enum tl.enums.StatsPercentValue {
     StatsPercentValue(tl.types.StatsPercentValue)
 }
@@ -7535,6 +7595,7 @@ pub fn tl.enums.VideoSize.read(mut r: tl.Reader) -> tl.enums.VideoSize from {} f
     }
 }
 /// `StatsGroupTopPoster`
+@derive(Copy)
 pub enum tl.enums.StatsGroupTopPoster {
     StatsGroupTopPoster(tl.types.StatsGroupTopPoster)
 }
@@ -7551,6 +7612,7 @@ pub fn tl.enums.StatsGroupTopPoster.read(mut r: tl.Reader) -> tl.enums.StatsGrou
     }
 }
 /// `StatsGroupTopAdmin`
+@derive(Copy)
 pub enum tl.enums.StatsGroupTopAdmin {
     StatsGroupTopAdmin(tl.types.StatsGroupTopAdmin)
 }
@@ -7567,6 +7629,7 @@ pub fn tl.enums.StatsGroupTopAdmin.read(mut r: tl.Reader) -> tl.enums.StatsGroup
     }
 }
 /// `StatsGroupTopInviter`
+@derive(Copy)
 pub enum tl.enums.StatsGroupTopInviter {
     StatsGroupTopInviter(tl.types.StatsGroupTopInviter)
 }
@@ -7599,6 +7662,7 @@ pub fn tl.enums.stats.MegagroupStats.read(mut r: tl.Reader) -> tl.enums.stats.Me
     }
 }
 /// `GlobalPrivacySettings`
+@derive(Copy)
 pub enum tl.enums.GlobalPrivacySettings {
     GlobalPrivacySettings(tl.types.GlobalPrivacySettings)
 }
@@ -7749,6 +7813,7 @@ pub fn tl.enums.MessageReplies.read(mut r: tl.Reader) -> tl.enums.MessageReplies
     }
 }
 /// `PeerBlocked`
+@derive(Copy)
 pub enum tl.enums.PeerBlocked {
     PeerBlocked(tl.types.PeerBlocked)
 }
@@ -7870,6 +7935,7 @@ pub fn tl.enums.phone.GroupParticipants.read(mut r: tl.Reader) -> tl.enums.phone
     }
 }
 /// `InlineQueryPeerType`
+@derive(Copy)
 pub enum tl.enums.InlineQueryPeerType {
     SameBotPM
     PM
@@ -7901,6 +7967,7 @@ pub fn tl.enums.InlineQueryPeerType.read(mut r: tl.Reader) -> tl.enums.InlineQue
     }
 }
 /// `messages.HistoryImport`
+@derive(Copy)
 pub enum tl.enums.messages.HistoryImport {
     HistoryImport(tl.types.messages.HistoryImport)
 }
@@ -8016,6 +8083,7 @@ pub fn tl.enums.messages.ChatInviteImporters.read(mut r: tl.Reader) -> tl.enums.
     }
 }
 /// `ChatAdminWithInvites`
+@derive(Copy)
 pub enum tl.enums.ChatAdminWithInvites {
     ChatAdminWithInvites(tl.types.ChatAdminWithInvites)
 }
@@ -8178,6 +8246,7 @@ pub fn tl.enums.BotCommandScope.read(mut r: tl.Reader) -> tl.enums.BotCommandSco
     }
 }
 /// `account.ResetPasswordResult`
+@derive(Copy)
 pub enum tl.enums.account.ResetPasswordResult {
     ResetPasswordFailedWait(tl.types.account.ResetPasswordFailedWait)
     ResetPasswordRequestedWait(tl.types.account.ResetPasswordRequestedWait)
@@ -8273,6 +8342,7 @@ pub fn tl.enums.messages.SponsoredMessages.read(mut r: tl.Reader) -> tl.enums.me
     }
 }
 /// `SearchResultsCalendarPeriod`
+@derive(Copy)
 pub enum tl.enums.SearchResultsCalendarPeriod {
     SearchResultsCalendarPeriod(tl.types.SearchResultsCalendarPeriod)
 }
@@ -8305,6 +8375,7 @@ pub fn tl.enums.messages.SearchResultsCalendar.read(mut r: tl.Reader) -> tl.enum
     }
 }
 /// `SearchResultsPosition`
+@derive(Copy)
 pub enum tl.enums.SearchResultsPosition {
     SearchResultPosition(tl.types.SearchResultPosition)
 }
@@ -8500,6 +8571,7 @@ pub fn tl.enums.MessagePeerReaction.read(mut r: tl.Reader) -> tl.enums.MessagePe
     }
 }
 /// `GroupCallStreamChannel`
+@derive(Copy)
 pub enum tl.enums.GroupCallStreamChannel {
     GroupCallStreamChannel(tl.types.GroupCallStreamChannel)
 }
@@ -8647,6 +8719,7 @@ pub fn tl.enums.WebViewResult.read(mut r: tl.Reader) -> tl.enums.WebViewResult f
     }
 }
 /// `WebViewMessageSent`
+@derive(Copy)
 pub enum tl.enums.WebViewMessageSent {
     WebViewMessageSent(tl.types.WebViewMessageSent)
 }
@@ -8748,6 +8821,7 @@ pub fn tl.enums.account.SavedRingtone.read(mut r: tl.Reader) -> tl.enums.account
     }
 }
 /// `AttachMenuPeerType`
+@derive(Copy)
 pub enum tl.enums.AttachMenuPeerType {
     SameBotPM
     BotPM
@@ -9124,6 +9198,7 @@ pub fn tl.enums.PremiumSubscriptionOption.read(mut r: tl.Reader) -> tl.enums.Pre
     }
 }
 /// `SendAsPeer`
+@derive(Copy)
 pub enum tl.enums.SendAsPeer {
     SendAsPeer(tl.types.SendAsPeer)
 }
@@ -9226,6 +9301,7 @@ pub fn tl.enums.messages.ForumTopics.read(mut r: tl.Reader) -> tl.enums.messages
     }
 }
 /// `DefaultHistoryTTL`
+@derive(Copy)
 pub enum tl.enums.DefaultHistoryTTL {
     DefaultHistoryTTL(tl.types.DefaultHistoryTTL)
 }
@@ -9375,6 +9451,7 @@ pub fn tl.enums.messages.TranslatedText.read(mut r: tl.Reader) -> tl.enums.messa
     }
 }
 /// `AutoSaveSettings`
+@derive(Copy)
 pub enum tl.enums.AutoSaveSettings {
     AutoSaveSettings(tl.types.AutoSaveSettings)
 }
@@ -9391,6 +9468,7 @@ pub fn tl.enums.AutoSaveSettings.read(mut r: tl.Reader) -> tl.enums.AutoSaveSett
     }
 }
 /// `AutoSaveException`
+@derive(Copy)
 pub enum tl.enums.AutoSaveException {
     AutoSaveException(tl.types.AutoSaveException)
 }
@@ -9512,6 +9590,7 @@ pub fn tl.enums.InlineBotWebView.read(mut r: tl.Reader) -> tl.enums.InlineBotWeb
     }
 }
 /// `ReadParticipantDate`
+@derive(Copy)
 pub enum tl.enums.ReadParticipantDate {
     ReadParticipantDate(tl.types.ReadParticipantDate)
 }
@@ -9528,6 +9607,7 @@ pub fn tl.enums.ReadParticipantDate.read(mut r: tl.Reader) -> tl.enums.ReadParti
     }
 }
 /// `InputChatlist`
+@derive(Copy)
 pub enum tl.enums.InputChatlist {
     DialogFilter(tl.types.InputChatlistDialogFilter)
 }
@@ -9847,6 +9927,7 @@ pub fn tl.enums.ExportedStoryLink.read(mut r: tl.Reader) -> tl.enums.ExportedSto
     }
 }
 /// `StoriesStealthMode`
+@derive(Copy)
 pub enum tl.enums.StoriesStealthMode {
     StoriesStealthMode(tl.types.StoriesStealthMode)
 }
@@ -9863,6 +9944,7 @@ pub fn tl.enums.StoriesStealthMode.read(mut r: tl.Reader) -> tl.enums.StoriesSte
     }
 }
 /// `MediaAreaCoordinates`
+@derive(Copy)
 pub enum tl.enums.MediaAreaCoordinates {
     MediaAreaCoordinates(tl.types.MediaAreaCoordinates)
 }
@@ -10018,6 +10100,7 @@ pub fn tl.enums.payments.GiveawayInfo.read(mut r: tl.Reader) -> tl.enums.payment
     }
 }
 /// `PrepaidGiveaway`
+@derive(Copy)
 pub enum tl.enums.PrepaidGiveaway {
     PrepaidGiveaway(tl.types.PrepaidGiveaway)
     PrepaidStarsGiveaway(tl.types.PrepaidStarsGiveaway)
@@ -10069,6 +10152,7 @@ pub fn tl.enums.premium.BoostsList.read(mut r: tl.Reader) -> tl.enums.premium.Bo
     }
 }
 /// `MyBoost`
+@derive(Copy)
 pub enum tl.enums.MyBoost {
     MyBoost(tl.types.MyBoost)
 }
@@ -10133,6 +10217,7 @@ pub fn tl.enums.StoryFwdHeader.read(mut r: tl.Reader) -> tl.enums.StoryFwdHeader
     }
 }
 /// `PostInteractionCounters`
+@derive(Copy)
 pub enum tl.enums.PostInteractionCounters {
     Message(tl.types.PostInteractionCountersMessage)
     Story(tl.types.PostInteractionCountersStory)
@@ -10393,6 +10478,7 @@ pub fn tl.enums.messages.SavedReactionTags.read(mut r: tl.Reader) -> tl.enums.me
     }
 }
 /// `OutboxReadDate`
+@derive(Copy)
 pub enum tl.enums.OutboxReadDate {
     OutboxReadDate(tl.types.OutboxReadDate)
 }
@@ -10457,6 +10543,7 @@ pub fn tl.enums.SmsJob.read(mut r: tl.Reader) -> tl.enums.SmsJob from {} fails {
     }
 }
 /// `BusinessWeeklyOpen`
+@derive(Copy)
 pub enum tl.enums.BusinessWeeklyOpen {
     BusinessWeeklyOpen(tl.types.BusinessWeeklyOpen)
 }
@@ -10537,6 +10624,7 @@ pub fn tl.enums.BusinessRecipients.read(mut r: tl.Reader) -> tl.enums.BusinessRe
     }
 }
 /// `BusinessAwayMessageSchedule`
+@derive(Copy)
 pub enum tl.enums.BusinessAwayMessageSchedule {
     Always
     OutsideWorkHours
@@ -10760,6 +10848,7 @@ pub fn tl.enums.messages.DialogFilters.read(mut r: tl.Reader) -> tl.enums.messag
     }
 }
 /// `Birthday`
+@derive(Copy)
 pub enum tl.enums.Birthday {
     Birthday(tl.types.Birthday)
 }
@@ -10907,6 +10996,7 @@ pub fn tl.enums.BusinessBotRecipients.read(mut r: tl.Reader) -> tl.enums.Busines
     }
 }
 /// `ContactBirthday`
+@derive(Copy)
 pub enum tl.enums.ContactBirthday {
     ContactBirthday(tl.types.ContactBirthday)
 }
@@ -10939,6 +11029,7 @@ pub fn tl.enums.contacts.ContactBirthdays.read(mut r: tl.Reader) -> tl.enums.con
     }
 }
 /// `MissingInvitee`
+@derive(Copy)
 pub enum tl.enums.MissingInvitee {
     MissingInvitee(tl.types.MissingInvitee)
 }
@@ -11095,6 +11186,7 @@ pub fn tl.enums.channels.SponsoredMessageReportResult.read(mut r: tl.Reader) -> 
     }
 }
 /// `ReactionNotificationsFrom`
+@derive(Copy)
 pub enum tl.enums.ReactionNotificationsFrom {
     Contacts
     All
@@ -11181,6 +11273,7 @@ pub fn tl.enums.FactCheck.read(mut r: tl.Reader) -> tl.enums.FactCheck from {} f
     }
 }
 /// `StarsTransactionPeer`
+@derive(Copy)
 pub enum tl.enums.StarsTransactionPeer {
     Unsupported
     AppStore
@@ -11458,6 +11551,7 @@ pub fn tl.enums.bots.PreviewInfo.read(mut r: tl.Reader) -> tl.enums.bots.Preview
     }
 }
 /// `StarsSubscriptionPricing`
+@derive(Copy)
 pub enum tl.enums.StarsSubscriptionPricing {
     StarsSubscriptionPricing(tl.types.StarsSubscriptionPricing)
 }
@@ -11490,6 +11584,7 @@ pub fn tl.enums.StarsSubscription.read(mut r: tl.Reader) -> tl.enums.StarsSubscr
     }
 }
 /// `MessageReactor`
+@derive(Copy)
 pub enum tl.enums.MessageReactor {
     MessageReactor(tl.types.MessageReactor)
 }
@@ -11522,6 +11617,7 @@ pub fn tl.enums.StarsGiveawayOption.read(mut r: tl.Reader) -> tl.enums.StarsGive
     }
 }
 /// `StarsGiveawayWinnersOption`
+@derive(Copy)
 pub enum tl.enums.StarsGiveawayWinnersOption {
     StarsGiveawayWinnersOption(tl.types.StarsGiveawayWinnersOption)
 }
@@ -11676,6 +11772,7 @@ pub fn tl.enums.BotAppSettings.read(mut r: tl.Reader) -> tl.enums.BotAppSettings
     }
 }
 /// `StarRefProgram`
+@derive(Copy)
 pub enum tl.enums.StarRefProgram {
     StarRefProgram(tl.types.StarRefProgram)
 }
@@ -11740,6 +11837,7 @@ pub fn tl.enums.payments.SuggestedStarRefBots.read(mut r: tl.Reader) -> tl.enums
     }
 }
 /// `StarsAmount`
+@derive(Copy)
 pub enum tl.enums.StarsAmount {
     StarsAmount(tl.types.StarsAmount)
     StarsTonAmount(tl.types.StarsTonAmount)
@@ -11994,6 +12092,7 @@ pub fn tl.enums.PaidReactionPrivacy.read(mut r: tl.Reader) -> tl.enums.PaidReact
     }
 }
 /// `account.PaidMessagesRevenue`
+@derive(Copy)
 pub enum tl.enums.account.PaidMessagesRevenue {
     PaidMessagesRevenue(tl.types.account.PaidMessagesRevenue)
 }
@@ -12010,6 +12109,7 @@ pub fn tl.enums.account.PaidMessagesRevenue.read(mut r: tl.Reader) -> tl.enums.a
     }
 }
 /// `RequirementToContact`
+@derive(Copy)
 pub enum tl.enums.RequirementToContact {
     Empty
     Premium
@@ -12032,6 +12132,7 @@ pub fn tl.enums.RequirementToContact.read(mut r: tl.Reader) -> tl.enums.Requirem
     }
 }
 /// `BusinessBotRights`
+@derive(Copy)
 pub enum tl.enums.BusinessBotRights {
     BusinessBotRights(tl.types.BusinessBotRights)
 }
@@ -12048,6 +12149,7 @@ pub fn tl.enums.BusinessBotRights.read(mut r: tl.Reader) -> tl.enums.BusinessBot
     }
 }
 /// `DisallowedGiftsSettings`
+@derive(Copy)
 pub enum tl.enums.DisallowedGiftsSettings {
     DisallowedGiftsSettings(tl.types.DisallowedGiftsSettings)
 }
@@ -12099,6 +12201,7 @@ pub fn tl.enums.contacts.SponsoredPeers.read(mut r: tl.Reader) -> tl.enums.conta
     }
 }
 /// `StarGiftAttributeId`
+@derive(Copy)
 pub enum tl.enums.StarGiftAttributeId {
     Model(tl.types.StarGiftAttributeIdModel)
     Pattern(tl.types.StarGiftAttributeIdPattern)
@@ -12121,6 +12224,7 @@ pub fn tl.enums.StarGiftAttributeId.read(mut r: tl.Reader) -> tl.enums.StarGiftA
     }
 }
 /// `StarGiftAttributeCounter`
+@derive(Copy)
 pub enum tl.enums.StarGiftAttributeCounter {
     StarGiftAttributeCounter(tl.types.StarGiftAttributeCounter)
 }
@@ -12153,6 +12257,7 @@ pub fn tl.enums.payments.ResaleStarGifts.read(mut r: tl.Reader) -> tl.enums.paym
     }
 }
 /// `stories.CanSendStoryCount`
+@derive(Copy)
 pub enum tl.enums.stories.CanSendStoryCount {
     CanSendStoryCount(tl.types.stories.CanSendStoryCount)
 }
@@ -12217,6 +12322,7 @@ pub fn tl.enums.TodoList.read(mut r: tl.Reader) -> tl.enums.TodoList from {} fai
     }
 }
 /// `TodoCompletion`
+@derive(Copy)
 pub enum tl.enums.TodoCompletion {
     TodoCompletion(tl.types.TodoCompletion)
 }
@@ -12233,6 +12339,7 @@ pub fn tl.enums.TodoCompletion.read(mut r: tl.Reader) -> tl.enums.TodoCompletion
     }
 }
 /// `SuggestedPost`
+@derive(Copy)
 pub enum tl.enums.SuggestedPost {
     SuggestedPost(tl.types.SuggestedPost)
 }
@@ -12249,6 +12356,7 @@ pub fn tl.enums.SuggestedPost.read(mut r: tl.Reader) -> tl.enums.SuggestedPost f
     }
 }
 /// `StarsRating`
+@derive(Copy)
 pub enum tl.enums.StarsRating {
     StarsRating(tl.types.StarsRating)
 }
@@ -12335,6 +12443,7 @@ pub fn tl.enums.stories.Albums.read(mut r: tl.Reader) -> tl.enums.stories.Albums
     }
 }
 /// `SearchPostsFlood`
+@derive(Copy)
 pub enum tl.enums.SearchPostsFlood {
     SearchPostsFlood(tl.types.SearchPostsFlood)
 }
@@ -12367,6 +12476,7 @@ pub fn tl.enums.payments.UniqueStarGiftValueInfo.read(mut r: tl.Reader) -> tl.en
     }
 }
 /// `ProfileTab`
+@derive(Copy)
 pub enum tl.enums.ProfileTab {
     Posts
     Gifts
@@ -12483,6 +12593,7 @@ pub fn tl.enums.InputChatTheme.read(mut r: tl.Reader) -> tl.enums.InputChatTheme
     }
 }
 /// `StarGiftUpgradePrice`
+@derive(Copy)
 pub enum tl.enums.StarGiftUpgradePrice {
     StarGiftUpgradePrice(tl.types.StarGiftUpgradePrice)
 }
@@ -12515,6 +12626,7 @@ pub fn tl.enums.GroupCallMessage.read(mut r: tl.Reader) -> tl.enums.GroupCallMes
     }
 }
 /// `GroupCallDonor`
+@derive(Copy)
 pub enum tl.enums.GroupCallDonor {
     GroupCallDonor(tl.types.GroupCallDonor)
 }
@@ -12547,6 +12659,7 @@ pub fn tl.enums.phone.GroupCallStars.read(mut r: tl.Reader) -> tl.enums.phone.Gr
     }
 }
 /// `RecentStory`
+@derive(Copy)
 pub enum tl.enums.RecentStory {
     RecentStory(tl.types.RecentStory)
 }
@@ -12563,6 +12676,7 @@ pub fn tl.enums.RecentStory.read(mut r: tl.Reader) -> tl.enums.RecentStory from 
     }
 }
 /// `AuctionBidLevel`
+@derive(Copy)
 pub enum tl.enums.AuctionBidLevel {
     AuctionBidLevel(tl.types.AuctionBidLevel)
 }
@@ -12818,6 +12932,7 @@ pub fn tl.enums.InputPasskeyCredential.read(mut r: tl.Reader) -> tl.enums.InputP
     }
 }
 /// `StarGiftBackground`
+@derive(Copy)
 pub enum tl.enums.StarGiftBackground {
     StarGiftBackground(tl.types.StarGiftBackground)
 }
@@ -12834,6 +12949,7 @@ pub fn tl.enums.StarGiftBackground.read(mut r: tl.Reader) -> tl.enums.StarGiftBa
     }
 }
 /// `StarGiftAuctionRound`
+@derive(Copy)
 pub enum tl.enums.StarGiftAuctionRound {
     StarGiftAuctionRound(tl.types.StarGiftAuctionRound)
     Extendable(tl.types.StarGiftAuctionRoundExtendable)
@@ -12904,6 +13020,7 @@ pub fn tl.enums.messages.EmojiGameInfo.read(mut r: tl.Reader) -> tl.enums.messag
     }
 }
 /// `StarGiftAttributeRarity`
+@derive(Copy)
 pub enum tl.enums.StarGiftAttributeRarity {
     StarGiftAttributeRarity(tl.types.StarGiftAttributeRarity)
     Uncommon
@@ -12932,6 +13049,7 @@ pub fn tl.enums.StarGiftAttributeRarity.read(mut r: tl.Reader) -> tl.enums.StarG
     }
 }
 /// `KeyboardButtonStyle`
+@derive(Copy)
 pub enum tl.enums.KeyboardButtonStyle {
     KeyboardButtonStyle(tl.types.KeyboardButtonStyle)
 }
@@ -13259,6 +13377,7 @@ pub fn tl.enums.RichMessage.read(mut r: tl.Reader) -> tl.enums.RichMessage from 
     }
 }
 /// `CommunityPeer`
+@derive(Copy)
 pub enum tl.enums.CommunityPeer {
     CommunityPeer(tl.types.CommunityPeer)
 }
@@ -13275,6 +13394,7 @@ pub fn tl.enums.CommunityPeer.read(mut r: tl.Reader) -> tl.enums.CommunityPeer f
     }
 }
 /// `CommunityPeerRequest`
+@derive(Copy)
 pub enum tl.enums.CommunityPeerRequest {
     CommunityPeerRequest(tl.types.CommunityPeerRequest)
 }
@@ -13486,6 +13606,7 @@ pub fn tl.enums.KeyboardInlineButtonRow.read(mut r: tl.Reader) -> tl.enums.Keybo
     }
 }
 /// `RichButtonStyle`
+@derive(Copy)
 pub enum tl.enums.RichButtonStyle {
     RichButtonStyle(tl.types.RichButtonStyle)
 }
@@ -13964,6 +14085,7 @@ pub fn tl.enums.wallet.TonConnectChallenge.read(mut r: tl.Reader) -> tl.enums.wa
     }
 }
 /// `TonConnectNextEventId`
+@derive(Copy)
 pub enum tl.enums.TonConnectNextEventId {
     TonConnectNextEventId(tl.types.TonConnectNextEventId)
 }
@@ -14489,6 +14611,7 @@ pub fn tl.enums.BotProfileWidget.read(mut r: tl.Reader) -> tl.enums.BotProfileWi
     }
 }
 /// `FeedPosition`
+@derive(Copy)
 pub enum tl.enums.FeedPosition {
     FeedPosition(tl.types.FeedPosition)
 }
@@ -14629,6 +14752,7 @@ pub fn tl.enums.VoipModel.read(mut r: tl.Reader) -> tl.enums.VoipModel from {} f
     }
 }
 /// `wallet.StakingInfo`
+@derive(Copy)
 pub enum tl.enums.wallet.StakingInfo {
     WalletStakingInfo(tl.types.WalletStakingInfo)
 }
@@ -14661,6 +14785,7 @@ pub fn tl.enums.wallet.StakingPrepared.read(mut r: tl.Reader) -> tl.enums.wallet
     }
 }
 /// `WalletStakingAction`
+@derive(Copy)
 pub enum tl.enums.WalletStakingAction {
     Deposit
     Withdraw
@@ -14731,6 +14856,7 @@ pub fn tl.enums.InputSimBindDiagnosticEvent.read(mut r: tl.Reader) -> tl.enums.I
     }
 }
 /// `account.SimBindState`
+@derive(Copy)
 pub enum tl.enums.account.SimBindState {
     SimBindState(tl.types.account.SimBindState)
 }
@@ -14814,6 +14940,7 @@ pub fn tl.enums.InputFeedPost.read(mut r: tl.Reader) -> tl.enums.InputFeedPost f
     }
 }
 /// `feed.HiddenChannel`
+@derive(Copy)
 pub enum tl.enums.feed.HiddenChannel {
     HiddenChannel(tl.types.feed.HiddenChannel)
 }

@@ -70,7 +70,7 @@ priv fn Client.enter(mut c: Client) needs { Online } fails { Error } {
 
 /// Prints a question and reads the answer. `typed` holds what was read beyond it.
 priv fn ask(question: str, mut typed: std.bytes.Bytes) -> str from {} needs { std.sys.Stdio } fails { Error } {
-    let _ = try std.sys.Stdio.write_out(question)
+    std.sys.Stdio.write_out(question) catch { e => fail io_error(e) }
     while true {
         let text = std.text.from_utf8_lossy(typed)
         let end = text.find("\n") ?? text.len()

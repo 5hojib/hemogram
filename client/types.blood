@@ -10,6 +10,7 @@ pub struct User {
     pub is_bot: bool = false
 }
 
+@derive(Copy)
 pub enum ChatKind { Private, Group, Supergroup, Channel }
 
 pub struct Chat {

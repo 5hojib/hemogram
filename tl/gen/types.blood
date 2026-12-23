@@ -143,6 +143,7 @@ pub fn tl.types.PQInnerDataTempDc.read(mut r: tl.Reader) -> tl.types.PQInnerData
     tl.types.PQInnerDataTempDc { pq: r_pq, p: r_p, q: r_q, nonce: r_nonce, server_nonce: r_server_nonce, new_nonce: r_new_nonce, dc: r_dc, expires_in: r_expires_in,  }
 }
 /// `bind_auth_key_inner`
+@derive(Copy)
 pub struct tl.types.BindAuthKeyInner {
     pub nonce: i64
     pub temp_auth_key_id: i64
@@ -167,6 +168,7 @@ pub fn tl.types.BindAuthKeyInner.read(mut r: tl.Reader) -> tl.types.BindAuthKeyI
     tl.types.BindAuthKeyInner { nonce: r_nonce, temp_auth_key_id: r_temp_auth_key_id, perm_auth_key_id: r_perm_auth_key_id, temp_session_id: r_temp_session_id, expires_at: r_expires_at,  }
 }
 /// `server_DH_params_fail`
+@derive(Copy)
 pub struct tl.types.ServerDHParamsFail {
     pub nonce: [u8; 16]
     pub server_nonce: [u8; 16]
@@ -251,6 +253,7 @@ pub fn tl.types.ClientDHInnerData.read(mut r: tl.Reader) -> tl.types.ClientDHInn
     tl.types.ClientDHInnerData { nonce: r_nonce, server_nonce: r_server_nonce, retry_id: r_retry_id, g_b: r_g_b,  }
 }
 /// `dh_gen_ok`
+@derive(Copy)
 pub struct tl.types.DhGenOk {
     pub nonce: [u8; 16]
     pub server_nonce: [u8; 16]
@@ -269,6 +272,7 @@ pub fn tl.types.DhGenOk.read(mut r: tl.Reader) -> tl.types.DhGenOk from {} fails
     tl.types.DhGenOk { nonce: r_nonce, server_nonce: r_server_nonce, new_nonce_hash1: r_new_nonce_hash1,  }
 }
 /// `dh_gen_retry`
+@derive(Copy)
 pub struct tl.types.DhGenRetry {
     pub nonce: [u8; 16]
     pub server_nonce: [u8; 16]
@@ -287,6 +291,7 @@ pub fn tl.types.DhGenRetry.read(mut r: tl.Reader) -> tl.types.DhGenRetry from {}
     tl.types.DhGenRetry { nonce: r_nonce, server_nonce: r_server_nonce, new_nonce_hash2: r_new_nonce_hash2,  }
 }
 /// `dh_gen_fail`
+@derive(Copy)
 pub struct tl.types.DhGenFail {
     pub nonce: [u8; 16]
     pub server_nonce: [u8; 16]
@@ -317,6 +322,7 @@ pub fn tl.types.MsgsAck.read(mut r: tl.Reader) -> tl.types.MsgsAck from {} fails
     tl.types.MsgsAck { msg_ids: r_msg_ids,  }
 }
 /// `bad_msg_notification`
+@derive(Copy)
 pub struct tl.types.BadMsgNotification {
     pub bad_msg_id: i64
     pub bad_msg_seqno: i32
@@ -335,6 +341,7 @@ pub fn tl.types.BadMsgNotification.read(mut r: tl.Reader) -> tl.types.BadMsgNoti
     tl.types.BadMsgNotification { bad_msg_id: r_bad_msg_id, bad_msg_seqno: r_bad_msg_seqno, error_code: r_error_code,  }
 }
 /// `bad_server_salt`
+@derive(Copy)
 pub struct tl.types.BadServerSalt {
     pub bad_msg_id: i64
     pub bad_msg_seqno: i32
@@ -398,6 +405,7 @@ pub fn tl.types.MsgsAllInfo.read(mut r: tl.Reader) -> tl.types.MsgsAllInfo from 
     tl.types.MsgsAllInfo { msg_ids: r_msg_ids, info: r_info,  }
 }
 /// `msg_detailed_info`
+@derive(Copy)
 pub struct tl.types.MsgDetailedInfo {
     pub msg_id: i64
     pub answer_msg_id: i64
@@ -419,6 +427,7 @@ pub fn tl.types.MsgDetailedInfo.read(mut r: tl.Reader) -> tl.types.MsgDetailedIn
     tl.types.MsgDetailedInfo { msg_id: r_msg_id, answer_msg_id: r_answer_msg_id, bytes: r_bytes, status: r_status,  }
 }
 /// `msg_new_detailed_info`
+@derive(Copy)
 pub struct tl.types.MsgNewDetailedInfo {
     pub answer_msg_id: i64
     pub bytes: i32
@@ -476,6 +485,7 @@ pub fn tl.types.RpcError.read(mut r: tl.Reader) -> tl.types.RpcError from {} fai
     tl.types.RpcError { error_code: r_error_code, error_message: r_error_message,  }
 }
 /// `rpc_answer_dropped`
+@derive(Copy)
 pub struct tl.types.RpcAnswerDropped {
     pub msg_id: i64
     pub seq_no: i32
@@ -494,6 +504,7 @@ pub fn tl.types.RpcAnswerDropped.read(mut r: tl.Reader) -> tl.types.RpcAnswerDro
     tl.types.RpcAnswerDropped { msg_id: r_msg_id, seq_no: r_seq_no, bytes: r_bytes,  }
 }
 /// `pong`
+@derive(Copy)
 pub struct tl.types.Pong {
     pub msg_id: i64
     pub ping_id: i64
@@ -509,6 +520,7 @@ pub fn tl.types.Pong.read(mut r: tl.Reader) -> tl.types.Pong from {} fails { tl.
     tl.types.Pong { msg_id: r_msg_id, ping_id: r_ping_id,  }
 }
 /// `destroy_session_ok`
+@derive(Copy)
 pub struct tl.types.DestroySessionOk {
     pub session_id: i64
 }
@@ -521,6 +533,7 @@ pub fn tl.types.DestroySessionOk.read(mut r: tl.Reader) -> tl.types.DestroySessi
     tl.types.DestroySessionOk { session_id: r_session_id,  }
 }
 /// `destroy_session_none`
+@derive(Copy)
 pub struct tl.types.DestroySessionNone {
     pub session_id: i64
 }
@@ -533,6 +546,7 @@ pub fn tl.types.DestroySessionNone.read(mut r: tl.Reader) -> tl.types.DestroySes
     tl.types.DestroySessionNone { session_id: r_session_id,  }
 }
 /// `new_session_created`
+@derive(Copy)
 pub struct tl.types.NewSessionCreated {
     pub first_msg_id: i64
     pub unique_id: i64
@@ -551,6 +565,7 @@ pub fn tl.types.NewSessionCreated.read(mut r: tl.Reader) -> tl.types.NewSessionC
     tl.types.NewSessionCreated { first_msg_id: r_first_msg_id, unique_id: r_unique_id, server_salt: r_server_salt,  }
 }
 /// `http_wait`
+@derive(Copy)
 pub struct tl.types.HttpWait {
     pub max_delay: i32
     pub wait_after: i32
@@ -584,6 +599,7 @@ pub fn tl.types.Error.read(mut r: tl.Reader) -> tl.types.Error from {} fails { t
     tl.types.Error { code: r_code, text: r_text,  }
 }
 /// `inputPeerChat`
+@derive(Copy)
 pub struct tl.types.InputPeerChat {
     pub chat_id: i64
 }
@@ -596,6 +612,7 @@ pub fn tl.types.InputPeerChat.read(mut r: tl.Reader) -> tl.types.InputPeerChat f
     tl.types.InputPeerChat { chat_id: r_chat_id,  }
 }
 /// `inputPeerUser`
+@derive(Copy)
 pub struct tl.types.InputPeerUser {
     pub user_id: i64
     pub access_hash: i64
@@ -611,6 +628,7 @@ pub fn tl.types.InputPeerUser.read(mut r: tl.Reader) -> tl.types.InputPeerUser f
     tl.types.InputPeerUser { user_id: r_user_id, access_hash: r_access_hash,  }
 }
 /// `inputPeerChannel`
+@derive(Copy)
 pub struct tl.types.InputPeerChannel {
     pub channel_id: i64
     pub access_hash: i64
@@ -662,6 +680,7 @@ pub fn tl.types.InputPeerChannelFromMessage.read(mut r: tl.Reader) -> tl.types.I
     tl.types.InputPeerChannelFromMessage { peer: r_peer, msg_id: r_msg_id, channel_id: r_channel_id,  }
 }
 /// `inputUser`
+@derive(Copy)
 pub struct tl.types.InputUser {
     pub user_id: i64
     pub access_hash: i64
@@ -838,6 +857,7 @@ pub fn tl.types.InputMediaPhoto.read(mut r: tl.Reader) -> tl.types.InputMediaPho
 }
 pub fn tl.types.InputMediaPhoto.id() -> u32 { 0xE3AF4434 }
 /// `inputMediaGeoPoint`
+@derive(Copy)
 pub struct tl.types.InputMediaGeoPoint {
     pub geo_point: tl.enums.InputGeoPoint
 }
@@ -1099,6 +1119,7 @@ pub fn tl.types.InputMediaInvoice.read(mut r: tl.Reader) -> tl.types.InputMediaI
 }
 pub fn tl.types.InputMediaInvoice.id() -> u32 { 0x405FEF0D }
 /// `inputMediaGeoLive`
+@derive(Copy)
 pub struct tl.types.InputMediaGeoLive {
     pub stopped: bool = false
     pub geo_point: tl.enums.InputGeoPoint
@@ -1374,6 +1395,7 @@ pub fn tl.types.InputChatPhoto.read(mut r: tl.Reader) -> tl.types.InputChatPhoto
     tl.types.InputChatPhoto { id: r_id,  }
 }
 /// `inputGeoPoint`
+@derive(Copy)
 pub struct tl.types.InputGeoPoint {
     pub lat: f64
     pub long: f64
@@ -1435,6 +1457,7 @@ pub fn tl.types.InputFileLocation.read(mut r: tl.Reader) -> tl.types.InputFileLo
     tl.types.InputFileLocation { volume_id: r_volume_id, local_id: r_local_id, secret: r_secret, file_reference: r_file_reference,  }
 }
 /// `inputEncryptedFileLocation`
+@derive(Copy)
 pub struct tl.types.InputEncryptedFileLocation {
     pub id: i64
     pub access_hash: i64
@@ -1471,6 +1494,7 @@ pub fn tl.types.InputDocumentFileLocation.read(mut r: tl.Reader) -> tl.types.Inp
     tl.types.InputDocumentFileLocation { id: r_id, access_hash: r_access_hash, file_reference: r_file_reference, thumb_size: r_thumb_size,  }
 }
 /// `inputSecureFileLocation`
+@derive(Copy)
 pub struct tl.types.InputSecureFileLocation {
     pub id: i64
     pub access_hash: i64
@@ -1599,6 +1623,7 @@ pub fn tl.types.InputGroupCallStream.read(mut r: tl.Reader) -> tl.types.InputGro
     tl.types.InputGroupCallStream { call: r_call, time_ms: r_time_ms, scale: r_scale, video_channel: r_video_channel, video_quality: r_video_quality,  }
 }
 /// `peerUser`
+@derive(Copy)
 pub struct tl.types.PeerUser {
     pub user_id: i64
 }
@@ -1611,6 +1636,7 @@ pub fn tl.types.PeerUser.read(mut r: tl.Reader) -> tl.types.PeerUser from {} fai
     tl.types.PeerUser { user_id: r_user_id,  }
 }
 /// `peerChat`
+@derive(Copy)
 pub struct tl.types.PeerChat {
     pub chat_id: i64
 }
@@ -1623,6 +1649,7 @@ pub fn tl.types.PeerChat.read(mut r: tl.Reader) -> tl.types.PeerChat from {} fai
     tl.types.PeerChat { chat_id: r_chat_id,  }
 }
 /// `peerChannel`
+@derive(Copy)
 pub struct tl.types.PeerChannel {
     pub channel_id: i64
 }
@@ -1635,6 +1662,7 @@ pub fn tl.types.PeerChannel.read(mut r: tl.Reader) -> tl.types.PeerChannel from 
     tl.types.PeerChannel { channel_id: r_channel_id,  }
 }
 /// `userEmpty`
+@derive(Copy)
 pub struct tl.types.UserEmpty {
     pub id: i64
 }
@@ -1866,6 +1894,7 @@ pub fn tl.types.UserProfilePhoto.read(mut r: tl.Reader) -> tl.types.UserProfileP
     tl.types.UserProfilePhoto { has_video: r_has_video, personal: r_personal, photo_id: r_photo_id, stripped_thumb: r_stripped_thumb, dc_id: r_dc_id,  }
 }
 /// `userStatusOnline`
+@derive(Copy)
 pub struct tl.types.UserStatusOnline {
     pub expires: i32
 }
@@ -1878,6 +1907,7 @@ pub fn tl.types.UserStatusOnline.read(mut r: tl.Reader) -> tl.types.UserStatusOn
     tl.types.UserStatusOnline { expires: r_expires,  }
 }
 /// `userStatusOffline`
+@derive(Copy)
 pub struct tl.types.UserStatusOffline {
     pub was_online: i32
 }
@@ -1890,6 +1920,7 @@ pub fn tl.types.UserStatusOffline.read(mut r: tl.Reader) -> tl.types.UserStatusO
     tl.types.UserStatusOffline { was_online: r_was_online,  }
 }
 /// `userStatusRecently`
+@derive(Copy)
 pub struct tl.types.UserStatusRecently {
     pub by_me: bool = false
 }
@@ -1905,6 +1936,7 @@ pub fn tl.types.UserStatusRecently.read(mut r: tl.Reader) -> tl.types.UserStatus
     tl.types.UserStatusRecently { by_me: r_by_me,  }
 }
 /// `userStatusLastWeek`
+@derive(Copy)
 pub struct tl.types.UserStatusLastWeek {
     pub by_me: bool = false
 }
@@ -1920,6 +1952,7 @@ pub fn tl.types.UserStatusLastWeek.read(mut r: tl.Reader) -> tl.types.UserStatus
     tl.types.UserStatusLastWeek { by_me: r_by_me,  }
 }
 /// `userStatusLastMonth`
+@derive(Copy)
 pub struct tl.types.UserStatusLastMonth {
     pub by_me: bool = false
 }
@@ -1935,6 +1968,7 @@ pub fn tl.types.UserStatusLastMonth.read(mut r: tl.Reader) -> tl.types.UserStatu
     tl.types.UserStatusLastMonth { by_me: r_by_me,  }
 }
 /// `chatEmpty`
+@derive(Copy)
 pub struct tl.types.ChatEmpty {
     pub id: i64
 }
@@ -2841,6 +2875,7 @@ pub fn tl.types.ChatPhoto.read(mut r: tl.Reader) -> tl.types.ChatPhoto from {} f
     tl.types.ChatPhoto { has_video: r_has_video, photo_id: r_photo_id, stripped_thumb: r_stripped_thumb, dc_id: r_dc_id,  }
 }
 /// `messageEmpty`
+@derive(Copy)
 pub struct tl.types.MessageEmpty {
     pub id: i32
     pub peer_id: Option<tl.enums.Peer> = .None
@@ -3150,6 +3185,7 @@ pub fn tl.types.MessageMediaPhoto.read(mut r: tl.Reader) -> tl.types.MessageMedi
 }
 pub fn tl.types.MessageMediaPhoto.id() -> u32 { 0xE216EB63 }
 /// `messageMediaGeo`
+@derive(Copy)
 pub struct tl.types.MessageMediaGeo {
     pub geo: tl.enums.GeoPoint
 }
@@ -3352,6 +3388,7 @@ pub fn tl.types.MessageMediaInvoice.read(mut r: tl.Reader) -> tl.types.MessageMe
 }
 pub fn tl.types.MessageMediaInvoice.id() -> u32 { 0xF6A548D3 }
 /// `messageMediaGeoLive`
+@derive(Copy)
 pub struct tl.types.MessageMediaGeoLive {
     pub geo: tl.enums.GeoPoint
     pub heading: Option<i32> = .None
@@ -3707,6 +3744,7 @@ pub fn tl.types.MessageActionChatAddUser.read(mut r: tl.Reader) -> tl.types.Mess
 }
 pub fn tl.types.MessageActionChatAddUser.id() -> u32 { 0x15CEFD00 }
 /// `messageActionChatDeleteUser`
+@derive(Copy)
 pub struct tl.types.MessageActionChatDeleteUser {
     pub user_id: i64
 }
@@ -3720,6 +3758,7 @@ pub fn tl.types.MessageActionChatDeleteUser.read(mut r: tl.Reader) -> tl.types.M
 }
 pub fn tl.types.MessageActionChatDeleteUser.id() -> u32 { 0xA43F30CC }
 /// `messageActionChatJoinedByLink`
+@derive(Copy)
 pub struct tl.types.MessageActionChatJoinedByLink {
     pub inviter_id: i64
 }
@@ -3746,6 +3785,7 @@ pub fn tl.types.MessageActionChannelCreate.read(mut r: tl.Reader) -> tl.types.Me
 }
 pub fn tl.types.MessageActionChannelCreate.id() -> u32 { 0x95D2AC92 }
 /// `messageActionChatMigrateTo`
+@derive(Copy)
 pub struct tl.types.MessageActionChatMigrateTo {
     pub channel_id: i64
 }
@@ -3775,6 +3815,7 @@ pub fn tl.types.MessageActionChannelMigrateFrom.read(mut r: tl.Reader) -> tl.typ
 }
 pub fn tl.types.MessageActionChannelMigrateFrom.id() -> u32 { 0xEA3948E9 }
 /// `messageActionGameScore`
+@derive(Copy)
 pub struct tl.types.MessageActionGameScore {
     pub game_id: i64
     pub score: i32
@@ -3963,6 +4004,7 @@ pub fn tl.types.MessageActionSecureValuesSent.read(mut r: tl.Reader) -> tl.types
 }
 pub fn tl.types.MessageActionSecureValuesSent.id() -> u32 { 0xD95C6154 }
 /// `messageActionGeoProximityReached`
+@derive(Copy)
 pub struct tl.types.MessageActionGeoProximityReached {
     pub from_id: tl.enums.Peer
     pub to_id: tl.enums.Peer
@@ -4018,6 +4060,7 @@ pub fn tl.types.MessageActionInviteToGroupCall.read(mut r: tl.Reader) -> tl.type
 }
 pub fn tl.types.MessageActionInviteToGroupCall.id() -> u32 { 0x502F92F7 }
 /// `messageActionSetMessagesTTL`
+@derive(Copy)
 pub struct tl.types.MessageActionSetMessagesTTL {
     pub period: i32
     pub auto_setting_from: Option<i64> = .None
@@ -4285,6 +4328,7 @@ pub fn tl.types.MessageActionGiftCode.read(mut r: tl.Reader) -> tl.types.Message
 }
 pub fn tl.types.MessageActionGiftCode.id() -> u32 { 0x31C48347 }
 /// `messageActionGiveawayLaunch`
+@derive(Copy)
 pub struct tl.types.MessageActionGiveawayLaunch {
     pub stars: Option<i64> = .None
 }
@@ -4302,6 +4346,7 @@ pub fn tl.types.MessageActionGiveawayLaunch.read(mut r: tl.Reader) -> tl.types.M
 }
 pub fn tl.types.MessageActionGiveawayLaunch.id() -> u32 { 0xA80F51E4 }
 /// `messageActionGiveawayResults`
+@derive(Copy)
 pub struct tl.types.MessageActionGiveawayResults {
     pub stars: bool = false
     pub winners_count: i32
@@ -4324,6 +4369,7 @@ pub fn tl.types.MessageActionGiveawayResults.read(mut r: tl.Reader) -> tl.types.
 }
 pub fn tl.types.MessageActionGiveawayResults.id() -> u32 { 0x87E2F155 }
 /// `messageActionBoostApply`
+@derive(Copy)
 pub struct tl.types.MessageActionBoostApply {
     pub boosts: i32
 }
@@ -4620,6 +4666,7 @@ pub fn tl.types.MessageActionStarGiftUnique.read(mut r: tl.Reader) -> tl.types.M
 }
 pub fn tl.types.MessageActionStarGiftUnique.id() -> u32 { 0x7E1C1187 }
 /// `messageActionPaidMessagesRefunded`
+@derive(Copy)
 pub struct tl.types.MessageActionPaidMessagesRefunded {
     pub count: i32
     pub stars: i64
@@ -4636,6 +4683,7 @@ pub fn tl.types.MessageActionPaidMessagesRefunded.read(mut r: tl.Reader) -> tl.t
 }
 pub fn tl.types.MessageActionPaidMessagesRefunded.id() -> u32 { 0xAC1F1FCD }
 /// `messageActionPaidMessagesPrice`
+@derive(Copy)
 pub struct tl.types.MessageActionPaidMessagesPrice {
     pub broadcast_messages_allowed: bool = false
     pub stars: i64
@@ -4748,6 +4796,7 @@ pub fn tl.types.MessageActionSuggestedPostApproval.read(mut r: tl.Reader) -> tl.
 }
 pub fn tl.types.MessageActionSuggestedPostApproval.id() -> u32 { 0xEE7A1596 }
 /// `messageActionSuggestedPostSuccess`
+@derive(Copy)
 pub struct tl.types.MessageActionSuggestedPostSuccess {
     pub price: tl.enums.StarsAmount
 }
@@ -4761,6 +4810,7 @@ pub fn tl.types.MessageActionSuggestedPostSuccess.read(mut r: tl.Reader) -> tl.t
 }
 pub fn tl.types.MessageActionSuggestedPostSuccess.id() -> u32 { 0x95DDCF69 }
 /// `messageActionSuggestedPostRefund`
+@derive(Copy)
 pub struct tl.types.MessageActionSuggestedPostRefund {
     pub payer_initiated: bool = false
 }
@@ -4806,6 +4856,7 @@ pub fn tl.types.MessageActionGiftTon.read(mut r: tl.Reader) -> tl.types.MessageA
 }
 pub fn tl.types.MessageActionGiftTon.id() -> u32 { 0xA8A3C699 }
 /// `messageActionSuggestBirthday`
+@derive(Copy)
 pub struct tl.types.MessageActionSuggestBirthday {
     pub birthday: tl.enums.Birthday
 }
@@ -4871,6 +4922,7 @@ pub fn tl.types.MessageActionStarGiftPurchaseOfferDeclined.read(mut r: tl.Reader
 }
 pub fn tl.types.MessageActionStarGiftPurchaseOfferDeclined.id() -> u32 { 0x73ADA76B }
 /// `messageActionNewCreatorPending`
+@derive(Copy)
 pub struct tl.types.MessageActionNewCreatorPending {
     pub new_creator_id: i64
 }
@@ -4884,6 +4936,7 @@ pub fn tl.types.MessageActionNewCreatorPending.read(mut r: tl.Reader) -> tl.type
 }
 pub fn tl.types.MessageActionNewCreatorPending.id() -> u32 { 0xB07ED085 }
 /// `messageActionChangeCreator`
+@derive(Copy)
 pub struct tl.types.MessageActionChangeCreator {
     pub new_creator_id: i64
 }
@@ -4897,6 +4950,7 @@ pub fn tl.types.MessageActionChangeCreator.read(mut r: tl.Reader) -> tl.types.Me
 }
 pub fn tl.types.MessageActionChangeCreator.id() -> u32 { 0xE188503B }
 /// `messageActionNoForwardsToggle`
+@derive(Copy)
 pub struct tl.types.MessageActionNoForwardsToggle {
     pub prev_value: bool
     pub new_value: bool
@@ -4913,6 +4967,7 @@ pub fn tl.types.MessageActionNoForwardsToggle.read(mut r: tl.Reader) -> tl.types
 }
 pub fn tl.types.MessageActionNoForwardsToggle.id() -> u32 { 0xBF7D6572 }
 /// `messageActionNoForwardsRequest`
+@derive(Copy)
 pub struct tl.types.MessageActionNoForwardsRequest {
     pub expired: bool = false
     pub prev_value: bool
@@ -4961,6 +5016,7 @@ pub fn tl.types.MessageActionPollDeleteAnswer.read(mut r: tl.Reader) -> tl.types
 }
 pub fn tl.types.MessageActionPollDeleteAnswer.id() -> u32 { 0x399674DC }
 /// `messageActionManagedBotCreated`
+@derive(Copy)
 pub struct tl.types.MessageActionManagedBotCreated {
     pub bot_id: i64
 }
@@ -4974,6 +5030,7 @@ pub fn tl.types.MessageActionManagedBotCreated.read(mut r: tl.Reader) -> tl.type
 }
 pub fn tl.types.MessageActionManagedBotCreated.id() -> u32 { 0x16605E3E }
 /// `messageActionChangeCommunity`
+@derive(Copy)
 pub struct tl.types.MessageActionChangeCommunity {
     pub community_id: Option<i64> = .None
 }
@@ -4991,6 +5048,7 @@ pub fn tl.types.MessageActionChangeCommunity.read(mut r: tl.Reader) -> tl.types.
 }
 pub fn tl.types.MessageActionChangeCommunity.id() -> u32 { 0x5D20BAE8 }
 /// `messageActionChatJoinedViaCommunity`
+@derive(Copy)
 pub struct tl.types.MessageActionChatJoinedViaCommunity {
     pub community_id: i64
 }
@@ -5135,6 +5193,7 @@ pub fn tl.types.MessageActionStarGiftOnchainOffer.read(mut r: tl.Reader) -> tl.t
 }
 pub fn tl.types.MessageActionStarGiftOnchainOffer.id() -> u32 { 0x444A6568 }
 /// `messageActionBotInvite`
+@derive(Copy)
 pub struct tl.types.MessageActionBotInvite {
     pub inviter_id: i64
 }
@@ -5272,6 +5331,7 @@ pub fn tl.types.DialogCommunity.read(mut r: tl.Reader) -> tl.types.DialogCommuni
     tl.types.DialogCommunity { pinned: r_pinned, community_id: r_community_id, notify_settings: r_notify_settings,  }
 }
 /// `photoEmpty`
+@derive(Copy)
 pub struct tl.types.PhotoEmpty {
     pub id: i64
 }
@@ -5426,6 +5486,7 @@ pub fn tl.types.PhotoPathSize.read(mut r: tl.Reader) -> tl.types.PhotoPathSize f
     tl.types.PhotoPathSize { type: r_type, bytes: r_bytes,  }
 }
 /// `geoPoint`
+@derive(Copy)
 pub struct tl.types.GeoPoint {
     pub long: f64
     pub lat: f64
@@ -6111,6 +6172,7 @@ pub fn tl.types.UserFull.read(mut r: tl.Reader) -> tl.types.UserFull from {} fai
     tl.types.UserFull { blocked: r_blocked, phone_calls_available: r_phone_calls_available, phone_calls_private: r_phone_calls_private, can_pin_message: r_can_pin_message, has_scheduled: r_has_scheduled, video_calls_available: r_video_calls_available, voice_messages_forbidden: r_voice_messages_forbidden, translations_disabled: r_translations_disabled, stories_pinned_available: r_stories_pinned_available, blocked_my_stories_from: r_blocked_my_stories_from, wallpaper_overridden: r_wallpaper_overridden, contact_require_premium: r_contact_require_premium, read_dates_private: r_read_dates_private, sponsored_enabled: r_sponsored_enabled, can_view_revenue: r_can_view_revenue, bot_can_manage_emoji_status: r_bot_can_manage_emoji_status, display_gifts_button: r_display_gifts_button, noforwards_my_enabled: r_noforwards_my_enabled, noforwards_peer_enabled: r_noforwards_peer_enabled, unofficial_security_risk: r_unofficial_security_risk, id: r_id, about: r_about, settings: r_settings, personal_photo: r_personal_photo, profile_photo: r_profile_photo, fallback_photo: r_fallback_photo, notify_settings: r_notify_settings, bot_info: r_bot_info, pinned_msg_id: r_pinned_msg_id, common_chats_count: r_common_chats_count, folder_id: r_folder_id, ttl_period: r_ttl_period, theme: r_theme, private_forward_name: r_private_forward_name, bot_group_admin_rights: r_bot_group_admin_rights, bot_broadcast_admin_rights: r_bot_broadcast_admin_rights, wallpaper: r_wallpaper, stories: r_stories, business_work_hours: r_business_work_hours, business_location: r_business_location, business_greeting_message: r_business_greeting_message, business_away_message: r_business_away_message, business_intro: r_business_intro, birthday: r_birthday, personal_channel_id: r_personal_channel_id, personal_channel_message: r_personal_channel_message, stargifts_count: r_stargifts_count, starref_program: r_starref_program, bot_verification: r_bot_verification, send_paid_messages_stars: r_send_paid_messages_stars, disallowed_gifts: r_disallowed_gifts, stars_rating: r_stars_rating, stars_my_pending_rating: r_stars_my_pending_rating, stars_my_pending_rating_date: r_stars_my_pending_rating_date, main_tab: r_main_tab, saved_music: r_saved_music, note: r_note, bot_manager_id: r_bot_manager_id, wallet_card: r_wallet_card, share_theme: r_share_theme, bot_profile_widget: r_bot_profile_widget,  }
 }
 /// `contact`
+@derive(Copy)
 pub struct tl.types.Contact {
     pub user_id: i64
     pub mutual: bool
@@ -6126,6 +6188,7 @@ pub fn tl.types.Contact.read(mut r: tl.Reader) -> tl.types.Contact from {} fails
     tl.types.Contact { user_id: r_user_id, mutual: r_mutual,  }
 }
 /// `importedContact`
+@derive(Copy)
 pub struct tl.types.ImportedContact {
     pub user_id: i64
     pub client_id: i64
@@ -6141,6 +6204,7 @@ pub fn tl.types.ImportedContact.read(mut r: tl.Reader) -> tl.types.ImportedConta
     tl.types.ImportedContact { user_id: r_user_id, client_id: r_client_id,  }
 }
 /// `contactStatus`
+@derive(Copy)
 pub struct tl.types.ContactStatus {
     pub user_id: i64
     pub status: tl.enums.UserStatus
@@ -6293,6 +6357,7 @@ pub fn tl.types.messages.DialogsSlice.read(mut r: tl.Reader) -> tl.types.message
     tl.types.messages.DialogsSlice { count: r_count, topics: r_topics, dialogs: r_dialogs, messages: r_messages, chats: r_chats, users: r_users,  }
 }
 /// `messages.dialogsNotModified`
+@derive(Copy)
 pub struct tl.types.messages.DialogsNotModified {
     pub count: i32
 }
@@ -6405,6 +6470,7 @@ pub fn tl.types.messages.ChannelMessages.read(mut r: tl.Reader) -> tl.types.mess
     tl.types.messages.ChannelMessages { inexact: r_inexact, pts: r_pts, count: r_count, offset_id_offset: r_offset_id_offset, messages: r_messages, topics: r_topics, chats: r_chats, users: r_users,  }
 }
 /// `messages.messagesNotModified`
+@derive(Copy)
 pub struct tl.types.messages.MessagesNotModified {
     pub count: i32
 }
@@ -6462,6 +6528,7 @@ pub fn tl.types.messages.ChatFull.read(mut r: tl.Reader) -> tl.types.messages.Ch
     tl.types.messages.ChatFull { full_chat: r_full_chat, chats: r_chats, users: r_users,  }
 }
 /// `messages.affectedHistory`
+@derive(Copy)
 pub struct tl.types.messages.AffectedHistory {
     pub pts: i32
     pub pts_count: i32
@@ -6480,6 +6547,7 @@ pub fn tl.types.messages.AffectedHistory.read(mut r: tl.Reader) -> tl.types.mess
     tl.types.messages.AffectedHistory { pts: r_pts, pts_count: r_pts_count, offset: r_offset,  }
 }
 /// `inputMessagesFilterPhoneCalls`
+@derive(Copy)
 pub struct tl.types.InputMessagesFilterPhoneCalls {
     pub missed: bool = false
 }
@@ -6514,6 +6582,7 @@ pub fn tl.types.UpdateNewMessage.read(mut r: tl.Reader) -> tl.types.UpdateNewMes
 }
 pub fn tl.types.UpdateNewMessage.id() -> u32 { 0x1F2B0AFD }
 /// `updateMessageID`
+@derive(Copy)
 pub struct tl.types.UpdateMessageID {
     pub id: i32
     pub random_id: i64
@@ -6604,6 +6673,7 @@ pub fn tl.types.UpdateChatParticipants.read(mut r: tl.Reader) -> tl.types.Update
 }
 pub fn tl.types.UpdateChatParticipants.id() -> u32 { 0x07761198 }
 /// `updateUserStatus`
+@derive(Copy)
 pub struct tl.types.UpdateUserStatus {
     pub user_id: i64
     pub status: tl.enums.UserStatus
@@ -6689,6 +6759,7 @@ pub fn tl.types.UpdateNewEncryptedMessage.read(mut r: tl.Reader) -> tl.types.Upd
 }
 pub fn tl.types.UpdateNewEncryptedMessage.id() -> u32 { 0x12BCBD9A }
 /// `updateEncryptedChatTyping`
+@derive(Copy)
 pub struct tl.types.UpdateEncryptedChatTyping {
     pub chat_id: i32
 }
@@ -6718,6 +6789,7 @@ pub fn tl.types.UpdateEncryption.read(mut r: tl.Reader) -> tl.types.UpdateEncryp
 }
 pub fn tl.types.UpdateEncryption.id() -> u32 { 0xB4A2E88D }
 /// `updateEncryptedMessagesRead`
+@derive(Copy)
 pub struct tl.types.UpdateEncryptedMessagesRead {
     pub chat_id: i32
     pub max_date: i32
@@ -6737,6 +6809,7 @@ pub fn tl.types.UpdateEncryptedMessagesRead.read(mut r: tl.Reader) -> tl.types.U
 }
 pub fn tl.types.UpdateEncryptedMessagesRead.id() -> u32 { 0x38FE25B7 }
 /// `updateChatParticipantAdd`
+@derive(Copy)
 pub struct tl.types.UpdateChatParticipantAdd {
     pub chat_id: i64
     pub user_id: i64
@@ -6762,6 +6835,7 @@ pub fn tl.types.UpdateChatParticipantAdd.read(mut r: tl.Reader) -> tl.types.Upda
 }
 pub fn tl.types.UpdateChatParticipantAdd.id() -> u32 { 0x3DDA5451 }
 /// `updateChatParticipantDelete`
+@derive(Copy)
 pub struct tl.types.UpdateChatParticipantDelete {
     pub chat_id: i64
     pub user_id: i64
@@ -6878,6 +6952,7 @@ pub fn tl.types.UpdateUserPhone.read(mut r: tl.Reader) -> tl.types.UpdateUserPho
 }
 pub fn tl.types.UpdateUserPhone.id() -> u32 { 0x05492A13 }
 /// `updateReadHistoryInbox`
+@derive(Copy)
 pub struct tl.types.UpdateReadHistoryInbox {
     pub folder_id: Option<i32> = .None
     pub peer: tl.enums.Peer
@@ -6914,6 +6989,7 @@ pub fn tl.types.UpdateReadHistoryInbox.read(mut r: tl.Reader) -> tl.types.Update
 }
 pub fn tl.types.UpdateReadHistoryInbox.id() -> u32 { 0x9E84BC99 }
 /// `updateReadHistoryOutbox`
+@derive(Copy)
 pub struct tl.types.UpdateReadHistoryOutbox {
     pub peer: tl.enums.Peer
     pub max_id: i32
@@ -6982,6 +7058,7 @@ pub fn tl.types.UpdateReadMessagesContents.read(mut r: tl.Reader) -> tl.types.Up
 }
 pub fn tl.types.UpdateReadMessagesContents.id() -> u32 { 0xF8227181 }
 /// `updateChannelTooLong`
+@derive(Copy)
 pub struct tl.types.UpdateChannelTooLong {
     pub channel_id: i64
     pub pts: Option<i32> = .None
@@ -7010,6 +7087,7 @@ pub fn tl.types.UpdateChannelTooLong.read(mut r: tl.Reader) -> tl.types.UpdateCh
 }
 pub fn tl.types.UpdateChannelTooLong.id() -> u32 { 0x0F4E4E5A }
 /// `updateChannel`
+@derive(Copy)
 pub struct tl.types.UpdateChannel {
     pub channel_id: i64
 }
@@ -7042,6 +7120,7 @@ pub fn tl.types.UpdateNewChannelMessage.read(mut r: tl.Reader) -> tl.types.Updat
 }
 pub fn tl.types.UpdateNewChannelMessage.id() -> u32 { 0x62BA04D9 }
 /// `updateReadChannelInbox`
+@derive(Copy)
 pub struct tl.types.UpdateReadChannelInbox {
     pub folder_id: Option<i32> = .None
     pub channel_id: i64
@@ -7093,6 +7172,7 @@ pub fn tl.types.UpdateDeleteChannelMessages.read(mut r: tl.Reader) -> tl.types.U
 }
 pub fn tl.types.UpdateDeleteChannelMessages.id() -> u32 { 0xC32D5B12 }
 /// `updateChannelMessageViews`
+@derive(Copy)
 pub struct tl.types.UpdateChannelMessageViews {
     pub channel_id: i64
     pub id: i32
@@ -7112,6 +7192,7 @@ pub fn tl.types.UpdateChannelMessageViews.read(mut r: tl.Reader) -> tl.types.Upd
 }
 pub fn tl.types.UpdateChannelMessageViews.id() -> u32 { 0xF226AC08 }
 /// `updateChatParticipantAdmin`
+@derive(Copy)
 pub struct tl.types.UpdateChatParticipantAdmin {
     pub chat_id: i64
     pub user_id: i64
@@ -7169,6 +7250,7 @@ pub fn tl.types.UpdateStickerSetsOrder.read(mut r: tl.Reader) -> tl.types.Update
 }
 pub fn tl.types.UpdateStickerSetsOrder.id() -> u32 { 0x0BB2D201 }
 /// `updateStickerSets`
+@derive(Copy)
 pub struct tl.types.UpdateStickerSets {
     pub masks: bool = false
     pub emojis: bool = false
@@ -7358,6 +7440,7 @@ pub fn tl.types.UpdateInlineBotCallbackQuery.read(mut r: tl.Reader) -> tl.types.
 }
 pub fn tl.types.UpdateInlineBotCallbackQuery.id() -> u32 { 0x691E9052 }
 /// `updateReadChannelOutbox`
+@derive(Copy)
 pub struct tl.types.UpdateReadChannelOutbox {
     pub channel_id: i64
     pub max_id: i32
@@ -7424,6 +7507,7 @@ pub fn tl.types.UpdateChannelWebPage.read(mut r: tl.Reader) -> tl.types.UpdateCh
 }
 pub fn tl.types.UpdateChannelWebPage.id() -> u32 { 0x2F2BA99F }
 /// `updateDialogPinned`
+@derive(Copy)
 pub struct tl.types.UpdateDialogPinned {
     pub pinned: bool = false
     pub folder_id: Option<i32> = .None
@@ -7624,6 +7708,7 @@ pub fn tl.types.UpdateChannelReadMessagesContents.read(mut r: tl.Reader) -> tl.t
 }
 pub fn tl.types.UpdateChannelReadMessagesContents.id() -> u32 { 0x25F324F7 }
 /// `updateChannelAvailableMessages`
+@derive(Copy)
 pub struct tl.types.UpdateChannelAvailableMessages {
     pub channel_id: i64
     pub available_min_id: i32
@@ -7640,6 +7725,7 @@ pub fn tl.types.UpdateChannelAvailableMessages.read(mut r: tl.Reader) -> tl.type
 }
 pub fn tl.types.UpdateChannelAvailableMessages.id() -> u32 { 0xB23FC698 }
 /// `updateDialogUnreadMark`
+@derive(Copy)
 pub struct tl.types.UpdateDialogUnreadMark {
     pub unread: bool = false
     pub peer: tl.enums.DialogPeer
@@ -7698,6 +7784,7 @@ pub fn tl.types.UpdateMessagePoll.read(mut r: tl.Reader) -> tl.types.UpdateMessa
 }
 pub fn tl.types.UpdateMessagePoll.id() -> u32 { 0xD64C522B }
 /// `updateChatDefaultBannedRights`
+@derive(Copy)
 pub struct tl.types.UpdateChatDefaultBannedRights {
     pub peer: tl.enums.Peer
     pub default_banned_rights: tl.enums.ChatBannedRights
@@ -7814,6 +7901,7 @@ pub fn tl.types.UpdateTheme.read(mut r: tl.Reader) -> tl.types.UpdateTheme from 
 }
 pub fn tl.types.UpdateTheme.id() -> u32 { 0x8216FBA3 }
 /// `updateGeoLiveViewed`
+@derive(Copy)
 pub struct tl.types.UpdateGeoLiveViewed {
     pub peer: tl.enums.Peer
     pub msg_id: i32
@@ -7904,6 +7992,7 @@ pub fn tl.types.UpdatePhoneCallSignalingData.read(mut r: tl.Reader) -> tl.types.
 }
 pub fn tl.types.UpdatePhoneCallSignalingData.id() -> u32 { 0x2661BF09 }
 /// `updateChannelMessageForwards`
+@derive(Copy)
 pub struct tl.types.UpdateChannelMessageForwards {
     pub channel_id: i64
     pub id: i32
@@ -7923,6 +8012,7 @@ pub fn tl.types.UpdateChannelMessageForwards.read(mut r: tl.Reader) -> tl.types.
 }
 pub fn tl.types.UpdateChannelMessageForwards.id() -> u32 { 0xD29A27F4 }
 /// `updateReadChannelDiscussionInbox`
+@derive(Copy)
 pub struct tl.types.UpdateReadChannelDiscussionInbox {
     pub channel_id: i64
     pub top_msg_id: i32
@@ -7953,6 +8043,7 @@ pub fn tl.types.UpdateReadChannelDiscussionInbox.read(mut r: tl.Reader) -> tl.ty
 }
 pub fn tl.types.UpdateReadChannelDiscussionInbox.id() -> u32 { 0xD6B19546 }
 /// `updateReadChannelDiscussionOutbox`
+@derive(Copy)
 pub struct tl.types.UpdateReadChannelDiscussionOutbox {
     pub channel_id: i64
     pub top_msg_id: i32
@@ -7972,6 +8063,7 @@ pub fn tl.types.UpdateReadChannelDiscussionOutbox.read(mut r: tl.Reader) -> tl.t
 }
 pub fn tl.types.UpdateReadChannelDiscussionOutbox.id() -> u32 { 0x695C9E7C }
 /// `updatePeerBlocked`
+@derive(Copy)
 pub struct tl.types.UpdatePeerBlocked {
     pub blocked: bool = false
     pub blocked_my_stories_from: bool = false
@@ -8076,6 +8168,7 @@ pub fn tl.types.UpdatePinnedChannelMessages.read(mut r: tl.Reader) -> tl.types.U
 }
 pub fn tl.types.UpdatePinnedChannelMessages.id() -> u32 { 0x5BB98608 }
 /// `updateChat`
+@derive(Copy)
 pub struct tl.types.UpdateChat {
     pub chat_id: i64
 }
@@ -8131,6 +8224,7 @@ pub fn tl.types.UpdateGroupCall.read(mut r: tl.Reader) -> tl.types.UpdateGroupCa
 }
 pub fn tl.types.UpdateGroupCall.id() -> u32 { 0x9D2216E0 }
 /// `updatePeerHistoryTTL`
+@derive(Copy)
 pub struct tl.types.UpdatePeerHistoryTTL {
     pub peer: tl.enums.Peer
     pub ttl_period: Option<i32> = .None
@@ -8234,6 +8328,7 @@ pub fn tl.types.UpdateChannelParticipant.read(mut r: tl.Reader) -> tl.types.Upda
 }
 pub fn tl.types.UpdateChannelParticipant.id() -> u32 { 0x985D3ABB }
 /// `updateBotStopped`
+@derive(Copy)
 pub struct tl.types.UpdateBotStopped {
     pub user_id: i64
     pub date: i32
@@ -8378,6 +8473,7 @@ pub fn tl.types.UpdateMessageReactions.read(mut r: tl.Reader) -> tl.types.Update
 }
 pub fn tl.types.UpdateMessageReactions.id() -> u32 { 0x1E297BFA }
 /// `updateWebViewResultSent`
+@derive(Copy)
 pub struct tl.types.UpdateWebViewResultSent {
     pub query_id: i64
 }
@@ -8451,6 +8547,7 @@ pub fn tl.types.UpdateUserEmojiStatus.read(mut r: tl.Reader) -> tl.types.UpdateU
 }
 pub fn tl.types.UpdateUserEmojiStatus.id() -> u32 { 0x28373599 }
 /// `updateMoveStickerSetToTop`
+@derive(Copy)
 pub struct tl.types.UpdateMoveStickerSetToTop {
     pub masks: bool = false
     pub emojis: bool = false
@@ -8492,6 +8589,7 @@ pub fn tl.types.UpdateMessageExtendedMedia.read(mut r: tl.Reader) -> tl.types.Up
 }
 pub fn tl.types.UpdateMessageExtendedMedia.id() -> u32 { 0xD5A41724 }
 /// `updateUser`
+@derive(Copy)
 pub struct tl.types.UpdateUser {
     pub user_id: i64
 }
@@ -8522,6 +8620,7 @@ pub fn tl.types.UpdateStory.read(mut r: tl.Reader) -> tl.types.UpdateStory from 
 }
 pub fn tl.types.UpdateStory.id() -> u32 { 0x75B3B798 }
 /// `updateReadStories`
+@derive(Copy)
 pub struct tl.types.UpdateReadStories {
     pub peer: tl.enums.Peer
     pub max_id: i32
@@ -8538,6 +8637,7 @@ pub fn tl.types.UpdateReadStories.read(mut r: tl.Reader) -> tl.types.UpdateReadS
 }
 pub fn tl.types.UpdateReadStories.id() -> u32 { 0xF74E932B }
 /// `updateStoryID`
+@derive(Copy)
 pub struct tl.types.UpdateStoryID {
     pub id: i32
     pub random_id: i64
@@ -8554,6 +8654,7 @@ pub fn tl.types.UpdateStoryID.read(mut r: tl.Reader) -> tl.types.UpdateStoryID f
 }
 pub fn tl.types.UpdateStoryID.id() -> u32 { 0x1BF335B9 }
 /// `updateStoriesStealthMode`
+@derive(Copy)
 pub struct tl.types.UpdateStoriesStealthMode {
     pub stealth_mode: tl.enums.StoriesStealthMode
 }
@@ -8605,6 +8706,7 @@ pub fn tl.types.UpdateBotChatBoost.read(mut r: tl.Reader) -> tl.types.UpdateBotC
 }
 pub fn tl.types.UpdateBotChatBoost.id() -> u32 { 0x904DD49C }
 /// `updateChannelViewForumAsMessages`
+@derive(Copy)
 pub struct tl.types.UpdateChannelViewForumAsMessages {
     pub channel_id: i64
     pub enabled: bool
@@ -8700,6 +8802,7 @@ pub fn tl.types.UpdateBotMessageReactions.read(mut r: tl.Reader) -> tl.types.Upd
 }
 pub fn tl.types.UpdateBotMessageReactions.id() -> u32 { 0x09CB7759 }
 /// `updateSavedDialogPinned`
+@derive(Copy)
 pub struct tl.types.UpdateSavedDialogPinned {
     pub pinned: bool = false
     pub peer: tl.enums.DialogPeer
@@ -8775,6 +8878,7 @@ pub fn tl.types.UpdateNewQuickReply.read(mut r: tl.Reader) -> tl.types.UpdateNew
 }
 pub fn tl.types.UpdateNewQuickReply.id() -> u32 { 0xF53DA717 }
 /// `updateDeleteQuickReply`
+@derive(Copy)
 pub struct tl.types.UpdateDeleteQuickReply {
     pub shortcut_id: i32
 }
@@ -8926,6 +9030,7 @@ pub fn tl.types.UpdateNewStoryReaction.read(mut r: tl.Reader) -> tl.types.Update
 }
 pub fn tl.types.UpdateNewStoryReaction.id() -> u32 { 0x1824E40B }
 /// `updateStarsBalance`
+@derive(Copy)
 pub struct tl.types.UpdateStarsBalance {
     pub balance: tl.enums.StarsAmount
 }
@@ -9058,6 +9163,7 @@ pub fn tl.types.UpdateGroupCallChainBlocks.read(mut r: tl.Reader) -> tl.types.Up
 }
 pub fn tl.types.UpdateGroupCallChainBlocks.id() -> u32 { 0xA477288F }
 /// `updateReadMonoForumInbox`
+@derive(Copy)
 pub struct tl.types.UpdateReadMonoForumInbox {
     pub channel_id: i64
     pub saved_peer_id: tl.enums.Peer
@@ -9077,6 +9183,7 @@ pub fn tl.types.UpdateReadMonoForumInbox.read(mut r: tl.Reader) -> tl.types.Upda
 }
 pub fn tl.types.UpdateReadMonoForumInbox.id() -> u32 { 0x77B0E372 }
 /// `updateReadMonoForumOutbox`
+@derive(Copy)
 pub struct tl.types.UpdateReadMonoForumOutbox {
     pub channel_id: i64
     pub saved_peer_id: tl.enums.Peer
@@ -9096,6 +9203,7 @@ pub fn tl.types.UpdateReadMonoForumOutbox.read(mut r: tl.Reader) -> tl.types.Upd
 }
 pub fn tl.types.UpdateReadMonoForumOutbox.id() -> u32 { 0xA4A79376 }
 /// `updateMonoForumNoPaidException`
+@derive(Copy)
 pub struct tl.types.UpdateMonoForumNoPaidException {
     pub exception: bool = false
     pub channel_id: i64
@@ -9153,6 +9261,7 @@ pub fn tl.types.UpdateGroupCallEncryptedMessage.read(mut r: tl.Reader) -> tl.typ
 }
 pub fn tl.types.UpdateGroupCallEncryptedMessage.id() -> u32 { 0xC957A766 }
 /// `updatePinnedForumTopic`
+@derive(Copy)
 pub struct tl.types.UpdatePinnedForumTopic {
     pub pinned: bool = false
     pub peer: tl.enums.Peer
@@ -9278,6 +9387,7 @@ pub fn tl.types.UpdateChatParticipantRank.read(mut r: tl.Reader) -> tl.types.Upd
 }
 pub fn tl.types.UpdateChatParticipantRank.id() -> u32 { 0xBD8367B9 }
 /// `updateManagedBot`
+@derive(Copy)
 pub struct tl.types.UpdateManagedBot {
     pub user_id: i64
     pub bot_id: i64
@@ -9373,6 +9483,7 @@ pub fn tl.types.UpdateNewBotConnection.read(mut r: tl.Reader) -> tl.types.Update
 }
 pub fn tl.types.UpdateNewBotConnection.id() -> u32 { 0xB22083A6 }
 /// `updateWebBrowserSettings`
+@derive(Copy)
 pub struct tl.types.UpdateWebBrowserSettings {
     pub open_external_browser: bool = false
     pub display_close_button: bool = false
@@ -9892,6 +10003,7 @@ pub fn tl.types.UpdateBotProfileWidget.read(mut r: tl.Reader) -> tl.types.Update
 }
 pub fn tl.types.UpdateBotProfileWidget.id() -> u32 { 0x8ECBFBED }
 /// `updateReadFeed`
+@derive(Copy)
 pub struct tl.types.UpdateReadFeed {
     pub filter_id: i32
     pub max_position: tl.enums.FeedPosition
@@ -9919,6 +10031,7 @@ pub fn tl.types.UpdateReadFeed.read(mut r: tl.Reader) -> tl.types.UpdateReadFeed
 }
 pub fn tl.types.UpdateReadFeed.id() -> u32 { 0x74585FB1 }
 /// `updateSimBindState`
+@derive(Copy)
 pub struct tl.types.UpdateSimBindState {
     pub state: tl.enums.account.SimBindState
 }
@@ -9945,6 +10058,7 @@ pub fn tl.types.UpdateForYouSettings.read(mut r: tl.Reader) -> tl.types.UpdateFo
 }
 pub fn tl.types.UpdateForYouSettings.id() -> u32 { 0xB61725AE }
 /// `updates.state`
+@derive(Copy)
 pub struct tl.types.updates.State {
     pub pts: i32
     pub qts: i32
@@ -9969,6 +10083,7 @@ pub fn tl.types.updates.State.read(mut r: tl.Reader) -> tl.types.updates.State f
     tl.types.updates.State { pts: r_pts, qts: r_qts, date: r_date, seq: r_seq, unread_count: r_unread_count,  }
 }
 /// `updates.differenceEmpty`
+@derive(Copy)
 pub struct tl.types.updates.DifferenceEmpty {
     pub date: i32
     pub seq: i32
@@ -10054,6 +10169,7 @@ pub fn tl.types.updates.DifferenceSlice.read(mut r: tl.Reader) -> tl.types.updat
     tl.types.updates.DifferenceSlice { topics: r_topics, new_messages: r_new_messages, new_encrypted_messages: r_new_encrypted_messages, other_updates: r_other_updates, chats: r_chats, users: r_users, intermediate_state: r_intermediate_state,  }
 }
 /// `updates.differenceTooLong`
+@derive(Copy)
 pub struct tl.types.updates.DifferenceTooLong {
     pub pts: i32
 }
@@ -10671,6 +10787,7 @@ pub fn tl.types.help.InviteText.read(mut r: tl.Reader) -> tl.types.help.InviteTe
     tl.types.help.InviteText { message: r_message,  }
 }
 /// `encryptedChatEmpty`
+@derive(Copy)
 pub struct tl.types.EncryptedChatEmpty {
     pub id: i32
 }
@@ -10683,6 +10800,7 @@ pub fn tl.types.EncryptedChatEmpty.read(mut r: tl.Reader) -> tl.types.EncryptedC
     tl.types.EncryptedChatEmpty { id: r_id,  }
 }
 /// `encryptedChatWaiting`
+@derive(Copy)
 pub struct tl.types.EncryptedChatWaiting {
     pub id: i32
     pub access_hash: i64
@@ -10771,6 +10889,7 @@ pub fn tl.types.EncryptedChat.read(mut r: tl.Reader) -> tl.types.EncryptedChat f
     tl.types.EncryptedChat { id: r_id, access_hash: r_access_hash, date: r_date, admin_id: r_admin_id, participant_id: r_participant_id, g_a_or_b: r_g_a_or_b, key_fingerprint: r_key_fingerprint,  }
 }
 /// `encryptedChatDiscarded`
+@derive(Copy)
 pub struct tl.types.EncryptedChatDiscarded {
     pub history_deleted: bool = false
     pub id: i32
@@ -10789,6 +10908,7 @@ pub fn tl.types.EncryptedChatDiscarded.read(mut r: tl.Reader) -> tl.types.Encryp
     tl.types.EncryptedChatDiscarded { history_deleted: r_history_deleted, id: r_id,  }
 }
 /// `inputEncryptedChat`
+@derive(Copy)
 pub struct tl.types.InputEncryptedChat {
     pub chat_id: i32
     pub access_hash: i64
@@ -10804,6 +10924,7 @@ pub fn tl.types.InputEncryptedChat.read(mut r: tl.Reader) -> tl.types.InputEncry
     tl.types.InputEncryptedChat { chat_id: r_chat_id, access_hash: r_access_hash,  }
 }
 /// `encryptedFile`
+@derive(Copy)
 pub struct tl.types.EncryptedFile {
     pub id: i64
     pub access_hash: i64
@@ -10849,6 +10970,7 @@ pub fn tl.types.InputEncryptedFileUploaded.read(mut r: tl.Reader) -> tl.types.In
     tl.types.InputEncryptedFileUploaded { id: r_id, parts: r_parts, md5_checksum: r_md5_checksum, key_fingerprint: r_key_fingerprint,  }
 }
 /// `inputEncryptedFile`
+@derive(Copy)
 pub struct tl.types.InputEncryptedFile {
     pub id: i64
     pub access_hash: i64
@@ -10864,6 +10986,7 @@ pub fn tl.types.InputEncryptedFile.read(mut r: tl.Reader) -> tl.types.InputEncry
     tl.types.InputEncryptedFile { id: r_id, access_hash: r_access_hash,  }
 }
 /// `inputEncryptedFileBigUploaded`
+@derive(Copy)
 pub struct tl.types.InputEncryptedFileBigUploaded {
     pub id: i64
     pub parts: i32
@@ -10960,6 +11083,7 @@ pub fn tl.types.messages.DhConfig.read(mut r: tl.Reader) -> tl.types.messages.Dh
     tl.types.messages.DhConfig { g: r_g, p: r_p, version: r_version, random: r_random,  }
 }
 /// `messages.sentEncryptedMessage`
+@derive(Copy)
 pub struct tl.types.messages.SentEncryptedMessage {
     pub date: i32
 }
@@ -10972,6 +11096,7 @@ pub fn tl.types.messages.SentEncryptedMessage.read(mut r: tl.Reader) -> tl.types
     tl.types.messages.SentEncryptedMessage { date: r_date,  }
 }
 /// `messages.sentEncryptedFile`
+@derive(Copy)
 pub struct tl.types.messages.SentEncryptedFile {
     pub date: i32
     pub file: tl.enums.EncryptedFile
@@ -11005,6 +11130,7 @@ pub fn tl.types.InputDocument.read(mut r: tl.Reader) -> tl.types.InputDocument f
     tl.types.InputDocument { id: r_id, access_hash: r_access_hash, file_reference: r_file_reference,  }
 }
 /// `documentEmpty`
+@derive(Copy)
 pub struct tl.types.DocumentEmpty {
     pub id: i64
 }
@@ -11076,6 +11202,7 @@ pub fn tl.types.help.Support.read(mut r: tl.Reader) -> tl.types.help.Support fro
     tl.types.help.Support { phone_number: r_phone_number, user: r_user,  }
 }
 /// `notifyPeer`
+@derive(Copy)
 pub struct tl.types.NotifyPeer {
     pub peer: tl.enums.Peer
 }
@@ -11088,6 +11215,7 @@ pub fn tl.types.NotifyPeer.read(mut r: tl.Reader) -> tl.types.NotifyPeer from {}
     tl.types.NotifyPeer { peer: r_peer,  }
 }
 /// `notifyForumTopic`
+@derive(Copy)
 pub struct tl.types.NotifyForumTopic {
     pub peer: tl.enums.Peer
     pub top_msg_id: i32
@@ -11103,6 +11231,7 @@ pub fn tl.types.NotifyForumTopic.read(mut r: tl.Reader) -> tl.types.NotifyForumT
     tl.types.NotifyForumTopic { peer: r_peer, top_msg_id: r_top_msg_id,  }
 }
 /// `notifyCommunity`
+@derive(Copy)
 pub struct tl.types.NotifyCommunity {
     pub community_id: i64
 }
@@ -11115,6 +11244,7 @@ pub fn tl.types.NotifyCommunity.read(mut r: tl.Reader) -> tl.types.NotifyCommuni
     tl.types.NotifyCommunity { community_id: r_community_id,  }
 }
 /// `sendMessageUploadVideoAction`
+@derive(Copy)
 pub struct tl.types.SendMessageUploadVideoAction {
     pub progress: i32
 }
@@ -11127,6 +11257,7 @@ pub fn tl.types.SendMessageUploadVideoAction.read(mut r: tl.Reader) -> tl.types.
     tl.types.SendMessageUploadVideoAction { progress: r_progress,  }
 }
 /// `sendMessageUploadAudioAction`
+@derive(Copy)
 pub struct tl.types.SendMessageUploadAudioAction {
     pub progress: i32
 }
@@ -11139,6 +11270,7 @@ pub fn tl.types.SendMessageUploadAudioAction.read(mut r: tl.Reader) -> tl.types.
     tl.types.SendMessageUploadAudioAction { progress: r_progress,  }
 }
 /// `sendMessageUploadPhotoAction`
+@derive(Copy)
 pub struct tl.types.SendMessageUploadPhotoAction {
     pub progress: i32
 }
@@ -11151,6 +11283,7 @@ pub fn tl.types.SendMessageUploadPhotoAction.read(mut r: tl.Reader) -> tl.types.
     tl.types.SendMessageUploadPhotoAction { progress: r_progress,  }
 }
 /// `sendMessageUploadDocumentAction`
+@derive(Copy)
 pub struct tl.types.SendMessageUploadDocumentAction {
     pub progress: i32
 }
@@ -11163,6 +11296,7 @@ pub fn tl.types.SendMessageUploadDocumentAction.read(mut r: tl.Reader) -> tl.typ
     tl.types.SendMessageUploadDocumentAction { progress: r_progress,  }
 }
 /// `sendMessageUploadRoundAction`
+@derive(Copy)
 pub struct tl.types.SendMessageUploadRoundAction {
     pub progress: i32
 }
@@ -11175,6 +11309,7 @@ pub fn tl.types.SendMessageUploadRoundAction.read(mut r: tl.Reader) -> tl.types.
     tl.types.SendMessageUploadRoundAction { progress: r_progress,  }
 }
 /// `sendMessageHistoryImportAction`
+@derive(Copy)
 pub struct tl.types.SendMessageHistoryImportAction {
     pub progress: i32
 }
@@ -11289,6 +11424,7 @@ pub fn tl.types.SendMessageRichMessageDraftAction.read(mut r: tl.Reader) -> tl.t
     tl.types.SendMessageRichMessageDraftAction { can_stop: r_can_stop, keep_on_stop: r_keep_on_stop, random_id: r_random_id, rich_message: r_rich_message,  }
 }
 /// `sendMessageStopDraftAction`
+@derive(Copy)
 pub struct tl.types.SendMessageStopDraftAction {
     pub random_id: i64
 }
@@ -11436,6 +11572,7 @@ pub fn tl.types.account.PrivacyRules.read(mut r: tl.Reader) -> tl.types.account.
     tl.types.account.PrivacyRules { rules: r_rules, chats: r_chats, users: r_users,  }
 }
 /// `accountDaysTTL`
+@derive(Copy)
 pub struct tl.types.AccountDaysTTL {
     pub days: i32
 }
@@ -11448,6 +11585,7 @@ pub fn tl.types.AccountDaysTTL.read(mut r: tl.Reader) -> tl.types.AccountDaysTTL
     tl.types.AccountDaysTTL { days: r_days,  }
 }
 /// `documentAttributeImageSize`
+@derive(Copy)
 pub struct tl.types.DocumentAttributeImageSize {
     pub w: i32
     pub h: i32
@@ -11641,6 +11779,7 @@ pub fn tl.types.messages.AllStickers.read(mut r: tl.Reader) -> tl.types.messages
     tl.types.messages.AllStickers { hash: r_hash, sets: r_sets,  }
 }
 /// `messages.affectedMessages`
+@derive(Copy)
 pub struct tl.types.messages.AffectedMessages {
     pub pts: i32
     pub pts_count: i32
@@ -11786,6 +11925,7 @@ pub fn tl.types.WebPage.read(mut r: tl.Reader) -> tl.types.WebPage from {} fails
 }
 pub fn tl.types.WebPage.id() -> u32 { 0xE89C45B2 }
 /// `webPageNotModified`
+@derive(Copy)
 pub struct tl.types.WebPageNotModified {
     pub cached_page_views: Option<i32> = .None
 }
@@ -12009,6 +12149,7 @@ pub fn tl.types.auth.PasswordRecovery.read(mut r: tl.Reader) -> tl.types.auth.Pa
     tl.types.auth.PasswordRecovery { email_pattern: r_email_pattern,  }
 }
 /// `receivedNotifyMessage`
+@derive(Copy)
 pub struct tl.types.ReceivedNotifyMessage {
     pub id: i32
     pub flags: i32
@@ -12184,6 +12325,7 @@ pub fn tl.types.ChatInvitePeek.read(mut r: tl.Reader) -> tl.types.ChatInvitePeek
     tl.types.ChatInvitePeek { chat: r_chat, expires: r_expires,  }
 }
 /// `inputStickerSetID`
+@derive(Copy)
 pub struct tl.types.InputStickerSetID {
     pub id: i64
     pub access_hash: i64
@@ -12421,6 +12563,7 @@ pub fn tl.types.KeyboardButtonRow.read(mut r: tl.Reader) -> tl.types.KeyboardBut
     tl.types.KeyboardButtonRow { buttons: r_buttons,  }
 }
 /// `replyKeyboardHide`
+@derive(Copy)
 pub struct tl.types.ReplyKeyboardHide {
     pub selective: bool = false
 }
@@ -12510,6 +12653,7 @@ pub fn tl.types.ReplyInlineMarkup.read(mut r: tl.Reader) -> tl.types.ReplyInline
     tl.types.ReplyInlineMarkup { force_reply: r_force_reply, rows: r_rows,  }
 }
 /// `messageEntityUnknown`
+@derive(Copy)
 pub struct tl.types.MessageEntityUnknown {
     pub offset: i32
     pub length: i32
@@ -12525,6 +12669,7 @@ pub fn tl.types.MessageEntityUnknown.read(mut r: tl.Reader) -> tl.types.MessageE
     tl.types.MessageEntityUnknown { offset: r_offset, length: r_length,  }
 }
 /// `messageEntityMention`
+@derive(Copy)
 pub struct tl.types.MessageEntityMention {
     pub offset: i32
     pub length: i32
@@ -12540,6 +12685,7 @@ pub fn tl.types.MessageEntityMention.read(mut r: tl.Reader) -> tl.types.MessageE
     tl.types.MessageEntityMention { offset: r_offset, length: r_length,  }
 }
 /// `messageEntityHashtag`
+@derive(Copy)
 pub struct tl.types.MessageEntityHashtag {
     pub offset: i32
     pub length: i32
@@ -12555,6 +12701,7 @@ pub fn tl.types.MessageEntityHashtag.read(mut r: tl.Reader) -> tl.types.MessageE
     tl.types.MessageEntityHashtag { offset: r_offset, length: r_length,  }
 }
 /// `messageEntityBotCommand`
+@derive(Copy)
 pub struct tl.types.MessageEntityBotCommand {
     pub offset: i32
     pub length: i32
@@ -12570,6 +12717,7 @@ pub fn tl.types.MessageEntityBotCommand.read(mut r: tl.Reader) -> tl.types.Messa
     tl.types.MessageEntityBotCommand { offset: r_offset, length: r_length,  }
 }
 /// `messageEntityUrl`
+@derive(Copy)
 pub struct tl.types.MessageEntityUrl {
     pub offset: i32
     pub length: i32
@@ -12585,6 +12733,7 @@ pub fn tl.types.MessageEntityUrl.read(mut r: tl.Reader) -> tl.types.MessageEntit
     tl.types.MessageEntityUrl { offset: r_offset, length: r_length,  }
 }
 /// `messageEntityEmail`
+@derive(Copy)
 pub struct tl.types.MessageEntityEmail {
     pub offset: i32
     pub length: i32
@@ -12600,6 +12749,7 @@ pub fn tl.types.MessageEntityEmail.read(mut r: tl.Reader) -> tl.types.MessageEnt
     tl.types.MessageEntityEmail { offset: r_offset, length: r_length,  }
 }
 /// `messageEntityBold`
+@derive(Copy)
 pub struct tl.types.MessageEntityBold {
     pub offset: i32
     pub length: i32
@@ -12615,6 +12765,7 @@ pub fn tl.types.MessageEntityBold.read(mut r: tl.Reader) -> tl.types.MessageEnti
     tl.types.MessageEntityBold { offset: r_offset, length: r_length,  }
 }
 /// `messageEntityItalic`
+@derive(Copy)
 pub struct tl.types.MessageEntityItalic {
     pub offset: i32
     pub length: i32
@@ -12630,6 +12781,7 @@ pub fn tl.types.MessageEntityItalic.read(mut r: tl.Reader) -> tl.types.MessageEn
     tl.types.MessageEntityItalic { offset: r_offset, length: r_length,  }
 }
 /// `messageEntityCode`
+@derive(Copy)
 pub struct tl.types.MessageEntityCode {
     pub offset: i32
     pub length: i32
@@ -12681,6 +12833,7 @@ pub fn tl.types.MessageEntityTextUrl.read(mut r: tl.Reader) -> tl.types.MessageE
     tl.types.MessageEntityTextUrl { offset: r_offset, length: r_length, url: r_url,  }
 }
 /// `messageEntityMentionName`
+@derive(Copy)
 pub struct tl.types.MessageEntityMentionName {
     pub offset: i32
     pub length: i32
@@ -12717,6 +12870,7 @@ pub fn tl.types.InputMessageEntityMentionName.read(mut r: tl.Reader) -> tl.types
     tl.types.InputMessageEntityMentionName { offset: r_offset, length: r_length, user_id: r_user_id,  }
 }
 /// `messageEntityPhone`
+@derive(Copy)
 pub struct tl.types.MessageEntityPhone {
     pub offset: i32
     pub length: i32
@@ -12732,6 +12886,7 @@ pub fn tl.types.MessageEntityPhone.read(mut r: tl.Reader) -> tl.types.MessageEnt
     tl.types.MessageEntityPhone { offset: r_offset, length: r_length,  }
 }
 /// `messageEntityCashtag`
+@derive(Copy)
 pub struct tl.types.MessageEntityCashtag {
     pub offset: i32
     pub length: i32
@@ -12747,6 +12902,7 @@ pub fn tl.types.MessageEntityCashtag.read(mut r: tl.Reader) -> tl.types.MessageE
     tl.types.MessageEntityCashtag { offset: r_offset, length: r_length,  }
 }
 /// `messageEntityUnderline`
+@derive(Copy)
 pub struct tl.types.MessageEntityUnderline {
     pub offset: i32
     pub length: i32
@@ -12762,6 +12918,7 @@ pub fn tl.types.MessageEntityUnderline.read(mut r: tl.Reader) -> tl.types.Messag
     tl.types.MessageEntityUnderline { offset: r_offset, length: r_length,  }
 }
 /// `messageEntityStrike`
+@derive(Copy)
 pub struct tl.types.MessageEntityStrike {
     pub offset: i32
     pub length: i32
@@ -12777,6 +12934,7 @@ pub fn tl.types.MessageEntityStrike.read(mut r: tl.Reader) -> tl.types.MessageEn
     tl.types.MessageEntityStrike { offset: r_offset, length: r_length,  }
 }
 /// `messageEntityBankCard`
+@derive(Copy)
 pub struct tl.types.MessageEntityBankCard {
     pub offset: i32
     pub length: i32
@@ -12792,6 +12950,7 @@ pub fn tl.types.MessageEntityBankCard.read(mut r: tl.Reader) -> tl.types.Message
     tl.types.MessageEntityBankCard { offset: r_offset, length: r_length,  }
 }
 /// `messageEntitySpoiler`
+@derive(Copy)
 pub struct tl.types.MessageEntitySpoiler {
     pub offset: i32
     pub length: i32
@@ -12807,6 +12966,7 @@ pub fn tl.types.MessageEntitySpoiler.read(mut r: tl.Reader) -> tl.types.MessageE
     tl.types.MessageEntitySpoiler { offset: r_offset, length: r_length,  }
 }
 /// `messageEntityCustomEmoji`
+@derive(Copy)
 pub struct tl.types.MessageEntityCustomEmoji {
     pub offset: i32
     pub length: i32
@@ -12825,6 +12985,7 @@ pub fn tl.types.MessageEntityCustomEmoji.read(mut r: tl.Reader) -> tl.types.Mess
     tl.types.MessageEntityCustomEmoji { offset: r_offset, length: r_length, document_id: r_document_id,  }
 }
 /// `messageEntityBlockquote`
+@derive(Copy)
 pub struct tl.types.MessageEntityBlockquote {
     pub collapsed: bool = false
     pub offset: i32
@@ -12846,6 +13007,7 @@ pub fn tl.types.MessageEntityBlockquote.read(mut r: tl.Reader) -> tl.types.Messa
     tl.types.MessageEntityBlockquote { collapsed: r_collapsed, offset: r_offset, length: r_length,  }
 }
 /// `messageEntityFormattedDate`
+@derive(Copy)
 pub struct tl.types.MessageEntityFormattedDate {
     pub relative: bool = false
     pub short_time: bool = false
@@ -12885,6 +13047,7 @@ pub fn tl.types.MessageEntityFormattedDate.read(mut r: tl.Reader) -> tl.types.Me
     tl.types.MessageEntityFormattedDate { relative: r_relative, short_time: r_short_time, long_time: r_long_time, short_date: r_short_date, long_date: r_long_date, day_of_week: r_day_of_week, offset: r_offset, length: r_length, date: r_date,  }
 }
 /// `messageEntityDiffInsert`
+@derive(Copy)
 pub struct tl.types.MessageEntityDiffInsert {
     pub offset: i32
     pub length: i32
@@ -12918,6 +13081,7 @@ pub fn tl.types.MessageEntityDiffReplace.read(mut r: tl.Reader) -> tl.types.Mess
     tl.types.MessageEntityDiffReplace { offset: r_offset, length: r_length, old_text: r_old_text,  }
 }
 /// `messageEntityDiffDelete`
+@derive(Copy)
 pub struct tl.types.MessageEntityDiffDelete {
     pub offset: i32
     pub length: i32
@@ -12933,6 +13097,7 @@ pub fn tl.types.MessageEntityDiffDelete.read(mut r: tl.Reader) -> tl.types.Messa
     tl.types.MessageEntityDiffDelete { offset: r_offset, length: r_length,  }
 }
 /// `messageEntityTonAddress`
+@derive(Copy)
 pub struct tl.types.MessageEntityTonAddress {
     pub offset: i32
     pub length: i32
@@ -12948,6 +13113,7 @@ pub fn tl.types.MessageEntityTonAddress.read(mut r: tl.Reader) -> tl.types.Messa
     tl.types.MessageEntityTonAddress { offset: r_offset, length: r_length,  }
 }
 /// `inputChannel`
+@derive(Copy)
 pub struct tl.types.InputChannel {
     pub channel_id: i64
     pub access_hash: i64
@@ -12999,6 +13165,7 @@ pub fn tl.types.contacts.ResolvedPeer.read(mut r: tl.Reader) -> tl.types.contact
     tl.types.contacts.ResolvedPeer { peer: r_peer, chats: r_chats, users: r_users,  }
 }
 /// `messageRange`
+@derive(Copy)
 pub struct tl.types.MessageRange {
     pub min_id: i32
     pub max_id: i32
@@ -13014,6 +13181,7 @@ pub fn tl.types.MessageRange.read(mut r: tl.Reader) -> tl.types.MessageRange fro
     tl.types.MessageRange { min_id: r_min_id, max_id: r_max_id,  }
 }
 /// `updates.channelDifferenceEmpty`
+@derive(Copy)
 pub struct tl.types.updates.ChannelDifferenceEmpty {
     pub final: bool = false
     pub pts: i32
@@ -13277,6 +13445,7 @@ pub fn tl.types.ChannelParticipantBanned.read(mut r: tl.Reader) -> tl.types.Chan
     tl.types.ChannelParticipantBanned { left: r_left, peer: r_peer, kicked_by: r_kicked_by, date: r_date, banned_rights: r_banned_rights, rank: r_rank,  }
 }
 /// `channelParticipantLeft`
+@derive(Copy)
 pub struct tl.types.ChannelParticipantLeft {
     pub peer: tl.enums.Peer
 }
@@ -14382,6 +14551,7 @@ pub fn tl.types.MessageFwdHeader.read(mut r: tl.Reader) -> tl.types.MessageFwdHe
     tl.types.MessageFwdHeader { imported: r_imported, saved_out: r_saved_out, from_id: r_from_id, from_name: r_from_name, date: r_date, channel_post: r_channel_post, post_author: r_post_author, saved_from_peer: r_saved_from_peer, saved_from_msg_id: r_saved_from_msg_id, saved_from_id: r_saved_from_id, saved_from_name: r_saved_from_name, saved_date: r_saved_date, psa_type: r_psa_type,  }
 }
 /// `auth.sentCodeTypeApp`
+@derive(Copy)
 pub struct tl.types.auth.SentCodeTypeApp {
     pub length: i32
 }
@@ -14394,6 +14564,7 @@ pub fn tl.types.auth.SentCodeTypeApp.read(mut r: tl.Reader) -> tl.types.auth.Sen
     tl.types.auth.SentCodeTypeApp { length: r_length,  }
 }
 /// `auth.sentCodeTypeSms`
+@derive(Copy)
 pub struct tl.types.auth.SentCodeTypeSms {
     pub length: i32
 }
@@ -14406,6 +14577,7 @@ pub fn tl.types.auth.SentCodeTypeSms.read(mut r: tl.Reader) -> tl.types.auth.Sen
     tl.types.auth.SentCodeTypeSms { length: r_length,  }
 }
 /// `auth.sentCodeTypeCall`
+@derive(Copy)
 pub struct tl.types.auth.SentCodeTypeCall {
     pub length: i32
 }
@@ -14477,6 +14649,7 @@ pub fn tl.types.auth.SentCodeTypeEmailCode.read(mut r: tl.Reader) -> tl.types.au
     tl.types.auth.SentCodeTypeEmailCode { apple_signin_allowed: r_apple_signin_allowed, google_signin_allowed: r_google_signin_allowed, email_pattern: r_email_pattern, length: r_length, reset_available_period: r_reset_available_period, reset_pending_date: r_reset_pending_date,  }
 }
 /// `auth.sentCodeTypeSetUpEmailRequired`
+@derive(Copy)
 pub struct tl.types.auth.SentCodeTypeSetUpEmailRequired {
     pub apple_signin_allowed: bool = false
     pub google_signin_allowed: bool = false
@@ -14609,6 +14782,7 @@ pub fn tl.types.messages.BotCallbackAnswer.read(mut r: tl.Reader) -> tl.types.me
     tl.types.messages.BotCallbackAnswer { alert: r_alert, has_url: r_has_url, native_ui: r_native_ui, message: r_message, url: r_url, cache_time: r_cache_time,  }
 }
 /// `messages.messageEditData`
+@derive(Copy)
 pub struct tl.types.messages.MessageEditData {
     pub caption: bool = false
 }
@@ -14624,6 +14798,7 @@ pub fn tl.types.messages.MessageEditData.read(mut r: tl.Reader) -> tl.types.mess
     tl.types.messages.MessageEditData { caption: r_caption,  }
 }
 /// `inputBotInlineMessageID`
+@derive(Copy)
 pub struct tl.types.InputBotInlineMessageID {
     pub dc_id: i32
     pub id: i64
@@ -14642,6 +14817,7 @@ pub fn tl.types.InputBotInlineMessageID.read(mut r: tl.Reader) -> tl.types.Input
     tl.types.InputBotInlineMessageID { dc_id: r_dc_id, id: r_id, access_hash: r_access_hash,  }
 }
 /// `inputBotInlineMessageID64`
+@derive(Copy)
 pub struct tl.types.InputBotInlineMessageID64 {
     pub dc_id: i32
     pub owner_id: i64
@@ -14709,6 +14885,7 @@ pub fn tl.types.messages.PeerDialogs.read(mut r: tl.Reader) -> tl.types.messages
     tl.types.messages.PeerDialogs { topics: r_topics, dialogs: r_dialogs, messages: r_messages, chats: r_chats, users: r_users, state: r_state,  }
 }
 /// `topPeer`
+@derive(Copy)
 pub struct tl.types.TopPeer {
     pub peer: tl.enums.Peer
     pub rating: f64
@@ -14833,6 +15010,7 @@ pub fn tl.types.DraftMessage.read(mut r: tl.Reader) -> tl.types.DraftMessage fro
     tl.types.DraftMessage { no_webpage: r_no_webpage, invert_media: r_invert_media, reply_to: r_reply_to, message: r_message, entities: r_entities, media: r_media, date: r_date, effect: r_effect, suggested_post: r_suggested_post, rich_message: r_rich_message, ai_style: r_ai_style,  }
 }
 /// `messages.featuredStickersNotModified`
+@derive(Copy)
 pub struct tl.types.messages.FeaturedStickersNotModified {
     pub count: i32
 }
@@ -14983,6 +15161,7 @@ pub fn tl.types.StickerSetNoCovered.read(mut r: tl.Reader) -> tl.types.StickerSe
     tl.types.StickerSetNoCovered { set: r_set,  }
 }
 /// `maskCoords`
+@derive(Copy)
 pub struct tl.types.MaskCoords {
     pub n: i32
     pub x: f64
@@ -15062,6 +15241,7 @@ pub fn tl.types.Game.read(mut r: tl.Reader) -> tl.types.Game from {} fails { tl.
     tl.types.Game { id: r_id, access_hash: r_access_hash, short_name: r_short_name, title: r_title, description: r_description, photo: r_photo, document: r_document,  }
 }
 /// `inputGameID`
+@derive(Copy)
 pub struct tl.types.InputGameID {
     pub id: i64
     pub access_hash: i64
@@ -15092,6 +15272,7 @@ pub fn tl.types.InputGameShortName.read(mut r: tl.Reader) -> tl.types.InputGameS
     tl.types.InputGameShortName { bot_id: r_bot_id, short_name: r_short_name,  }
 }
 /// `highScore`
+@derive(Copy)
 pub struct tl.types.HighScore {
     pub pos: i32
     pub user_id: i64
@@ -15293,6 +15474,7 @@ pub fn tl.types.TextPhone.read(mut r: tl.Reader) -> tl.types.TextPhone from {} f
     tl.types.TextPhone { text: r_text, phone: r_phone,  }
 }
 /// `textImage`
+@derive(Copy)
 pub struct tl.types.TextImage {
     pub document_id: i64
     pub w: i32
@@ -16535,6 +16717,7 @@ pub fn tl.types.InputWebFileLocation.read(mut r: tl.Reader) -> tl.types.InputWeb
     tl.types.InputWebFileLocation { url: r_url, access_hash: r_access_hash,  }
 }
 /// `inputWebFileGeoPointLocation`
+@derive(Copy)
 pub struct tl.types.InputWebFileGeoPointLocation {
     pub geo_point: tl.enums.InputGeoPoint
     pub access_hash: i64
@@ -17008,6 +17191,7 @@ pub fn tl.types.InputStickerSetItem.read(mut r: tl.Reader) -> tl.types.InputStic
     tl.types.InputStickerSetItem { document: r_document, emoji: r_emoji, mask_coords: r_mask_coords, keywords: r_keywords,  }
 }
 /// `inputPhoneCall`
+@derive(Copy)
 pub struct tl.types.InputPhoneCall {
     pub id: i64
     pub access_hash: i64
@@ -17023,6 +17207,7 @@ pub fn tl.types.InputPhoneCall.read(mut r: tl.Reader) -> tl.types.InputPhoneCall
     tl.types.InputPhoneCall { id: r_id, access_hash: r_access_hash,  }
 }
 /// `phoneCallEmpty`
+@derive(Copy)
 pub struct tl.types.PhoneCallEmpty {
     pub id: i64
 }
@@ -17582,6 +17767,7 @@ pub fn tl.types.ChannelAdminLogEventActionChangePhoto.read(mut r: tl.Reader) -> 
     tl.types.ChannelAdminLogEventActionChangePhoto { prev_photo: r_prev_photo, new_photo: r_new_photo,  }
 }
 /// `channelAdminLogEventActionToggleInvites`
+@derive(Copy)
 pub struct tl.types.ChannelAdminLogEventActionToggleInvites {
     pub new_value: bool
 }
@@ -17594,6 +17780,7 @@ pub fn tl.types.ChannelAdminLogEventActionToggleInvites.read(mut r: tl.Reader) -
     tl.types.ChannelAdminLogEventActionToggleInvites { new_value: r_new_value,  }
 }
 /// `channelAdminLogEventActionToggleSignatures`
+@derive(Copy)
 pub struct tl.types.ChannelAdminLogEventActionToggleSignatures {
     pub new_value: bool
 }
@@ -17702,6 +17889,7 @@ pub fn tl.types.ChannelAdminLogEventActionChangeStickerSet.read(mut r: tl.Reader
     tl.types.ChannelAdminLogEventActionChangeStickerSet { prev_stickerset: r_prev_stickerset, new_stickerset: r_new_stickerset,  }
 }
 /// `channelAdminLogEventActionTogglePreHistoryHidden`
+@derive(Copy)
 pub struct tl.types.ChannelAdminLogEventActionTogglePreHistoryHidden {
     pub new_value: bool
 }
@@ -17714,6 +17902,7 @@ pub fn tl.types.ChannelAdminLogEventActionTogglePreHistoryHidden.read(mut r: tl.
     tl.types.ChannelAdminLogEventActionTogglePreHistoryHidden { new_value: r_new_value,  }
 }
 /// `channelAdminLogEventActionDefaultBannedRights`
+@derive(Copy)
 pub struct tl.types.ChannelAdminLogEventActionDefaultBannedRights {
     pub prev_banned_rights: tl.enums.ChatBannedRights
     pub new_banned_rights: tl.enums.ChatBannedRights
@@ -17741,6 +17930,7 @@ pub fn tl.types.ChannelAdminLogEventActionStopPoll.read(mut r: tl.Reader) -> tl.
     tl.types.ChannelAdminLogEventActionStopPoll { message: r_message,  }
 }
 /// `channelAdminLogEventActionChangeLinkedChat`
+@derive(Copy)
 pub struct tl.types.ChannelAdminLogEventActionChangeLinkedChat {
     pub prev_value: i64
     pub new_value: i64
@@ -17771,6 +17961,7 @@ pub fn tl.types.ChannelAdminLogEventActionChangeLocation.read(mut r: tl.Reader) 
     tl.types.ChannelAdminLogEventActionChangeLocation { prev_value: r_prev_value, new_value: r_new_value,  }
 }
 /// `channelAdminLogEventActionToggleSlowMode`
+@derive(Copy)
 pub struct tl.types.ChannelAdminLogEventActionToggleSlowMode {
     pub prev_value: i32
     pub new_value: i32
@@ -17834,6 +18025,7 @@ pub fn tl.types.ChannelAdminLogEventActionParticipantUnmute.read(mut r: tl.Reade
     tl.types.ChannelAdminLogEventActionParticipantUnmute { participant: r_participant,  }
 }
 /// `channelAdminLogEventActionToggleGroupCallSetting`
+@derive(Copy)
 pub struct tl.types.ChannelAdminLogEventActionToggleGroupCallSetting {
     pub join_muted: bool
 }
@@ -17915,6 +18107,7 @@ pub fn tl.types.ChannelAdminLogEventActionParticipantVolume.read(mut r: tl.Reade
     tl.types.ChannelAdminLogEventActionParticipantVolume { participant: r_participant,  }
 }
 /// `channelAdminLogEventActionChangeHistoryTTL`
+@derive(Copy)
 pub struct tl.types.ChannelAdminLogEventActionChangeHistoryTTL {
     pub prev_value: i32
     pub new_value: i32
@@ -17945,6 +18138,7 @@ pub fn tl.types.ChannelAdminLogEventActionParticipantJoinByRequest.read(mut r: t
     tl.types.ChannelAdminLogEventActionParticipantJoinByRequest { invite: r_invite, approved_by: r_approved_by,  }
 }
 /// `channelAdminLogEventActionToggleNoForwards`
+@derive(Copy)
 pub struct tl.types.ChannelAdminLogEventActionToggleNoForwards {
     pub new_value: bool
 }
@@ -17999,6 +18193,7 @@ pub fn tl.types.ChannelAdminLogEventActionChangeUsernames.read(mut r: tl.Reader)
     tl.types.ChannelAdminLogEventActionChangeUsernames { prev_value: r_prev_value, new_value: r_new_value,  }
 }
 /// `channelAdminLogEventActionToggleForum`
+@derive(Copy)
 pub struct tl.types.ChannelAdminLogEventActionToggleForum {
     pub new_value: bool
 }
@@ -18070,6 +18265,7 @@ pub fn tl.types.ChannelAdminLogEventActionPinTopic.read(mut r: tl.Reader) -> tl.
     tl.types.ChannelAdminLogEventActionPinTopic { prev_topic: r_prev_topic, new_topic: r_new_topic,  }
 }
 /// `channelAdminLogEventActionToggleAntiSpam`
+@derive(Copy)
 pub struct tl.types.ChannelAdminLogEventActionToggleAntiSpam {
     pub new_value: bool
 }
@@ -18157,6 +18353,7 @@ pub fn tl.types.ChannelAdminLogEventActionChangeEmojiStickerSet.read(mut r: tl.R
     tl.types.ChannelAdminLogEventActionChangeEmojiStickerSet { prev_stickerset: r_prev_stickerset, new_stickerset: r_new_stickerset,  }
 }
 /// `channelAdminLogEventActionToggleSignatureProfiles`
+@derive(Copy)
 pub struct tl.types.ChannelAdminLogEventActionToggleSignatureProfiles {
     pub new_value: bool
 }
@@ -18184,6 +18381,7 @@ pub fn tl.types.ChannelAdminLogEventActionParticipantSubExtend.read(mut r: tl.Re
     tl.types.ChannelAdminLogEventActionParticipantSubExtend { prev_participant: r_prev_participant, new_participant: r_new_participant,  }
 }
 /// `channelAdminLogEventActionToggleAutotranslation`
+@derive(Copy)
 pub struct tl.types.ChannelAdminLogEventActionToggleAutotranslation {
     pub new_value: bool
 }
@@ -18253,6 +18451,7 @@ pub fn tl.types.channels.AdminLogResults.read(mut r: tl.Reader) -> tl.types.chan
     tl.types.channels.AdminLogResults { events: r_events, chats: r_chats, users: r_users,  }
 }
 /// `channelAdminLogEventsFilter`
+@derive(Copy)
 pub struct tl.types.ChannelAdminLogEventsFilter {
     pub join: bool = false
     pub leave: bool = false
@@ -18325,6 +18524,7 @@ pub fn tl.types.ChannelAdminLogEventsFilter.read(mut r: tl.Reader) -> tl.types.C
     tl.types.ChannelAdminLogEventsFilter { join: r_join, leave: r_leave, invite: r_invite, ban: r_ban, unban: r_unban, kick: r_kick, unkick: r_unkick, promote: r_promote, demote: r_demote, info: r_info, settings: r_settings, pinned: r_pinned, edit: r_edit, delete: r_delete, group_call: r_group_call, invites: r_invites, send: r_send, forums: r_forums, sub_extend: r_sub_extend, edit_rank: r_edit_rank,  }
 }
 /// `popularContact`
+@derive(Copy)
 pub struct tl.types.PopularContact {
     pub client_id: i64
     pub importers: i32
@@ -18525,6 +18725,7 @@ pub fn tl.types.account.WebAuthorizations.read(mut r: tl.Reader) -> tl.types.acc
     tl.types.account.WebAuthorizations { authorizations: r_authorizations, users: r_users,  }
 }
 /// `inputMessageID`
+@derive(Copy)
 pub struct tl.types.InputMessageID {
     pub id: i32
 }
@@ -18537,6 +18738,7 @@ pub fn tl.types.InputMessageID.read(mut r: tl.Reader) -> tl.types.InputMessageID
     tl.types.InputMessageID { id: r_id,  }
 }
 /// `inputMessageReplyTo`
+@derive(Copy)
 pub struct tl.types.InputMessageReplyTo {
     pub id: i32
 }
@@ -18549,6 +18751,7 @@ pub fn tl.types.InputMessageReplyTo.read(mut r: tl.Reader) -> tl.types.InputMess
     tl.types.InputMessageReplyTo { id: r_id,  }
 }
 /// `inputMessageCallbackQuery`
+@derive(Copy)
 pub struct tl.types.InputMessageCallbackQuery {
     pub id: i32
     pub query_id: i64
@@ -18576,6 +18779,7 @@ pub fn tl.types.InputDialogPeer.read(mut r: tl.Reader) -> tl.types.InputDialogPe
     tl.types.InputDialogPeer { peer: r_peer,  }
 }
 /// `inputDialogPeerFolder`
+@derive(Copy)
 pub struct tl.types.InputDialogPeerFolder {
     pub folder_id: i32
 }
@@ -18600,6 +18804,7 @@ pub fn tl.types.InputDialogPeerCommunity.read(mut r: tl.Reader) -> tl.types.Inpu
     tl.types.InputDialogPeerCommunity { community: r_community,  }
 }
 /// `dialogPeer`
+@derive(Copy)
 pub struct tl.types.DialogPeer {
     pub peer: tl.enums.Peer
 }
@@ -18612,6 +18817,7 @@ pub fn tl.types.DialogPeer.read(mut r: tl.Reader) -> tl.types.DialogPeer from {}
     tl.types.DialogPeer { peer: r_peer,  }
 }
 /// `dialogPeerFolder`
+@derive(Copy)
 pub struct tl.types.DialogPeerFolder {
     pub folder_id: i32
 }
@@ -18624,6 +18830,7 @@ pub fn tl.types.DialogPeerFolder.read(mut r: tl.Reader) -> tl.types.DialogPeerFo
     tl.types.DialogPeerFolder { folder_id: r_folder_id,  }
 }
 /// `dialogPeerCommunity`
+@derive(Copy)
 pub struct tl.types.DialogPeerCommunity {
     pub community_id: i64
 }
@@ -18684,6 +18891,7 @@ pub fn tl.types.InputClientProxy.read(mut r: tl.Reader) -> tl.types.InputClientP
     tl.types.InputClientProxy { address: r_address, port: r_port,  }
 }
 /// `help.termsOfServiceUpdateEmpty`
+@derive(Copy)
 pub struct tl.types.help.TermsOfServiceUpdateEmpty {
     pub expires: i32
 }
@@ -18735,6 +18943,7 @@ pub fn tl.types.InputSecureFileUploaded.read(mut r: tl.Reader) -> tl.types.Input
     tl.types.InputSecureFileUploaded { id: r_id, parts: r_parts, md5_checksum: r_md5_checksum, file_hash: r_file_hash, secret: r_secret,  }
 }
 /// `inputSecureFile`
+@derive(Copy)
 pub struct tl.types.InputSecureFile {
     pub id: i64
     pub access_hash: i64
@@ -19195,6 +19404,7 @@ pub fn tl.types.SavedPhoneContact.read(mut r: tl.Reader) -> tl.types.SavedPhoneC
     tl.types.SavedPhoneContact { phone: r_phone, first_name: r_first_name, last_name: r_last_name, date: r_date,  }
 }
 /// `account.takeout`
+@derive(Copy)
 pub struct tl.types.account.Takeout {
     pub id: i64
 }
@@ -19288,6 +19498,7 @@ pub fn tl.types.InputCheckPasswordSRP.read(mut r: tl.Reader) -> tl.types.InputCh
     tl.types.InputCheckPasswordSRP { srp_id: r_srp_id, A: r_A, M1: r_M1,  }
 }
 /// `secureRequiredType`
+@derive(Copy)
 pub struct tl.types.SecureRequiredType {
     pub native_names: bool = false
     pub selfie_required: bool = false
@@ -19377,6 +19588,7 @@ pub fn tl.types.JsonObjectValue.read(mut r: tl.Reader) -> tl.types.JsonObjectVal
     tl.types.JsonObjectValue { key: r_key, value: r_value,  }
 }
 /// `jsonBool`
+@derive(Copy)
 pub struct tl.types.JsonBool {
     pub value: bool
 }
@@ -19390,6 +19602,7 @@ pub fn tl.types.JsonBool.read(mut r: tl.Reader) -> tl.types.JsonBool from {} fai
 }
 pub fn tl.types.JsonBool.id() -> u32 { 0xC7345E6A }
 /// `jsonNumber`
+@derive(Copy)
 pub struct tl.types.JsonNumber {
     pub value: f64
 }
@@ -19920,6 +20133,7 @@ pub fn tl.types.PollResults.read(mut r: tl.Reader) -> tl.types.PollResults from 
     tl.types.PollResults { min: r_min, has_unread_votes: r_has_unread_votes, can_view_stats: r_can_view_stats, results: r_results, total_voters: r_total_voters, recent_voters: r_recent_voters, solution: r_solution, solution_entities: r_solution_entities, solution_media: r_solution_media,  }
 }
 /// `chatOnlines`
+@derive(Copy)
 pub struct tl.types.ChatOnlines {
     pub onlines: i32
 }
@@ -19944,6 +20158,7 @@ pub fn tl.types.StatsURL.read(mut r: tl.Reader) -> tl.types.StatsURL from {} fai
     tl.types.StatsURL { url: r_url,  }
 }
 /// `chatAdminRights`
+@derive(Copy)
 pub struct tl.types.ChatAdminRights {
     pub change_info: bool = false
     pub post_messages: bool = false
@@ -20013,6 +20228,7 @@ pub fn tl.types.ChatAdminRights.read(mut r: tl.Reader) -> tl.types.ChatAdminRigh
     tl.types.ChatAdminRights { change_info: r_change_info, post_messages: r_post_messages, edit_messages: r_edit_messages, delete_messages: r_delete_messages, ban_users: r_ban_users, invite_users: r_invite_users, pin_messages: r_pin_messages, add_admins: r_add_admins, anonymous: r_anonymous, manage_call: r_manage_call, other: r_other, manage_topics: r_manage_topics, post_stories: r_post_stories, edit_stories: r_edit_stories, delete_stories: r_delete_stories, manage_direct_messages: r_manage_direct_messages, manage_ranks: r_manage_ranks, manage_linked_peers: r_manage_linked_peers, manage_welcome_messages: r_manage_welcome_messages,  }
 }
 /// `chatBannedRights`
+@derive(Copy)
 pub struct tl.types.ChatBannedRights {
     pub view_messages: bool = false
     pub send_messages: bool = false
@@ -20097,6 +20313,7 @@ pub fn tl.types.ChatBannedRights.read(mut r: tl.Reader) -> tl.types.ChatBannedRi
     tl.types.ChatBannedRights { view_messages: r_view_messages, send_messages: r_send_messages, send_media: r_send_media, send_stickers: r_send_stickers, send_gifs: r_send_gifs, send_games: r_send_games, send_inline: r_send_inline, embed_links: r_embed_links, send_polls: r_send_polls, change_info: r_change_info, invite_users: r_invite_users, pin_messages: r_pin_messages, manage_topics: r_manage_topics, send_photos: r_send_photos, send_videos: r_send_videos, send_roundvideos: r_send_roundvideos, send_audios: r_send_audios, send_voices: r_send_voices, send_docs: r_send_docs, send_plain: r_send_plain, edit_rank: r_edit_rank, send_reactions: r_send_reactions, manage_linked_peers: r_manage_linked_peers, until_date: r_until_date,  }
 }
 /// `inputWallPaper`
+@derive(Copy)
 pub struct tl.types.InputWallPaper {
     pub id: i64
     pub access_hash: i64
@@ -20124,6 +20341,7 @@ pub fn tl.types.InputWallPaperSlug.read(mut r: tl.Reader) -> tl.types.InputWallP
     tl.types.InputWallPaperSlug { slug: r_slug,  }
 }
 /// `inputWallPaperNoFile`
+@derive(Copy)
 pub struct tl.types.InputWallPaperNoFile {
     pub id: i64
 }
@@ -20239,6 +20457,7 @@ pub fn tl.types.WallPaperSettings.read(mut r: tl.Reader) -> tl.types.WallPaperSe
     tl.types.WallPaperSettings { blur: r_blur, motion: r_motion, background_color: r_background_color, second_background_color: r_second_background_color, third_background_color: r_third_background_color, fourth_background_color: r_fourth_background_color, intensity: r_intensity, rotation: r_rotation, emoticon: r_emoticon,  }
 }
 /// `autoDownloadSettings`
+@derive(Copy)
 pub struct tl.types.AutoDownloadSettings {
     pub disabled: bool = false
     pub video_preload_large: bool = false
@@ -20423,6 +20642,7 @@ pub fn tl.types.InputFolderPeer.read(mut r: tl.Reader) -> tl.types.InputFolderPe
     tl.types.InputFolderPeer { peer: r_peer, folder_id: r_folder_id,  }
 }
 /// `folderPeer`
+@derive(Copy)
 pub struct tl.types.FolderPeer {
     pub peer: tl.enums.Peer
     pub folder_id: i32
@@ -20438,6 +20658,7 @@ pub fn tl.types.FolderPeer.read(mut r: tl.Reader) -> tl.types.FolderPeer from {}
     tl.types.FolderPeer { peer: r_peer, folder_id: r_folder_id,  }
 }
 /// `messages.searchCounter`
+@derive(Copy)
 pub struct tl.types.messages.SearchCounter {
     pub inexact: bool = false
     pub filter: tl.enums.MessagesFilter
@@ -20559,6 +20780,7 @@ pub fn tl.types.ChannelLocation.read(mut r: tl.Reader) -> tl.types.ChannelLocati
     tl.types.ChannelLocation { geo_point: r_geo_point, address: r_address,  }
 }
 /// `peerLocated`
+@derive(Copy)
 pub struct tl.types.PeerLocated {
     pub peer: tl.enums.Peer
     pub expires: i32
@@ -20577,6 +20799,7 @@ pub fn tl.types.PeerLocated.read(mut r: tl.Reader) -> tl.types.PeerLocated from 
     tl.types.PeerLocated { peer: r_peer, expires: r_expires, distance: r_distance,  }
 }
 /// `peerSelfLocated`
+@derive(Copy)
 pub struct tl.types.PeerSelfLocated {
     pub expires: i32
 }
@@ -20607,6 +20830,7 @@ pub fn tl.types.RestrictionReason.read(mut r: tl.Reader) -> tl.types.Restriction
     tl.types.RestrictionReason { platform: r_platform, reason: r_reason, text: r_text,  }
 }
 /// `inputTheme`
+@derive(Copy)
 pub struct tl.types.InputTheme {
     pub id: i64
     pub access_hash: i64
@@ -20740,6 +20964,7 @@ pub fn tl.types.auth.LoginTokenSuccess.read(mut r: tl.Reader) -> tl.types.auth.L
     tl.types.auth.LoginTokenSuccess { authorization: r_authorization,  }
 }
 /// `account.contentSettings`
+@derive(Copy)
 pub struct tl.types.account.ContentSettings {
     pub sensitive_enabled: bool = false
     pub sensitive_can_change: bool = false
@@ -20951,6 +21176,7 @@ pub fn tl.types.WebPageAttributeStarGiftAuction.read(mut r: tl.Reader) -> tl.typ
     tl.types.WebPageAttributeStarGiftAuction { gift: r_gift, end_date: r_end_date,  }
 }
 /// `webPageAttributeAiComposeTone`
+@derive(Copy)
 pub struct tl.types.WebPageAttributeAiComposeTone {
     pub emoji_id: i64
 }
@@ -21136,6 +21362,7 @@ pub fn tl.types.DialogFilterSuggested.read(mut r: tl.Reader) -> tl.types.DialogF
     tl.types.DialogFilterSuggested { filter: r_filter, description: r_description,  }
 }
 /// `statsDateRangeDays`
+@derive(Copy)
 pub struct tl.types.StatsDateRangeDays {
     pub min_date: i32
     pub max_date: i32
@@ -21151,6 +21378,7 @@ pub fn tl.types.StatsDateRangeDays.read(mut r: tl.Reader) -> tl.types.StatsDateR
     tl.types.StatsDateRangeDays { min_date: r_min_date, max_date: r_max_date,  }
 }
 /// `statsAbsValueAndPrev`
+@derive(Copy)
 pub struct tl.types.StatsAbsValueAndPrev {
     pub current: f64
     pub previous: f64
@@ -21166,6 +21394,7 @@ pub fn tl.types.StatsAbsValueAndPrev.read(mut r: tl.Reader) -> tl.types.StatsAbs
     tl.types.StatsAbsValueAndPrev { current: r_current, previous: r_previous,  }
 }
 /// `statsPercentValue`
+@derive(Copy)
 pub struct tl.types.StatsPercentValue {
     pub part: f64
     pub total: f64
@@ -21299,6 +21528,7 @@ pub fn tl.types.stats.BroadcastStats.read(mut r: tl.Reader) -> tl.types.stats.Br
     tl.types.stats.BroadcastStats { period: r_period, followers: r_followers, views_per_post: r_views_per_post, shares_per_post: r_shares_per_post, reactions_per_post: r_reactions_per_post, views_per_story: r_views_per_story, shares_per_story: r_shares_per_story, reactions_per_story: r_reactions_per_story, enabled_notifications: r_enabled_notifications, growth_graph: r_growth_graph, followers_graph: r_followers_graph, mute_graph: r_mute_graph, top_hours_graph: r_top_hours_graph, interactions_graph: r_interactions_graph, iv_interactions_graph: r_iv_interactions_graph, views_by_source_graph: r_views_by_source_graph, new_followers_by_source_graph: r_new_followers_by_source_graph, languages_graph: r_languages_graph, reactions_by_emotion_graph: r_reactions_by_emotion_graph, story_interactions_graph: r_story_interactions_graph, story_reactions_by_emotion_graph: r_story_reactions_by_emotion_graph, recent_posts_interactions: r_recent_posts_interactions,  }
 }
 /// `help.promoDataEmpty`
+@derive(Copy)
 pub struct tl.types.help.PromoDataEmpty {
     pub expires: i32
 }
@@ -21418,6 +21648,7 @@ pub fn tl.types.VideoSizeStickerMarkup.read(mut r: tl.Reader) -> tl.types.VideoS
     tl.types.VideoSizeStickerMarkup { stickerset: r_stickerset, sticker_id: r_sticker_id, background_colors: r_background_colors,  }
 }
 /// `statsGroupTopPoster`
+@derive(Copy)
 pub struct tl.types.StatsGroupTopPoster {
     pub user_id: i64
     pub messages: i32
@@ -21436,6 +21667,7 @@ pub fn tl.types.StatsGroupTopPoster.read(mut r: tl.Reader) -> tl.types.StatsGrou
     tl.types.StatsGroupTopPoster { user_id: r_user_id, messages: r_messages, avg_chars: r_avg_chars,  }
 }
 /// `statsGroupTopAdmin`
+@derive(Copy)
 pub struct tl.types.StatsGroupTopAdmin {
     pub user_id: i64
     pub deleted: i32
@@ -21457,6 +21689,7 @@ pub fn tl.types.StatsGroupTopAdmin.read(mut r: tl.Reader) -> tl.types.StatsGroup
     tl.types.StatsGroupTopAdmin { user_id: r_user_id, deleted: r_deleted, kicked: r_kicked, banned: r_banned,  }
 }
 /// `statsGroupTopInviter`
+@derive(Copy)
 pub struct tl.types.StatsGroupTopInviter {
     pub user_id: i64
     pub invitations: i32
@@ -21532,6 +21765,7 @@ pub fn tl.types.stats.MegagroupStats.read(mut r: tl.Reader) -> tl.types.stats.Me
     tl.types.stats.MegagroupStats { period: r_period, members: r_members, messages: r_messages, viewers: r_viewers, posters: r_posters, growth_graph: r_growth_graph, members_graph: r_members_graph, new_members_by_source_graph: r_new_members_by_source_graph, languages_graph: r_languages_graph, messages_graph: r_messages_graph, actions_graph: r_actions_graph, top_hours_graph: r_top_hours_graph, weekdays_graph: r_weekdays_graph, top_posters: r_top_posters, top_admins: r_top_admins, top_inviters: r_top_inviters, users: r_users,  }
 }
 /// `globalPrivacySettings`
+@derive(Copy)
 pub struct tl.types.GlobalPrivacySettings {
     pub archive_and_mute_new_noncontact_peers: bool = false
     pub keep_archived_unmuted: bool = false
@@ -21783,6 +22017,7 @@ pub fn tl.types.MessageReplyHeader.read(mut r: tl.Reader) -> tl.types.MessageRep
     tl.types.MessageReplyHeader { reply_to_scheduled: r_reply_to_scheduled, forum_topic: r_forum_topic, quote: r_quote, reply_to_ephemeral: r_reply_to_ephemeral, reply_to_msg_id: r_reply_to_msg_id, reply_to_peer_id: r_reply_to_peer_id, reply_from: r_reply_from, reply_media: r_reply_media, reply_to_top_id: r_reply_to_top_id, quote_text: r_quote_text, quote_entities: r_quote_entities, quote_offset: r_quote_offset, todo_item_id: r_todo_item_id, poll_option: r_poll_option, quote_rich: r_quote_rich,  }
 }
 /// `messageReplyStoryHeader`
+@derive(Copy)
 pub struct tl.types.MessageReplyStoryHeader {
     pub peer: tl.enums.Peer
     pub story_id: i32
@@ -21835,6 +22070,7 @@ pub fn tl.types.MessageReplies.read(mut r: tl.Reader) -> tl.types.MessageReplies
     tl.types.MessageReplies { comments: r_comments, replies: r_replies, replies_pts: r_replies_pts, recent_repliers: r_recent_repliers, channel_id: r_channel_id, max_id: r_max_id, read_max_id: r_read_max_id,  }
 }
 /// `peerBlocked`
+@derive(Copy)
 pub struct tl.types.PeerBlocked {
     pub peer_id: tl.enums.Peer
     pub date: i32
@@ -21865,6 +22101,7 @@ pub fn tl.types.stats.MessageStats.read(mut r: tl.Reader) -> tl.types.stats.Mess
     tl.types.stats.MessageStats { views_graph: r_views_graph, reactions_by_emotion_graph: r_reactions_by_emotion_graph,  }
 }
 /// `groupCallDiscarded`
+@derive(Copy)
 pub struct tl.types.GroupCallDiscarded {
     pub id: i64
     pub access_hash: i64
@@ -21981,6 +22218,7 @@ pub fn tl.types.GroupCall.read(mut r: tl.Reader) -> tl.types.GroupCall from {} f
     tl.types.GroupCall { join_muted: r_join_muted, can_change_join_muted: r_can_change_join_muted, join_date_asc: r_join_date_asc, schedule_start_subscribed: r_schedule_start_subscribed, can_start_video: r_can_start_video, record_video_active: r_record_video_active, rtmp_stream: r_rtmp_stream, listeners_hidden: r_listeners_hidden, conference: r_conference, creator: r_creator, messages_enabled: r_messages_enabled, can_change_messages_enabled: r_can_change_messages_enabled, min: r_min, id: r_id, access_hash: r_access_hash, participants_count: r_participants_count, title: r_title, stream_dc_id: r_stream_dc_id, record_start_date: r_record_start_date, schedule_date: r_schedule_date, unmuted_video_count: r_unmuted_video_count, unmuted_video_limit: r_unmuted_video_limit, version: r_version, invite_link: r_invite_link, send_paid_messages_stars: r_send_paid_messages_stars, default_send_as: r_default_send_as,  }
 }
 /// `inputGroupCall`
+@derive(Copy)
 pub struct tl.types.InputGroupCall {
     pub id: i64
     pub access_hash: i64
@@ -22008,6 +22246,7 @@ pub fn tl.types.InputGroupCallSlug.read(mut r: tl.Reader) -> tl.types.InputGroup
     tl.types.InputGroupCallSlug { slug: r_slug,  }
 }
 /// `inputGroupCallInviteMessage`
+@derive(Copy)
 pub struct tl.types.InputGroupCallInviteMessage {
     pub msg_id: i32
 }
@@ -22150,6 +22389,7 @@ pub fn tl.types.phone.GroupParticipants.read(mut r: tl.Reader) -> tl.types.phone
     tl.types.phone.GroupParticipants { count: r_count, participants: r_participants, next_offset: r_next_offset, chats: r_chats, users: r_users, version: r_version,  }
 }
 /// `messages.historyImport`
+@derive(Copy)
 pub struct tl.types.messages.HistoryImport {
     pub id: i64
 }
@@ -22306,6 +22546,7 @@ pub fn tl.types.messages.ChatInviteImporters.read(mut r: tl.Reader) -> tl.types.
     tl.types.messages.ChatInviteImporters { count: r_count, importers: r_importers, users: r_users,  }
 }
 /// `chatAdminWithInvites`
+@derive(Copy)
 pub struct tl.types.ChatAdminWithInvites {
     pub admin_id: i64
     pub invites_count: i32
@@ -22472,6 +22713,7 @@ pub fn tl.types.BotCommandScopePeerUser.read(mut r: tl.Reader) -> tl.types.BotCo
     tl.types.BotCommandScopePeerUser { peer: r_peer, user_id: r_user_id,  }
 }
 /// `account.resetPasswordFailedWait`
+@derive(Copy)
 pub struct tl.types.account.ResetPasswordFailedWait {
     pub retry_date: i32
 }
@@ -22484,6 +22726,7 @@ pub fn tl.types.account.ResetPasswordFailedWait.read(mut r: tl.Reader) -> tl.typ
     tl.types.account.ResetPasswordFailedWait { retry_date: r_retry_date,  }
 }
 /// `account.resetPasswordRequestedWait`
+@derive(Copy)
 pub struct tl.types.account.ResetPasswordRequestedWait {
     pub until_date: i32
 }
@@ -22655,6 +22898,7 @@ pub fn tl.types.messages.SponsoredMessages.read(mut r: tl.Reader) -> tl.types.me
     tl.types.messages.SponsoredMessages { posts_between: r_posts_between, start_delay: r_start_delay, between_delay: r_between_delay, first_after_posts: r_first_after_posts, messages: r_messages, chats: r_chats, users: r_users,  }
 }
 /// `searchResultsCalendarPeriod`
+@derive(Copy)
 pub struct tl.types.SearchResultsCalendarPeriod {
     pub date: i32
     pub min_msg_id: i32
@@ -22716,6 +22960,7 @@ pub fn tl.types.messages.SearchResultsCalendar.read(mut r: tl.Reader) -> tl.type
     tl.types.messages.SearchResultsCalendar { inexact: r_inexact, count: r_count, min_date: r_min_date, min_msg_id: r_min_msg_id, offset_id_offset: r_offset_id_offset, periods: r_periods, messages: r_messages, chats: r_chats, users: r_users,  }
 }
 /// `searchResultPosition`
+@derive(Copy)
 pub struct tl.types.SearchResultPosition {
     pub msg_id: i32
     pub date: i32
@@ -22993,6 +23238,7 @@ pub fn tl.types.MessagePeerReaction.read(mut r: tl.Reader) -> tl.types.MessagePe
     tl.types.MessagePeerReaction { big: r_big, unread: r_unread, my: r_my, peer_id: r_peer_id, date: r_date, reaction: r_reaction,  }
 }
 /// `groupCallStreamChannel`
+@derive(Copy)
 pub struct tl.types.GroupCallStreamChannel {
     pub channel: i32
     pub scale: i32
@@ -23179,6 +23425,7 @@ pub fn tl.types.WebViewResultUrl.read(mut r: tl.Reader) -> tl.types.WebViewResul
     tl.types.WebViewResultUrl { fullsize: r_fullsize, fullscreen: r_fullscreen, same_origin: r_same_origin, query_id: r_query_id, url: r_url,  }
 }
 /// `webViewMessageSent`
+@derive(Copy)
 pub struct tl.types.WebViewMessageSent {
     pub msg_id: Option<tl.enums.InputBotInlineMessageID> = .None
 }
@@ -23240,6 +23487,7 @@ pub fn tl.types.NotificationSoundLocal.read(mut r: tl.Reader) -> tl.types.Notifi
     tl.types.NotificationSoundLocal { title: r_title, data: r_data,  }
 }
 /// `notificationSoundRingtone`
+@derive(Copy)
 pub struct tl.types.NotificationSoundRingtone {
     pub id: i64
 }
@@ -23595,6 +23843,7 @@ pub fn tl.types.help.PremiumPromo.read(mut r: tl.Reader) -> tl.types.help.Premiu
     tl.types.help.PremiumPromo { status_text: r_status_text, status_entities: r_status_entities, video_sections: r_video_sections, videos: r_videos, period_options: r_period_options, users: r_users,  }
 }
 /// `inputStorePaymentPremiumSubscription`
+@derive(Copy)
 pub struct tl.types.InputStorePaymentPremiumSubscription {
     pub restore: bool = false
     pub upgrade: bool = false
@@ -23847,6 +24096,7 @@ pub fn tl.types.PaymentFormMethod.read(mut r: tl.Reader) -> tl.types.PaymentForm
     tl.types.PaymentFormMethod { url: r_url, title: r_title,  }
 }
 /// `emojiStatus`
+@derive(Copy)
 pub struct tl.types.EmojiStatus {
     pub document_id: i64
     pub until: Option<i32> = .None
@@ -23909,6 +24159,7 @@ pub fn tl.types.EmojiStatusCollectible.read(mut r: tl.Reader) -> tl.types.EmojiS
     tl.types.EmojiStatusCollectible { collectible_id: r_collectible_id, document_id: r_document_id, title: r_title, slug: r_slug, pattern_document_id: r_pattern_document_id, center_color: r_center_color, edge_color: r_edge_color, pattern_color: r_pattern_color, text_color: r_text_color, until: r_until,  }
 }
 /// `inputEmojiStatusCollectible`
+@derive(Copy)
 pub struct tl.types.InputEmojiStatusCollectible {
     pub collectible_id: i64
     pub until: Option<i32> = .None
@@ -23955,6 +24206,7 @@ pub fn tl.types.ReactionEmoji.read(mut r: tl.Reader) -> tl.types.ReactionEmoji f
     tl.types.ReactionEmoji { emoticon: r_emoticon,  }
 }
 /// `reactionCustomEmoji`
+@derive(Copy)
 pub struct tl.types.ReactionCustomEmoji {
     pub document_id: i64
 }
@@ -23967,6 +24219,7 @@ pub fn tl.types.ReactionCustomEmoji.read(mut r: tl.Reader) -> tl.types.ReactionC
     tl.types.ReactionCustomEmoji { document_id: r_document_id,  }
 }
 /// `chatReactionsAll`
+@derive(Copy)
 pub struct tl.types.ChatReactionsAll {
     pub allow_custom: bool = false
 }
@@ -24125,6 +24378,7 @@ pub fn tl.types.PremiumSubscriptionOption.read(mut r: tl.Reader) -> tl.types.Pre
     tl.types.PremiumSubscriptionOption { current: r_current, can_purchase_upgrade: r_can_purchase_upgrade, transaction: r_transaction, months: r_months, currency: r_currency, amount: r_amount, bot_url: r_bot_url, store_product: r_store_product,  }
 }
 /// `sendAsPeer`
+@derive(Copy)
 pub struct tl.types.SendAsPeer {
     pub premium_required: bool = false
     pub peer: tl.enums.Peer
@@ -24226,6 +24480,7 @@ pub fn tl.types.Username.read(mut r: tl.Reader) -> tl.types.Username from {} fai
     tl.types.Username { editable: r_editable, active: r_active, deletable: r_deletable, expired: r_expired, username: r_username,  }
 }
 /// `forumTopicDeleted`
+@derive(Copy)
 pub struct tl.types.ForumTopicDeleted {
     pub id: i32
 }
@@ -24355,6 +24610,7 @@ pub fn tl.types.messages.ForumTopics.read(mut r: tl.Reader) -> tl.types.messages
     tl.types.messages.ForumTopics { order_by_create_date: r_order_by_create_date, top_icons: r_top_icons, count: r_count, topics: r_topics, messages: r_messages, chats: r_chats, users: r_users, pts: r_pts,  }
 }
 /// `defaultHistoryTTL`
+@derive(Copy)
 pub struct tl.types.DefaultHistoryTTL {
     pub period: i32
 }
@@ -24382,6 +24638,7 @@ pub fn tl.types.ExportedContactToken.read(mut r: tl.Reader) -> tl.types.Exported
     tl.types.ExportedContactToken { url: r_url, expires: r_expires,  }
 }
 /// `requestPeerTypeUser`
+@derive(Copy)
 pub struct tl.types.RequestPeerTypeUser {
     pub bot: Option<bool> = .None
     pub premium: Option<bool> = .None
@@ -24402,6 +24659,7 @@ pub fn tl.types.RequestPeerTypeUser.read(mut r: tl.Reader) -> tl.types.RequestPe
     tl.types.RequestPeerTypeUser { bot: r_bot, premium: r_premium,  }
 }
 /// `requestPeerTypeChat`
+@derive(Copy)
 pub struct tl.types.RequestPeerTypeChat {
     pub creator: bool = false
     pub bot_participant: bool = false
@@ -24436,6 +24694,7 @@ pub fn tl.types.RequestPeerTypeChat.read(mut r: tl.Reader) -> tl.types.RequestPe
     tl.types.RequestPeerTypeChat { creator: r_creator, bot_participant: r_bot_participant, has_username: r_has_username, forum: r_forum, user_admin_rights: r_user_admin_rights, bot_admin_rights: r_bot_admin_rights,  }
 }
 /// `requestPeerTypeBroadcast`
+@derive(Copy)
 pub struct tl.types.RequestPeerTypeBroadcast {
     pub creator: bool = false
     pub has_username: Option<bool> = .None
@@ -24594,6 +24853,7 @@ pub fn tl.types.messages.TranslateResult.read(mut r: tl.Reader) -> tl.types.mess
     tl.types.messages.TranslateResult { result: r_result,  }
 }
 /// `autoSaveSettings`
+@derive(Copy)
 pub struct tl.types.AutoSaveSettings {
     pub photos: bool = false
     pub videos: bool = false
@@ -24616,6 +24876,7 @@ pub fn tl.types.AutoSaveSettings.read(mut r: tl.Reader) -> tl.types.AutoSaveSett
     tl.types.AutoSaveSettings { photos: r_photos, videos: r_videos, video_max_size: r_video_max_size,  }
 }
 /// `autoSaveException`
+@derive(Copy)
 pub struct tl.types.AutoSaveException {
     pub peer: tl.enums.Peer
     pub settings: tl.enums.AutoSaveSettings
@@ -24674,6 +24935,7 @@ pub fn tl.types.help.AppConfig.read(mut r: tl.Reader) -> tl.types.help.AppConfig
     tl.types.help.AppConfig { hash: r_hash, config: r_config,  }
 }
 /// `inputBotAppID`
+@derive(Copy)
 pub struct tl.types.InputBotAppID {
     pub id: i64
     pub access_hash: i64
@@ -24780,6 +25042,7 @@ pub fn tl.types.InlineBotWebView.read(mut r: tl.Reader) -> tl.types.InlineBotWeb
     tl.types.InlineBotWebView { text: r_text, url: r_url,  }
 }
 /// `readParticipantDate`
+@derive(Copy)
 pub struct tl.types.ReadParticipantDate {
     pub user_id: i64
     pub date: i32
@@ -24795,6 +25058,7 @@ pub fn tl.types.ReadParticipantDate.read(mut r: tl.Reader) -> tl.types.ReadParti
     tl.types.ReadParticipantDate { user_id: r_user_id, date: r_date,  }
 }
 /// `inputChatlistDialogFilter`
+@derive(Copy)
 pub struct tl.types.InputChatlistDialogFilter {
     pub filter_id: i32
 }
@@ -24821,7 +25085,7 @@ pub fn tl.types.ExportedChatlistInvite.write(x: tl.types.ExportedChatlistInvite,
     tl.put_vec_len(mut out, x.peers.len()); for e in x.peers { e.write(mut out) }
 }
 pub fn tl.types.ExportedChatlistInvite.read(mut r: tl.Reader) -> tl.types.ExportedChatlistInvite from {} fails { tl.Bad } {
-    let r_flags = r.u32()?
+    let _ = r.u32()?
     let r_title = r.str()?
     let r_url = r.str()?
     let r_peers = { let v: Vec<tl.enums.Peer> = []; for _ in 0..r.vec_len()? { v.push(tl.enums.Peer.read(mut r)?) }; v }
@@ -24970,6 +25234,7 @@ pub fn tl.types.MessagePeerVote.read(mut r: tl.Reader) -> tl.types.MessagePeerVo
     tl.types.MessagePeerVote { peer: r_peer, option: r_option, date: r_date,  }
 }
 /// `messagePeerVoteInputOption`
+@derive(Copy)
 pub struct tl.types.MessagePeerVoteInputOption {
     pub peer: tl.enums.Peer
     pub date: i32
@@ -25037,6 +25302,7 @@ pub fn tl.types.StoryViews.read(mut r: tl.Reader) -> tl.types.StoryViews from {}
     tl.types.StoryViews { has_viewers: r_has_viewers, views_count: r_views_count, forwards_count: r_forwards_count, reactions: r_reactions, reactions_count: r_reactions_count, recent_viewers: r_recent_viewers,  }
 }
 /// `storyItemDeleted`
+@derive(Copy)
 pub struct tl.types.StoryItemDeleted {
     pub id: i32
 }
@@ -25050,6 +25316,7 @@ pub fn tl.types.StoryItemDeleted.read(mut r: tl.Reader) -> tl.types.StoryItemDel
 }
 pub fn tl.types.StoryItemDeleted.id() -> u32 { 0x51E6EE4F }
 /// `storyItemSkipped`
+@derive(Copy)
 pub struct tl.types.StoryItemSkipped {
     pub close_friends: bool = false
     pub live: bool = false
@@ -25183,7 +25450,7 @@ pub fn tl.types.stories.AllStoriesNotModified.write(x: tl.types.stories.AllStori
     x.stealth_mode.write(mut out)
 }
 pub fn tl.types.stories.AllStoriesNotModified.read(mut r: tl.Reader) -> tl.types.stories.AllStoriesNotModified from {} fails { tl.Bad } {
-    let r_flags = r.u32()?
+    let _ = r.u32()?
     let r_state = r.str()?
     let r_stealth_mode = tl.enums.StoriesStealthMode.read(mut r)?
     tl.types.stories.AllStoriesNotModified { state: r_state, stealth_mode: r_stealth_mode,  }
@@ -25455,6 +25722,7 @@ pub fn tl.types.InputReplyToMonoForum.read(mut r: tl.Reader) -> tl.types.InputRe
     tl.types.InputReplyToMonoForum { monoforum_peer_id: r_monoforum_peer_id,  }
 }
 /// `inputReplyToEphemeralMessage`
+@derive(Copy)
 pub struct tl.types.InputReplyToEphemeralMessage {
     pub id: i32
 }
@@ -25479,6 +25747,7 @@ pub fn tl.types.ExportedStoryLink.read(mut r: tl.Reader) -> tl.types.ExportedSto
     tl.types.ExportedStoryLink { link: r_link,  }
 }
 /// `storiesStealthMode`
+@derive(Copy)
 pub struct tl.types.StoriesStealthMode {
     pub active_until_date: Option<i32> = .None
     pub cooldown_until_date: Option<i32> = .None
@@ -25499,6 +25768,7 @@ pub fn tl.types.StoriesStealthMode.read(mut r: tl.Reader) -> tl.types.StoriesSte
     tl.types.StoriesStealthMode { active_until_date: r_active_until_date, cooldown_until_date: r_cooldown_until_date,  }
 }
 /// `mediaAreaCoordinates`
+@derive(Copy)
 pub struct tl.types.MediaAreaCoordinates {
     pub x: f64
     pub y: f64
@@ -25918,6 +26188,7 @@ pub fn tl.types.payments.GiveawayInfoResults.read(mut r: tl.Reader) -> tl.types.
     tl.types.payments.GiveawayInfoResults { winner: r_winner, refunded: r_refunded, start_date: r_start_date, gift_code_slug: r_gift_code_slug, stars_prize: r_stars_prize, finish_date: r_finish_date, winners_count: r_winners_count, activated_count: r_activated_count,  }
 }
 /// `prepaidGiveaway`
+@derive(Copy)
 pub struct tl.types.PrepaidGiveaway {
     pub id: i64
     pub months: i32
@@ -25939,6 +26210,7 @@ pub fn tl.types.PrepaidGiveaway.read(mut r: tl.Reader) -> tl.types.PrepaidGiveaw
     tl.types.PrepaidGiveaway { id: r_id, months: r_months, quantity: r_quantity, date: r_date,  }
 }
 /// `prepaidStarsGiveaway`
+@derive(Copy)
 pub struct tl.types.PrepaidStarsGiveaway {
     pub id: i64
     pub stars: i64
@@ -26038,6 +26310,7 @@ pub fn tl.types.premium.BoostsList.read(mut r: tl.Reader) -> tl.types.premium.Bo
     tl.types.premium.BoostsList { count: r_count, boosts: r_boosts, next_offset: r_next_offset, users: r_users,  }
 }
 /// `myBoost`
+@derive(Copy)
 pub struct tl.types.MyBoost {
     pub slot: i32
     pub peer: Option<tl.enums.Peer> = .None
@@ -26159,6 +26432,7 @@ pub fn tl.types.StoryFwdHeader.read(mut r: tl.Reader) -> tl.types.StoryFwdHeader
     tl.types.StoryFwdHeader { modified: r_modified, from: r_from, from_name: r_from_name, story_id: r_story_id,  }
 }
 /// `postInteractionCountersMessage`
+@derive(Copy)
 pub struct tl.types.PostInteractionCountersMessage {
     pub msg_id: i32
     pub views: i32
@@ -26180,6 +26454,7 @@ pub fn tl.types.PostInteractionCountersMessage.read(mut r: tl.Reader) -> tl.type
     tl.types.PostInteractionCountersMessage { msg_id: r_msg_id, views: r_views, forwards: r_forwards, reactions: r_reactions,  }
 }
 /// `postInteractionCountersStory`
+@derive(Copy)
 pub struct tl.types.PostInteractionCountersStory {
     pub story_id: i32
     pub views: i32
@@ -26272,6 +26547,7 @@ pub fn tl.types.stats.PublicForwards.read(mut r: tl.Reader) -> tl.types.stats.Pu
     tl.types.stats.PublicForwards { count: r_count, forwards: r_forwards, next_offset: r_next_offset, chats: r_chats, users: r_users,  }
 }
 /// `peerColor`
+@derive(Copy)
 pub struct tl.types.PeerColor {
     pub color: Option<i32> = .None
     pub background_emoji_id: Option<i64> = .None
@@ -26327,6 +26603,7 @@ pub fn tl.types.PeerColorCollectible.read(mut r: tl.Reader) -> tl.types.PeerColo
     tl.types.PeerColorCollectible { collectible_id: r_collectible_id, gift_emoji_id: r_gift_emoji_id, background_emoji_id: r_background_emoji_id, accent_color: r_accent_color, colors: r_colors, dark_accent_color: r_dark_accent_color, dark_colors: r_dark_colors,  }
 }
 /// `inputPeerColorCollectible`
+@derive(Copy)
 pub struct tl.types.InputPeerColorCollectible {
     pub collectible_id: i64
 }
@@ -26492,6 +26769,7 @@ pub fn tl.types.stories.StoryReactionsList.read(mut r: tl.Reader) -> tl.types.st
     tl.types.stories.StoryReactionsList { count: r_count, reactions: r_reactions, chats: r_chats, users: r_users, next_offset: r_next_offset,  }
 }
 /// `savedDialog`
+@derive(Copy)
 pub struct tl.types.SavedDialog {
     pub pinned: bool = false
     pub peer: tl.enums.Peer
@@ -26598,6 +26876,7 @@ pub fn tl.types.messages.SavedDialogsSlice.read(mut r: tl.Reader) -> tl.types.me
     tl.types.messages.SavedDialogsSlice { count: r_count, dialogs: r_dialogs, messages: r_messages, chats: r_chats, users: r_users,  }
 }
 /// `messages.savedDialogsNotModified`
+@derive(Copy)
 pub struct tl.types.messages.SavedDialogsNotModified {
     pub count: i32
 }
@@ -26647,6 +26926,7 @@ pub fn tl.types.messages.SavedReactionTags.read(mut r: tl.Reader) -> tl.types.me
     tl.types.messages.SavedReactionTags { tags: r_tags, hash: r_hash,  }
 }
 /// `outboxReadDate`
+@derive(Copy)
 pub struct tl.types.OutboxReadDate {
     pub date: i32
 }
@@ -26729,6 +27009,7 @@ pub fn tl.types.SmsJob.read(mut r: tl.Reader) -> tl.types.SmsJob from {} fails {
     tl.types.SmsJob { job_id: r_job_id, phone_number: r_phone_number, text: r_text,  }
 }
 /// `businessWeeklyOpen`
+@derive(Copy)
 pub struct tl.types.BusinessWeeklyOpen {
     pub start_minute: i32
     pub end_minute: i32
@@ -26846,6 +27127,7 @@ pub fn tl.types.BusinessRecipients.read(mut r: tl.Reader) -> tl.types.BusinessRe
     tl.types.BusinessRecipients { existing_chats: r_existing_chats, new_chats: r_new_chats, contacts: r_contacts, non_contacts: r_non_contacts, exclude_selected: r_exclude_selected, users: r_users,  }
 }
 /// `businessAwayMessageScheduleCustom`
+@derive(Copy)
 pub struct tl.types.BusinessAwayMessageScheduleCustom {
     pub start_date: i32
     pub end_date: i32
@@ -27011,6 +27293,7 @@ pub fn tl.types.InputQuickReplyShortcut.read(mut r: tl.Reader) -> tl.types.Input
     tl.types.InputQuickReplyShortcut { shortcut: r_shortcut,  }
 }
 /// `inputQuickReplyShortcutId`
+@derive(Copy)
 pub struct tl.types.InputQuickReplyShortcutId {
     pub shortcut_id: i32
 }
@@ -27110,6 +27393,7 @@ pub fn tl.types.messages.DialogFilters.read(mut r: tl.Reader) -> tl.types.messag
     tl.types.messages.DialogFilters { tags_enabled: r_tags_enabled, filters: r_filters,  }
 }
 /// `birthday`
+@derive(Copy)
 pub struct tl.types.Birthday {
     pub day: i32
     pub month: i32
@@ -27343,6 +27627,7 @@ pub fn tl.types.BusinessBotRecipients.read(mut r: tl.Reader) -> tl.types.Busines
     tl.types.BusinessBotRecipients { existing_chats: r_existing_chats, new_chats: r_new_chats, contacts: r_contacts, non_contacts: r_non_contacts, exclude_selected: r_exclude_selected, users: r_users, exclude_users: r_exclude_users,  }
 }
 /// `contactBirthday`
+@derive(Copy)
 pub struct tl.types.ContactBirthday {
     pub contact_id: i64
     pub birthday: tl.enums.Birthday
@@ -27373,6 +27658,7 @@ pub fn tl.types.contacts.ContactBirthdays.read(mut r: tl.Reader) -> tl.types.con
     tl.types.contacts.ContactBirthdays { contacts: r_contacts, users: r_users,  }
 }
 /// `missingInvitee`
+@derive(Copy)
 pub struct tl.types.MissingInvitee {
     pub premium_would_allow_invite: bool = false
     pub premium_required_for_pm: bool = false
@@ -27724,6 +28010,7 @@ pub fn tl.types.FactCheck.read(mut r: tl.Reader) -> tl.types.FactCheck from {} f
     tl.types.FactCheck { need_check: r_need_check, country: r_country, text: r_text, hash: r_hash,  }
 }
 /// `starsTransactionPeer`
+@derive(Copy)
 pub struct tl.types.StarsTransactionPeer {
     pub peer: tl.enums.Peer
 }
@@ -28193,6 +28480,7 @@ pub fn tl.types.bots.PreviewInfo.read(mut r: tl.Reader) -> tl.types.bots.Preview
     tl.types.bots.PreviewInfo { media: r_media, lang_codes: r_lang_codes,  }
 }
 /// `starsSubscriptionPricing`
+@derive(Copy)
 pub struct tl.types.StarsSubscriptionPricing {
     pub period: i32
     pub amount: i64
@@ -28260,6 +28548,7 @@ pub fn tl.types.StarsSubscription.read(mut r: tl.Reader) -> tl.types.StarsSubscr
     tl.types.StarsSubscription { canceled: r_canceled, can_refulfill: r_can_refulfill, missing_balance: r_missing_balance, bot_canceled: r_bot_canceled, id: r_id, peer: r_peer, until_date: r_until_date, pricing: r_pricing, chat_invite_hash: r_chat_invite_hash, title: r_title, photo: r_photo, invoice_slug: r_invoice_slug,  }
 }
 /// `messageReactor`
+@derive(Copy)
 pub struct tl.types.MessageReactor {
     pub top: bool = false
     pub my: bool = false
@@ -28325,6 +28614,7 @@ pub fn tl.types.StarsGiveawayOption.read(mut r: tl.Reader) -> tl.types.StarsGive
     tl.types.StarsGiveawayOption { extended: r_extended, default: r_default, stars: r_stars, yearly_boosts: r_yearly_boosts, store_product: r_store_product, currency: r_currency, amount: r_amount, winners: r_winners,  }
 }
 /// `starsGiveawayWinnersOption`
+@derive(Copy)
 pub struct tl.types.StarsGiveawayWinnersOption {
     pub default: bool = false
     pub users: i32
@@ -28729,6 +29019,7 @@ pub fn tl.types.BotAppSettings.read(mut r: tl.Reader) -> tl.types.BotAppSettings
     tl.types.BotAppSettings { placeholder_path: r_placeholder_path, background_color: r_background_color, background_dark_color: r_background_dark_color, header_color: r_header_color, header_dark_color: r_header_dark_color,  }
 }
 /// `starRefProgram`
+@derive(Copy)
 pub struct tl.types.StarRefProgram {
     pub bot_id: i64
     pub commission_permille: i32
@@ -28839,6 +29130,7 @@ pub fn tl.types.payments.SuggestedStarRefBots.read(mut r: tl.Reader) -> tl.types
     tl.types.payments.SuggestedStarRefBots { count: r_count, suggested_bots: r_suggested_bots, users: r_users, next_offset: r_next_offset,  }
 }
 /// `starsAmount`
+@derive(Copy)
 pub struct tl.types.StarsAmount {
     pub amount: i64
     pub nanos: i32
@@ -28854,6 +29146,7 @@ pub fn tl.types.StarsAmount.read(mut r: tl.Reader) -> tl.types.StarsAmount from 
     tl.types.StarsAmount { amount: r_amount, nanos: r_nanos,  }
 }
 /// `starsTonAmount`
+@derive(Copy)
 pub struct tl.types.StarsTonAmount {
     pub amount: i64
 }
@@ -28866,6 +29159,7 @@ pub fn tl.types.StarsTonAmount.read(mut r: tl.Reader) -> tl.types.StarsTonAmount
     tl.types.StarsTonAmount { amount: r_amount,  }
 }
 /// `messages.foundStickersNotModified`
+@derive(Copy)
 pub struct tl.types.messages.FoundStickersNotModified {
     pub next_offset: Option<i32> = .None
 }
@@ -29257,6 +29551,7 @@ pub fn tl.types.payments.SavedStarGifts.read(mut r: tl.Reader) -> tl.types.payme
     tl.types.payments.SavedStarGifts { count: r_count, chat_notifications_enabled: r_chat_notifications_enabled, gifts: r_gifts, next_offset: r_next_offset, chats: r_chats, users: r_users,  }
 }
 /// `inputSavedStarGiftUser`
+@derive(Copy)
 pub struct tl.types.InputSavedStarGiftUser {
     pub msg_id: i32
 }
@@ -29320,6 +29615,7 @@ pub fn tl.types.PaidReactionPrivacyPeer.read(mut r: tl.Reader) -> tl.types.PaidR
     tl.types.PaidReactionPrivacyPeer { peer: r_peer,  }
 }
 /// `account.paidMessagesRevenue`
+@derive(Copy)
 pub struct tl.types.account.PaidMessagesRevenue {
     pub stars_amount: i64
 }
@@ -29332,6 +29628,7 @@ pub fn tl.types.account.PaidMessagesRevenue.read(mut r: tl.Reader) -> tl.types.a
     tl.types.account.PaidMessagesRevenue { stars_amount: r_stars_amount,  }
 }
 /// `requirementToContactPaidMessages`
+@derive(Copy)
 pub struct tl.types.RequirementToContactPaidMessages {
     pub stars_amount: i64
 }
@@ -29344,6 +29641,7 @@ pub fn tl.types.RequirementToContactPaidMessages.read(mut r: tl.Reader) -> tl.ty
     tl.types.RequirementToContactPaidMessages { stars_amount: r_stars_amount,  }
 }
 /// `businessBotRights`
+@derive(Copy)
 pub struct tl.types.BusinessBotRights {
     pub reply: bool = false
     pub read_messages: bool = false
@@ -29398,6 +29696,7 @@ pub fn tl.types.BusinessBotRights.read(mut r: tl.Reader) -> tl.types.BusinessBot
     tl.types.BusinessBotRights { reply: r_reply, read_messages: r_read_messages, delete_sent_messages: r_delete_sent_messages, delete_received_messages: r_delete_received_messages, edit_name: r_edit_name, edit_bio: r_edit_bio, edit_profile_photo: r_edit_profile_photo, edit_username: r_edit_username, view_gifts: r_view_gifts, sell_gifts: r_sell_gifts, change_gift_settings: r_change_gift_settings, transfer_and_upgrade_gifts: r_transfer_and_upgrade_gifts, transfer_stars: r_transfer_stars, manage_stories: r_manage_stories,  }
 }
 /// `disallowedGiftsSettings`
+@derive(Copy)
 pub struct tl.types.DisallowedGiftsSettings {
     pub disallow_unlimited_stargifts: bool = false
     pub disallow_limited_stargifts: bool = false
@@ -29469,6 +29768,7 @@ pub fn tl.types.contacts.SponsoredPeers.read(mut r: tl.Reader) -> tl.types.conta
     tl.types.contacts.SponsoredPeers { peers: r_peers, chats: r_chats, users: r_users,  }
 }
 /// `starGiftAttributeIdModel`
+@derive(Copy)
 pub struct tl.types.StarGiftAttributeIdModel {
     pub document_id: i64
 }
@@ -29481,6 +29781,7 @@ pub fn tl.types.StarGiftAttributeIdModel.read(mut r: tl.Reader) -> tl.types.Star
     tl.types.StarGiftAttributeIdModel { document_id: r_document_id,  }
 }
 /// `starGiftAttributeIdPattern`
+@derive(Copy)
 pub struct tl.types.StarGiftAttributeIdPattern {
     pub document_id: i64
 }
@@ -29493,6 +29794,7 @@ pub fn tl.types.StarGiftAttributeIdPattern.read(mut r: tl.Reader) -> tl.types.St
     tl.types.StarGiftAttributeIdPattern { document_id: r_document_id,  }
 }
 /// `starGiftAttributeIdBackdrop`
+@derive(Copy)
 pub struct tl.types.StarGiftAttributeIdBackdrop {
     pub backdrop_id: i32
 }
@@ -29505,6 +29807,7 @@ pub fn tl.types.StarGiftAttributeIdBackdrop.read(mut r: tl.Reader) -> tl.types.S
     tl.types.StarGiftAttributeIdBackdrop { backdrop_id: r_backdrop_id,  }
 }
 /// `starGiftAttributeCounter`
+@derive(Copy)
 pub struct tl.types.StarGiftAttributeCounter {
     pub attribute: tl.enums.StarGiftAttributeId
     pub count: i32
@@ -29561,6 +29864,7 @@ pub fn tl.types.payments.ResaleStarGifts.read(mut r: tl.Reader) -> tl.types.paym
     tl.types.payments.ResaleStarGifts { count: r_count, gifts: r_gifts, next_offset: r_next_offset, attributes: r_attributes, attributes_hash: r_attributes_hash, chats: r_chats, counters: r_counters, users: r_users,  }
 }
 /// `stories.canSendStoryCount`
+@derive(Copy)
 pub struct tl.types.stories.CanSendStoryCount {
     pub count_remains: i32
 }
@@ -29633,6 +29937,7 @@ pub fn tl.types.TodoList.read(mut r: tl.Reader) -> tl.types.TodoList from {} fai
     tl.types.TodoList { others_can_append: r_others_can_append, others_can_complete: r_others_can_complete, title: r_title, list: r_list,  }
 }
 /// `todoCompletion`
+@derive(Copy)
 pub struct tl.types.TodoCompletion {
     pub id: i32
     pub completed_by: tl.enums.Peer
@@ -29651,6 +29956,7 @@ pub fn tl.types.TodoCompletion.read(mut r: tl.Reader) -> tl.types.TodoCompletion
     tl.types.TodoCompletion { id: r_id, completed_by: r_completed_by, date: r_date,  }
 }
 /// `suggestedPost`
+@derive(Copy)
 pub struct tl.types.SuggestedPost {
     pub accepted: bool = false
     pub rejected: bool = false
@@ -29677,6 +29983,7 @@ pub fn tl.types.SuggestedPost.read(mut r: tl.Reader) -> tl.types.SuggestedPost f
     tl.types.SuggestedPost { accepted: r_accepted, rejected: r_rejected, price: r_price, schedule_date: r_schedule_date,  }
 }
 /// `starsRating`
+@derive(Copy)
 pub struct tl.types.StarsRating {
     pub level: i32
     pub current_level_stars: i64
@@ -29783,6 +30090,7 @@ pub fn tl.types.stories.Albums.read(mut r: tl.Reader) -> tl.types.stories.Albums
     tl.types.stories.Albums { hash: r_hash, albums: r_albums,  }
 }
 /// `searchPostsFlood`
+@derive(Copy)
 pub struct tl.types.SearchPostsFlood {
     pub query_is_free: bool = false
     pub total_daily: i32
@@ -29872,6 +30180,7 @@ pub fn tl.types.payments.UniqueStarGiftValueInfo.read(mut r: tl.Reader) -> tl.ty
     tl.types.payments.UniqueStarGiftValueInfo { last_sale_on_fragment: r_last_sale_on_fragment, value_is_average: r_value_is_average, currency: r_currency, value: r_value, initial_sale_date: r_initial_sale_date, initial_sale_stars: r_initial_sale_stars, initial_sale_price: r_initial_sale_price, last_sale_date: r_last_sale_date, last_sale_price: r_last_sale_price, floor_price: r_floor_price, average_price: r_average_price, listed_count: r_listed_count, fragment_listed_count: r_fragment_listed_count, fragment_listed_url: r_fragment_listed_url,  }
 }
 /// `users.savedMusicNotModified`
+@derive(Copy)
 pub struct tl.types.users.SavedMusicNotModified {
     pub count: i32
 }
@@ -29947,6 +30256,7 @@ pub fn tl.types.InputChatThemeUniqueGift.read(mut r: tl.Reader) -> tl.types.Inpu
     tl.types.InputChatThemeUniqueGift { slug: r_slug,  }
 }
 /// `starGiftUpgradePrice`
+@derive(Copy)
 pub struct tl.types.StarGiftUpgradePrice {
     pub date: i32
     pub upgrade_stars: i64
@@ -29993,6 +30303,7 @@ pub fn tl.types.GroupCallMessage.read(mut r: tl.Reader) -> tl.types.GroupCallMes
     tl.types.GroupCallMessage { from_admin: r_from_admin, id: r_id, from_id: r_from_id, date: r_date, message: r_message, paid_message_stars: r_paid_message_stars,  }
 }
 /// `groupCallDonor`
+@derive(Copy)
 pub struct tl.types.GroupCallDonor {
     pub top: bool = false
     pub my: bool = false
@@ -30039,6 +30350,7 @@ pub fn tl.types.phone.GroupCallStars.read(mut r: tl.Reader) -> tl.types.phone.Gr
     tl.types.phone.GroupCallStars { total_stars: r_total_stars, top_donors: r_top_donors, chats: r_chats, users: r_users,  }
 }
 /// `recentStory`
+@derive(Copy)
 pub struct tl.types.RecentStory {
     pub live: bool = false
     pub max_id: Option<i32> = .None
@@ -30058,6 +30370,7 @@ pub fn tl.types.RecentStory.read(mut r: tl.Reader) -> tl.types.RecentStory from 
     tl.types.RecentStory { live: r_live, max_id: r_max_id,  }
 }
 /// `auctionBidLevel`
+@derive(Copy)
 pub struct tl.types.AuctionBidLevel {
     pub pos: i32
     pub amount: i64
@@ -30309,6 +30622,7 @@ pub fn tl.types.payments.StarGiftActiveAuctions.read(mut r: tl.Reader) -> tl.typ
     tl.types.payments.StarGiftActiveAuctions { auctions: r_auctions, users: r_users, chats: r_chats,  }
 }
 /// `inputStarGiftAuction`
+@derive(Copy)
 pub struct tl.types.InputStarGiftAuction {
     pub gift_id: i64
 }
@@ -30452,6 +30766,7 @@ pub fn tl.types.InputPasskeyCredentialPublicKey.read(mut r: tl.Reader) -> tl.typ
     tl.types.InputPasskeyCredentialPublicKey { id: r_id, raw_id: r_raw_id, response: r_response,  }
 }
 /// `starGiftBackground`
+@derive(Copy)
 pub struct tl.types.StarGiftBackground {
     pub center_color: i32
     pub edge_color: i32
@@ -30470,6 +30785,7 @@ pub fn tl.types.StarGiftBackground.read(mut r: tl.Reader) -> tl.types.StarGiftBa
     tl.types.StarGiftBackground { center_color: r_center_color, edge_color: r_edge_color, text_color: r_text_color,  }
 }
 /// `starGiftAuctionRound`
+@derive(Copy)
 pub struct tl.types.StarGiftAuctionRound {
     pub num: i32
     pub duration: i32
@@ -30485,6 +30801,7 @@ pub fn tl.types.StarGiftAuctionRound.read(mut r: tl.Reader) -> tl.types.StarGift
     tl.types.StarGiftAuctionRound { num: r_num, duration: r_duration,  }
 }
 /// `starGiftAuctionRoundExtendable`
+@derive(Copy)
 pub struct tl.types.StarGiftAuctionRoundExtendable {
     pub num: i32
     pub duration: i32
@@ -30564,6 +30881,7 @@ pub fn tl.types.messages.EmojiGameDiceInfo.read(mut r: tl.Reader) -> tl.types.me
     tl.types.messages.EmojiGameDiceInfo { game_hash: r_game_hash, prev_stake: r_prev_stake, current_streak: r_current_streak, params: r_params, plays_left: r_plays_left,  }
 }
 /// `starGiftAttributeRarity`
+@derive(Copy)
 pub struct tl.types.StarGiftAttributeRarity {
     pub permille: i32
 }
@@ -30576,6 +30894,7 @@ pub fn tl.types.StarGiftAttributeRarity.read(mut r: tl.Reader) -> tl.types.StarG
     tl.types.StarGiftAttributeRarity { permille: r_permille,  }
 }
 /// `keyboardButtonStyle`
+@derive(Copy)
 pub struct tl.types.KeyboardButtonStyle {
     pub bg_primary: bool = false
     pub bg_danger: bool = false
@@ -30718,6 +31037,7 @@ pub fn tl.types.InputAiComposeToneDefault.read(mut r: tl.Reader) -> tl.types.Inp
     tl.types.InputAiComposeToneDefault { tone: r_tone,  }
 }
 /// `inputAiComposeToneID`
+@derive(Copy)
 pub struct tl.types.InputAiComposeToneID {
     pub id: i64
     pub access_hash: i64
@@ -31110,6 +31430,7 @@ pub fn tl.types.RichMessage.read(mut r: tl.Reader) -> tl.types.RichMessage from 
     tl.types.RichMessage { rtl: r_rtl, part: r_part, blocks: r_blocks, photos: r_photos, documents: r_documents,  }
 }
 /// `communityPeer`
+@derive(Copy)
 pub struct tl.types.CommunityPeer {
     pub can_view_history: bool = false
     pub visible: Option<bool> = .None
@@ -31132,6 +31453,7 @@ pub fn tl.types.CommunityPeer.read(mut r: tl.Reader) -> tl.types.CommunityPeer f
     tl.types.CommunityPeer { can_view_history: r_can_view_history, visible: r_visible, peer: r_peer,  }
 }
 /// `communityPeerRequest`
+@derive(Copy)
 pub struct tl.types.CommunityPeerRequest {
     pub visible: bool = false
     pub peer: tl.enums.Peer
@@ -31305,6 +31627,7 @@ pub fn tl.types.messages.ComposedRichMessageWithAI.read(mut r: tl.Reader) -> tl.
     tl.types.messages.ComposedRichMessageWithAI { result: r_result,  }
 }
 /// `buttonTypeRequestPoll`
+@derive(Copy)
 pub struct tl.types.ButtonTypeRequestPoll {
     pub quiz: Option<bool> = .None
 }
@@ -31335,7 +31658,7 @@ pub fn tl.types.ButtonTypeRequestPeer.write(x: tl.types.ButtonTypeRequestPeer, m
     tl.put_i32(mut out, x.max_quantity)
 }
 pub fn tl.types.ButtonTypeRequestPeer.read(mut r: tl.Reader) -> tl.types.ButtonTypeRequestPeer from {} fails { tl.Bad } {
-    let r_flags = r.u32()?
+    let _ = r.u32()?
     let r_button_id = r.i32()?
     let r_peer_type = tl.enums.RequestPeerType.read(mut r)?
     let r_max_quantity = r.i32()?
@@ -31496,6 +31819,7 @@ pub fn tl.types.InlineButtonTypeSwitchInline.read(mut r: tl.Reader) -> tl.types.
     tl.types.InlineButtonTypeSwitchInline { same_peer: r_same_peer, query: r_query, peer_types: r_peer_types,  }
 }
 /// `inlineButtonTypeUserProfile`
+@derive(Copy)
 pub struct tl.types.InlineButtonTypeUserProfile {
     pub user_id: i64
 }
@@ -31566,6 +31890,7 @@ pub fn tl.types.KeyboardInlineButtonRow.read(mut r: tl.Reader) -> tl.types.Keybo
     tl.types.KeyboardInlineButtonRow { buttons: r_buttons,  }
 }
 /// `richButtonStyle`
+@derive(Copy)
 pub struct tl.types.RichButtonStyle {
     pub bg_primary: bool = false
     pub bg_danger: bool = false
@@ -31847,6 +32172,7 @@ pub fn tl.types.OnrampSession.read(mut r: tl.Reader) -> tl.types.OnrampSession f
     tl.types.OnrampSession { provider: r_provider, session_id: r_session_id, url: r_url, expires_date: r_expires_date,  }
 }
 /// `walletStateEmpty`
+@derive(Copy)
 pub struct tl.types.WalletStateEmpty {
     pub creating: bool = false
 }
@@ -32014,6 +32340,7 @@ pub fn tl.types.WalletTransactionPeerChannel.read(mut r: tl.Reader) -> tl.types.
     tl.types.WalletTransactionPeerChannel { channel_id: r_channel_id, address: r_address, domain: r_domain,  }
 }
 /// `walletTransactionPeerTelegramGift`
+@derive(Copy)
 pub struct tl.types.WalletTransactionPeerTelegramGift {
     pub own_profile: bool = false
 }
@@ -32041,6 +32368,7 @@ pub fn tl.types.WalletTransactionPeerOnchainGift.read(mut r: tl.Reader) -> tl.ty
     tl.types.WalletTransactionPeerOnchainGift { action: r_action,  }
 }
 /// `walletTransactionPeerStaking`
+@derive(Copy)
 pub struct tl.types.WalletTransactionPeerStaking {
     pub action: tl.enums.WalletStakingAction
 }
@@ -32317,6 +32645,7 @@ pub fn tl.types.wallet.TonConnectChallenge.read(mut r: tl.Reader) -> tl.types.wa
     tl.types.wallet.TonConnectChallenge { challenge: r_challenge, event_id: r_event_id,  }
 }
 /// `tonConnectNextEventId`
+@derive(Copy)
 pub struct tl.types.TonConnectNextEventId {
     pub event_id: i64
 }
@@ -32747,6 +33076,7 @@ pub fn tl.types.UserWallet.read(mut r: tl.Reader) -> tl.types.UserWallet from {}
     tl.types.UserWallet { address: r_address, balance: r_balance, public_key: r_public_key, state_init: r_state_init,  }
 }
 /// `widgetQueryTypeData`
+@derive(Copy)
 pub struct tl.types.WidgetQueryTypeData {
     pub with_wallet: bool = false
 }
@@ -32808,6 +33138,7 @@ pub fn tl.types.messages.BotWidgetQueryAnswer.read(mut r: tl.Reader) -> tl.types
     tl.types.messages.BotWidgetQueryAnswer { result: r_result,  }
 }
 /// `messages.widgetPublicDataNotModified`
+@derive(Copy)
 pub struct tl.types.messages.WidgetPublicDataNotModified {
     pub period: i32
 }
@@ -32838,6 +33169,7 @@ pub fn tl.types.messages.WidgetPublicData.read(mut r: tl.Reader) -> tl.types.mes
     tl.types.messages.WidgetPublicData { hash: r_hash, data: r_data, period: r_period,  }
 }
 /// `walletOnchainGiftActionChangePrice`
+@derive(Copy)
 pub struct tl.types.WalletOnchainGiftActionChangePrice {
     pub old_price: Option<i64> = .None
     pub new_price: i64
@@ -33208,6 +33540,7 @@ pub fn tl.types.BotProfileWidget.read(mut r: tl.Reader) -> tl.types.BotProfileWi
     tl.types.BotProfileWidget { can_query: r_can_query, background_query: r_background_query, payload: r_payload, public_data: r_public_data, public_data_hash: r_public_data_hash, chat_data: r_chat_data,  }
 }
 /// `feedPosition`
+@derive(Copy)
 pub struct tl.types.FeedPosition {
     pub date: i32
     pub peer: tl.enums.Peer
@@ -33431,6 +33764,7 @@ pub fn tl.types.VoipModel.read(mut r: tl.Reader) -> tl.types.VoipModel from {} f
     tl.types.VoipModel { document: r_document, version: r_version,  }
 }
 /// `walletStakingInfo`
+@derive(Copy)
 pub struct tl.types.WalletStakingInfo {
     pub halted: bool = false
     pub deposits_closed: bool = false
@@ -33622,6 +33956,7 @@ pub fn tl.types.InputSimBindDiagnosticEvent.read(mut r: tl.Reader) -> tl.types.I
     tl.types.InputSimBindDiagnosticEvent { sim_present: r_sim_present, sim_changed: r_sim_changed, event_id: r_event_id, correlation_id: r_correlation_id, trigger: r_trigger, network: r_network, client_date: r_client_date, subscriptions: r_subscriptions, active_subscription_count: r_active_subscription_count, background_seconds: r_background_seconds, check_duration_ms: r_check_duration_ms, reason: r_reason, ui_event: r_ui_event, local_bound_subscription_id: r_local_bound_subscription_id, code_entry: r_code_entry, retriever_result: r_retriever_result, retriever_error: r_retriever_error, cached_state_age_seconds: r_cached_state_age_seconds, last_server_outcome: r_last_server_outcome, sim: r_sim,  }
 }
 /// `account.simBindState`
+@derive(Copy)
 pub struct tl.types.account.SimBindState {
     pub bound: bool = false
     pub primary: bool = false
@@ -33749,6 +34084,7 @@ pub fn tl.types.InputFeedPostText.read(mut r: tl.Reader) -> tl.types.InputFeedPo
     tl.types.InputFeedPostText { text: r_text,  }
 }
 /// `feed.hiddenChannel`
+@derive(Copy)
 pub struct tl.types.feed.HiddenChannel {
     pub peer: tl.enums.Peer
     pub hidden_at: i32

@@ -40,7 +40,7 @@ pub linear struct Client {
     pub peers: Peers
     /// The signed-in account, once [[start]] has asked.
     pub me: User = User { id: 0 }
-    priv events: Vec<Event> = []
+    priv events: std.VecDeque<Event> = std.VecDeque.new()
     /// Set when the connection can no longer be used; the next call replaces it.
     priv broken: bool = false
     /// The session file, or empty when the program looks after that itself.
@@ -115,13 +115,14 @@ priv fn new_session(l: Login) -> hemogram.mtproto.Session needs { std.sys.Random
 pub fn Client.connect(move options: Options, move login: Option<Login>) -> Client needs { Network } fails { Error } {
     let dc = if login is .Some(l) { l.dc } else { options.dc }
     let test_ = if login is .Some(l) { l.test_servers } else { options.test_servers }
+    let names_key = std.crypto.SipKey.random() ?? { fail Error.NoRandom }
     let conn = dial(dc, test_)?
     let ready = try {
         let l = if login is .Some(l) { l.clone() } else { new_login(mut conn, dc, test_, options.timeout_s)? }
         (l.clone(), new_session(l)?)
     }
     match move ready {
-        .Ok(r) => Client { conn: move conn, session: r.1.clone(), login: r.0.clone(), options, peers: Peers.restore(r.0.peers) }
+        .Ok(r) => Client { conn: move conn, session: r.1.clone(), login: r.0.clone(), options, peers: Peers.restore(r.0.peers, names_key) }
         .Err(e) => {
             conn.close()
             fail e.clone()

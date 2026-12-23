@@ -8,19 +8,22 @@ pub struct Peers {
     priv hashes: Map<i64, i64>
     priv users: Map<i64, User>
     priv chats: Map<i64, Chat>
-    /// Lowercase username to id.
-    priv names: Map<str, i64>
+    /// Lowercase username to id. Strangers pick these, so the map is keyed against crafted collisions.
+    priv names: std.SecureMap<str, i64>
     /// Whether there are hashes the session file does not have.
     priv dirty: bool = false
 }
 
 const CHANNEL_MARK: i64 = 1_000_000_000_000
 
-pub fn Peers.new() -> Peers { Peers { hashes: Map.new(), users: Map.new(), chats: Map.new(), names: Map.new() } }
+/// `key` should be random; see `std.crypto.SipKey.random`.
+pub fn Peers.new(key: std.crypto.SipKey) -> Peers {
+    Peers { hashes: Map.new(), users: Map.new(), chats: Map.new(), names: std.SecureMap.with_key(key) }
+}
 
 /// Starts from the hashes in a session file.
-fn Peers.restore(known: Vec<(i64, i64)>) -> Peers {
-    let p = Peers.new()
+fn Peers.restore(known: Vec<(i64, i64)>, key: std.crypto.SipKey) -> Peers {
+    let p = Peers.new(key)
     for k in known { p.hashes.insert(k.0, k.1) }
     p
 }

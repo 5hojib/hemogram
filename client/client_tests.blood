@@ -33,24 +33,26 @@ test "numbers inside rpc errors" {
     assert e.describe() == "USER_MIGRATE_4 (code 303)"
 }
 
+priv fn names_key() -> std.crypto.SipKey { std.crypto.SipKey.from_bytes([7; 16]) }
+
 priv fn person(id: i64, name: str) -> tl.enums.User { .User(tl.types.User { id, first_name: .Some(name.clone()), username: .Some("Ana"), access_hash: .Some(99) }) }
 
 test "peers need an access hash" {
-    let p = Peers.new()
+    let p = Peers.new(names_key())
     assert p.input(5) is .None
     p.learn_users([person(5, "Ana")])
     assert p.input(5) is .Some(.User(u)) && u.access_hash == 99
     // Basic groups have none.
     assert p.input(-7) is .Some(.Chat(c)) && c.chat_id == 7
-    assert p.names.lookup("ana") is .Some(5)
-    let again = Peers.restore(p.known())
+    assert p.names.get_cloned("ana") is .Some(5)
+    let again = Peers.restore(p.known(), names_key())
     assert again.input(5) is .Some(.User(u)) && u.access_hash == 99
     assert again.user(5).first_name == "" && again.user(5).id == 5
 }
 
 test "an update becomes a message with its people filled in" {
     let raw = tl.types.Message { id: 3, peer_id: .User(tl.types.PeerUser { user_id: 5 }), date: 1, message: "/start  now " }
-    let p = Peers.new()
+    let p = Peers.new(names_key())
     let events = p.events(.Updates(tl.types.Updates {
         updates: [tl.enums.Update.NewMessage(tl.types.UpdateNewMessage { message: .Message(raw), pts: 1, pts_count: 1 }).to_raw()],
         users: [person(5, "Ana")], chats: [], date: 1, seq: 0,
@@ -63,7 +65,7 @@ test "an update becomes a message with its people filled in" {
 }
 
 test "short group messages keep their author" {
-    let p = Peers.new()
+    let p = Peers.new(names_key())
     let events = p.events(.UpdateShortChatMessage(tl.types.UpdateShortChatMessage {
         id: 9, from_id: 5, chat_id: 7, message: "hi", pts: 1, pts_count: 1, date: 1,
     }))
@@ -73,7 +75,7 @@ test "short group messages keep their author" {
 }
 
 test "commands addressed to a bot by name" {
-    let p = Peers.new()
+    let p = Peers.new(names_key())
     let m = p.message(tl.types.Message { id: 1, peer_id: .Channel(tl.types.PeerChannel { channel_id: 7 }), date: 1, message: "/ban@my_bot @ana" })
     assert m.command() == "ban" && m.args() == "@ana" && m.chat.id == -1000000000007
 }

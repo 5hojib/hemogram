@@ -153,7 +153,9 @@ pub fn Client.next_event(mut c: Client) -> Event from {} needs { Online } fails 
         match got {
             .Ok(u) => {
                 pause = 1
-                if u is .Some(updates) { c.events = c.peers.events(updates) }
+                if u is .Some(updates) {
+                    for e in move c.peers.events(updates) { c.events.push_back(e) }
+                }
             }
             .Err(e) => {
                 if !e.is_temporary() { fail e.clone() }
@@ -162,7 +164,7 @@ pub fn Client.next_event(mut c: Client) -> Event from {} needs { Online } fails 
             }
         }
     }
-    c.events.remove(0) ?? Event.Deleted { chat: 0, ids: [] }
+    c.events.pop_front() ?? Event.Deleted { chat: 0, ids: [] }
 }
 
 /// Waits for the next new message, dropping other events.
@@ -202,7 +204,7 @@ priv fn Client.resolve_id(c: Client, id: i64) -> tl.enums.InputPeer from {} fail
 priv fn Client.resolve_name(mut c: Client, name: str) -> tl.enums.InputPeer from {} needs { Network } fails { Error } {
     if name == "me" || name == "self" { return .Self_ }
     let username = std.text.ascii_lower_str(name.replace("https://t.me/", "").replace("@", ""))
-    if c.peers.names.lookup(username) is .Some(id) { return c.resolve_id(id)? }
+    if c.peers.names.get_cloned(username) is .Some(id) { return c.resolve_id(id)? }
     let .ResolvedPeer(r) = tl.fns.contacts.ResolveUsername { username: username.clone() }.send(mut c)?
     c.peers.learn_users(r.users)
     c.peers.learn_chats(r.chats)

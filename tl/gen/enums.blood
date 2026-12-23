@@ -605,7 +605,7 @@ pub fn tl.enums.InputMedia.read(mut r: tl.Reader) -> tl.enums.InputMedia from {}
 }
 pub fn tl.enums.InputMedia.read_raw(mut r: tl.Reader) -> tl.Raw from {} fails { tl.Bad } {
     let start = r.pos()
-    let _ = tl.enums.InputMedia.read(mut r)?
+    tl.skip(mut r)?
     r.raw_since(start)
 }
 pub fn tl.enums.InputMedia.from_raw(raw: tl.Raw) -> tl.enums.InputMedia from {} fails { tl.Bad } {
@@ -1067,7 +1067,7 @@ pub fn tl.enums.MessageMedia.read(mut r: tl.Reader) -> tl.enums.MessageMedia fro
 }
 pub fn tl.enums.MessageMedia.read_raw(mut r: tl.Reader) -> tl.Raw from {} fails { tl.Bad } {
     let start = r.pos()
-    let _ = tl.enums.MessageMedia.read(mut r)?
+    tl.skip(mut r)?
     r.raw_since(start)
 }
 pub fn tl.enums.MessageMedia.from_raw(raw: tl.Raw) -> tl.enums.MessageMedia from {} fails { tl.Bad } {
@@ -1316,7 +1316,7 @@ pub fn tl.enums.MessageAction.read(mut r: tl.Reader) -> tl.enums.MessageAction f
 }
 pub fn tl.enums.MessageAction.read_raw(mut r: tl.Reader) -> tl.Raw from {} fails { tl.Bad } {
     let start = r.pos()
-    let _ = tl.enums.MessageAction.read(mut r)?
+    tl.skip(mut r)?
     r.raw_since(start)
 }
 pub fn tl.enums.MessageAction.from_raw(raw: tl.Raw) -> tl.enums.MessageAction from {} fails { tl.Bad } {
@@ -2459,6 +2459,20 @@ pub fn tl.enums.Update.read(mut r: tl.Reader) -> tl.enums.Update from {} fails {
         id => fail tl.Bad { at, id }
     }
 }
+pub fn tl.enums.Update.read_raw(mut r: tl.Reader) -> tl.Raw from {} fails { tl.Bad } {
+    let start = r.pos()
+    tl.skip(mut r)?
+    r.raw_since(start)
+}
+pub fn tl.enums.Update.from_raw(raw: tl.Raw) -> tl.enums.Update from {} fails { tl.Bad } {
+    let r = tl.Reader.new(raw.data)
+    tl.enums.Update.read(mut r)?
+}
+pub fn tl.enums.Update.to_raw(x: tl.enums.Update) -> tl.Raw from {} {
+    let out = std.bytes.Bytes.new()
+    x.write(mut out)
+    tl.Raw { data: out.into_vec() }
+}
 /// `updates.State`
 pub enum tl.enums.updates.State {
     State(tl.types.updates.State)
@@ -3370,7 +3384,7 @@ pub fn tl.enums.WebPage.read(mut r: tl.Reader) -> tl.enums.WebPage from {} fails
 }
 pub fn tl.enums.WebPage.read_raw(mut r: tl.Reader) -> tl.Raw from {} fails { tl.Bad } {
     let start = r.pos()
-    let _ = tl.enums.WebPage.read(mut r)?
+    tl.skip(mut r)?
     r.raw_since(start)
 }
 pub fn tl.enums.WebPage.from_raw(raw: tl.Raw) -> tl.enums.WebPage from {} fails { tl.Bad } {
@@ -4930,7 +4944,7 @@ pub fn tl.enums.PageBlock.read(mut r: tl.Reader) -> tl.enums.PageBlock from {} f
 }
 pub fn tl.enums.PageBlock.read_raw(mut r: tl.Reader) -> tl.Raw from {} fails { tl.Bad } {
     let start = r.pos()
-    let _ = tl.enums.PageBlock.read(mut r)?
+    tl.skip(mut r)?
     r.raw_since(start)
 }
 pub fn tl.enums.PageBlock.from_raw(raw: tl.Raw) -> tl.enums.PageBlock from {} fails { tl.Bad } {
@@ -6497,7 +6511,7 @@ pub fn tl.enums.JSONValue.read(mut r: tl.Reader) -> tl.enums.JSONValue from {} f
 }
 pub fn tl.enums.JSONValue.read_raw(mut r: tl.Reader) -> tl.Raw from {} fails { tl.Bad } {
     let start = r.pos()
-    let _ = tl.enums.JSONValue.read(mut r)?
+    tl.skip(mut r)?
     r.raw_since(start)
 }
 pub fn tl.enums.JSONValue.from_raw(raw: tl.Raw) -> tl.enums.JSONValue from {} fails { tl.Bad } {
@@ -9690,7 +9704,7 @@ pub fn tl.enums.StoryItem.read(mut r: tl.Reader) -> tl.enums.StoryItem from {} f
 }
 pub fn tl.enums.StoryItem.read_raw(mut r: tl.Reader) -> tl.Raw from {} fails { tl.Bad } {
     let start = r.pos()
-    let _ = tl.enums.StoryItem.read(mut r)?
+    tl.skip(mut r)?
     r.raw_since(start)
 }
 pub fn tl.enums.StoryItem.from_raw(raw: tl.Raw) -> tl.enums.StoryItem from {} fails { tl.Bad } {
@@ -11544,7 +11558,7 @@ pub fn tl.enums.StarGift.read(mut r: tl.Reader) -> tl.enums.StarGift from {} fai
 }
 pub fn tl.enums.StarGift.read_raw(mut r: tl.Reader) -> tl.Raw from {} fails { tl.Bad } {
     let start = r.pos()
-    let _ = tl.enums.StarGift.read(mut r)?
+    tl.skip(mut r)?
     r.raw_since(start)
 }
 pub fn tl.enums.StarGift.from_raw(raw: tl.Raw) -> tl.enums.StarGift from {} fails { tl.Bad } {

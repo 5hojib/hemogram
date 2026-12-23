@@ -17,7 +17,8 @@ pub struct Bad {
 ///
 /// Telegram's types nest deeply and refer to each other in circles, which Blood 0.0.19 cannot
 /// classify (values stop being droppable about 14 types deep). Fields of the few types that close
-/// those circles are stored this way. It also means nobody pays to decode media they ignore.
+/// those circles are stored this way. It also means nobody pays, in time or in binary size, to decode
+/// what they ignore: [[skip]] finds the end of a value without decoding it.
 @derive(Eq)
 pub struct Raw { pub data: Vec<u8> }
 
@@ -80,7 +81,8 @@ pub fn Reader.bool(mut r: Reader) -> bool fails { Bad } {
     fail Bad { at, id }
 }
 
-pub fn Reader.bytes(mut r: Reader) -> Vec<u8> from {} fails { Bad } {
+/// Moves past a byte string, returning where its contents start and end.
+priv fn Reader.span(mut r: Reader) -> (u64, u64) fails { Bad } {
     let first = r.advance(1)?
     let len = r.src[first].to_u64()
     let head: u64 = 1
@@ -91,8 +93,15 @@ pub fn Reader.bytes(mut r: Reader) -> Vec<u8> from {} fails { Bad } {
         head = 4
     }
     let start = r.advance(len)?
-    let _ = r.advance((4 - (head + len) % 4) % 4)?
-    std.slice.to_vec(r.src[start..start + len])
+    r.pass((4 - (head + len) % 4) % 4)?
+    (start, start + len)
+}
+
+priv fn Reader.skip_bytes(mut r: Reader) fails { Bad } { let _ = r.span()? }
+
+pub fn Reader.bytes(mut r: Reader) -> Vec<u8> from {} fails { Bad } {
+    let (start, end) = r.span()?
+    std.slice.to_vec(r.src[start..end])
 }
 
 /// Text. The server means it to be UTF-8; anything else becomes U+FFFD rather than an error.
@@ -141,11 +150,65 @@ pub fn Reader.bytes_vec(mut r: Reader) -> Vec<Vec<u8>> from {} fails { Bad } {
 /// What was read since `start`, as a [[Raw]].
 pub fn Reader.raw_since(r: Reader, start: u64) -> Raw from {} { Raw { data: std.slice.to_vec(r.src[start..r.at]) } }
 
+/// Moves past `n` bytes.
+priv fn Reader.pass(mut r: Reader, n: u64) fails { Bad } { let _ = r.advance(n)? }
+
 /// Everything not read yet.
 pub fn Reader.rest(mut r: Reader) -> Raw from {} {
     let start = r.at
     r.at = r.src.len()
     r.raw_since(start)
+}
+
+const MAX_NESTING: u64 = 64
+
+/// Moves past one boxed value without decoding it, guided by the tables in `tl/gen/shapes.blood`.
+/// Programs that never look inside a [[Raw]] thus need no code for what may be in there.
+///
+/// Each constructor's fields are bytes ended by 0: 1 to 4 for 4, 8, 16 or 32 bytes of data, 5 for a
+/// string, 6 for a boxed value, 7 for a flags word. 16 is added for a vector of that, and 32 when a
+/// flag decides if it is there; the next byte is then the bit, plus 32 for the second flags word.
+pub fn skip(mut r: Reader) fails { Bad } { skip_nested(mut r, 0)? }
+
+priv fn skip_nested(mut r: Reader, depth: u64) fails { Bad } {
+    let start = r.at
+    let id = r.u32()?
+    let lo: u64 = 0
+    let hi = SHAPE_IDS.len()
+    while lo < hi {
+        let mid = (lo + hi) / 2
+        if SHAPE_IDS[mid] < id { lo = mid + 1 } else { hi = mid }
+    }
+    if depth > MAX_NESTING || lo == SHAPE_IDS.len() || SHAPE_IDS[lo] != id { fail Bad { at: start, id } }
+
+    let at = SHAPE_STARTS[lo].to_u64()
+    let flags: [u32; 2] = [0; 2]
+    let words: u64 = 0
+    while SHAPE_OPS[at] != 0 {
+        let op = SHAPE_OPS[at]
+        at += 1
+        if op & 32 != 0 {
+            let bit = SHAPE_OPS[at].to_u32()
+            at += 1
+            if (flags[(bit / 32).to_u64()] >> (bit % 32)) & 1 == 0 { continue }
+        }
+        if op & 15 == 7 {
+            flags[words] = r.u32()?
+            words += 1
+            continue
+        }
+        let count: u64 = if op & 16 != 0 { r.vec_len()? } else { 1 }
+        for _ in 0..count {
+            match op & 15 {
+                1 => r.pass(4)?
+                2 => r.pass(8)?
+                3 => r.pass(16)?
+                4 => r.pass(32)?
+                5 => r.skip_bytes()?
+                _ => skip_nested(mut r, depth + 1)?
+            }
+        }
+    }
 }
 
 pub fn put_bool(mut out: std.bytes.Bytes, x: bool) { out.push_u32_le(if x { BOOL_TRUE } else { BOOL_FALSE }) }

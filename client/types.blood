@@ -52,8 +52,8 @@ pub enum Event {
     Callback(Callback)
     /// `chat` is 0 when Telegram does not say, which is always so outside channels.
     Deleted { chat: i64, ids: Vec<i32> }
-    /// Anything without a friendly form yet.
-    Other(tl.enums.Update)
+    /// Anything without a friendly form yet: decode it with `tl.enums.Update.from_raw(raw)`.
+    Other(tl.Raw)
 }
 
 pub fn User.full_name(u: User) -> str {

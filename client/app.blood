@@ -26,8 +26,8 @@ pub service Handlers {
     fn on_edited(mut app: Client, m: Message) fails { Error } { }
     fn on_callback(mut app: Client, q: Callback) fails { Error } { }
     fn on_deleted(mut app: Client, chat: i64, ids: Vec<i32>) fails { Error } { }
-    /// Everything else.
-    fn on_update(mut app: Client, u: tl.enums.Update) fails { Error } { }
+    /// Everything else: decode it with `tl.enums.Update.from_raw(raw)`.
+    fn on_update(mut app: Client, raw: tl.Raw) fails { Error } { }
 }
 
 /// Connects and signs in, keeping the session in `<name>.session`.

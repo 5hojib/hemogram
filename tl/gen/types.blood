@@ -806,6 +806,7 @@ pub fn tl.types.InputMediaUploadedPhoto.read(mut r: tl.Reader) -> tl.types.Input
     let r_video: Option<tl.enums.InputDocument> = if r_flags & (1 << 3) != 0 { .Some(tl.enums.InputDocument.read(mut r)?) } else { .None }
     tl.types.InputMediaUploadedPhoto { spoiler: r_spoiler, live_photo: r_live_photo, file: r_file, stickers: r_stickers, ttl_seconds: r_ttl_seconds, video: r_video,  }
 }
+pub fn tl.types.InputMediaUploadedPhoto.id() -> u32 { 0x7D8375DA }
 /// `inputMediaPhoto`
 pub struct tl.types.InputMediaPhoto {
     pub spoiler: bool = false
@@ -835,6 +836,7 @@ pub fn tl.types.InputMediaPhoto.read(mut r: tl.Reader) -> tl.types.InputMediaPho
     let r_video: Option<tl.enums.InputDocument> = if r_flags & (1 << 2) != 0 { .Some(tl.enums.InputDocument.read(mut r)?) } else { .None }
     tl.types.InputMediaPhoto { spoiler: r_spoiler, live_photo: r_live_photo, id: r_id, ttl_seconds: r_ttl_seconds, video: r_video,  }
 }
+pub fn tl.types.InputMediaPhoto.id() -> u32 { 0xE3AF4434 }
 /// `inputMediaGeoPoint`
 pub struct tl.types.InputMediaGeoPoint {
     pub geo_point: tl.enums.InputGeoPoint
@@ -847,6 +849,7 @@ pub fn tl.types.InputMediaGeoPoint.read(mut r: tl.Reader) -> tl.types.InputMedia
     let r_geo_point = tl.enums.InputGeoPoint.read(mut r)?
     tl.types.InputMediaGeoPoint { geo_point: r_geo_point,  }
 }
+pub fn tl.types.InputMediaGeoPoint.id() -> u32 { 0xF9C44144 }
 /// `inputMediaContact`
 pub struct tl.types.InputMediaContact {
     pub phone_number: str
@@ -868,6 +871,7 @@ pub fn tl.types.InputMediaContact.read(mut r: tl.Reader) -> tl.types.InputMediaC
     let r_vcard = r.str()?
     tl.types.InputMediaContact { phone_number: r_phone_number, first_name: r_first_name, last_name: r_last_name, vcard: r_vcard,  }
 }
+pub fn tl.types.InputMediaContact.id() -> u32 { 0xF8AB7DFB }
 /// `inputMediaUploadedDocument`
 pub struct tl.types.InputMediaUploadedDocument {
     pub nosound_video: bool = false
@@ -918,6 +922,7 @@ pub fn tl.types.InputMediaUploadedDocument.read(mut r: tl.Reader) -> tl.types.In
     let r_ttl_seconds: Option<i32> = if r_flags & (1 << 1) != 0 { .Some(r.i32()?) } else { .None }
     tl.types.InputMediaUploadedDocument { nosound_video: r_nosound_video, force_file: r_force_file, spoiler: r_spoiler, file: r_file, thumb: r_thumb, mime_type: r_mime_type, attributes: r_attributes, stickers: r_stickers, video_cover: r_video_cover, video_timestamp: r_video_timestamp, ttl_seconds: r_ttl_seconds,  }
 }
+pub fn tl.types.InputMediaUploadedDocument.id() -> u32 { 0x037C9330 }
 /// `inputMediaDocument`
 pub struct tl.types.InputMediaDocument {
     pub spoiler: bool = false
@@ -952,6 +957,7 @@ pub fn tl.types.InputMediaDocument.read(mut r: tl.Reader) -> tl.types.InputMedia
     let r_query: Option<str> = if r_flags & (1 << 1) != 0 { .Some(r.str()?) } else { .None }
     tl.types.InputMediaDocument { spoiler: r_spoiler, id: r_id, video_cover: r_video_cover, video_timestamp: r_video_timestamp, ttl_seconds: r_ttl_seconds, query: r_query,  }
 }
+pub fn tl.types.InputMediaDocument.id() -> u32 { 0xA8763AB5 }
 /// `inputMediaVenue`
 pub struct tl.types.InputMediaVenue {
     pub geo_point: tl.enums.InputGeoPoint
@@ -979,6 +985,7 @@ pub fn tl.types.InputMediaVenue.read(mut r: tl.Reader) -> tl.types.InputMediaVen
     let r_venue_type = r.str()?
     tl.types.InputMediaVenue { geo_point: r_geo_point, title: r_title, address: r_address, provider: r_provider, venue_id: r_venue_id, venue_type: r_venue_type,  }
 }
+pub fn tl.types.InputMediaVenue.id() -> u32 { 0xC13D1C11 }
 /// `inputMediaPhotoExternal`
 pub struct tl.types.InputMediaPhotoExternal {
     pub spoiler: bool = false
@@ -1001,6 +1008,7 @@ pub fn tl.types.InputMediaPhotoExternal.read(mut r: tl.Reader) -> tl.types.Input
     let r_ttl_seconds: Option<i32> = if r_flags & (1 << 0) != 0 { .Some(r.i32()?) } else { .None }
     tl.types.InputMediaPhotoExternal { spoiler: r_spoiler, url: r_url, ttl_seconds: r_ttl_seconds,  }
 }
+pub fn tl.types.InputMediaPhotoExternal.id() -> u32 { 0xE5BBFE1A }
 /// `inputMediaDocumentExternal`
 pub struct tl.types.InputMediaDocumentExternal {
     pub spoiler: bool = false
@@ -1031,6 +1039,7 @@ pub fn tl.types.InputMediaDocumentExternal.read(mut r: tl.Reader) -> tl.types.In
     let r_video_timestamp: Option<i32> = if r_flags & (1 << 3) != 0 { .Some(r.i32()?) } else { .None }
     tl.types.InputMediaDocumentExternal { spoiler: r_spoiler, url: r_url, ttl_seconds: r_ttl_seconds, video_cover: r_video_cover, video_timestamp: r_video_timestamp,  }
 }
+pub fn tl.types.InputMediaDocumentExternal.id() -> u32 { 0x779600F9 }
 /// `inputMediaGame`
 pub struct tl.types.InputMediaGame {
     pub id: tl.enums.InputGame
@@ -1043,6 +1052,7 @@ pub fn tl.types.InputMediaGame.read(mut r: tl.Reader) -> tl.types.InputMediaGame
     let r_id = tl.enums.InputGame.read(mut r)?
     tl.types.InputMediaGame { id: r_id,  }
 }
+pub fn tl.types.InputMediaGame.id() -> u32 { 0xD33F43F3 }
 /// `inputMediaInvoice`
 pub struct tl.types.InputMediaInvoice {
     pub title: str
@@ -1087,6 +1097,7 @@ pub fn tl.types.InputMediaInvoice.read(mut r: tl.Reader) -> tl.types.InputMediaI
     let r_extended_media: Option<tl.Raw> = if r_flags & (1 << 2) != 0 { .Some(tl.enums.InputMedia.read_raw(mut r)?) } else { .None }
     tl.types.InputMediaInvoice { title: r_title, description: r_description, photo: r_photo, invoice: r_invoice, payload: r_payload, provider: r_provider, provider_data: r_provider_data, start_param: r_start_param, extended_media: r_extended_media,  }
 }
+pub fn tl.types.InputMediaInvoice.id() -> u32 { 0x405FEF0D }
 /// `inputMediaGeoLive`
 pub struct tl.types.InputMediaGeoLive {
     pub stopped: bool = false
@@ -1117,6 +1128,7 @@ pub fn tl.types.InputMediaGeoLive.read(mut r: tl.Reader) -> tl.types.InputMediaG
     let r_proximity_notification_radius: Option<i32> = if r_flags & (1 << 3) != 0 { .Some(r.i32()?) } else { .None }
     tl.types.InputMediaGeoLive { stopped: r_stopped, geo_point: r_geo_point, heading: r_heading, period: r_period, proximity_notification_radius: r_proximity_notification_radius,  }
 }
+pub fn tl.types.InputMediaGeoLive.id() -> u32 { 0x971FA843 }
 /// `inputMediaPoll`
 pub struct tl.types.InputMediaPoll {
     pub poll: tl.enums.Poll
@@ -1154,6 +1166,7 @@ pub fn tl.types.InputMediaPoll.read(mut r: tl.Reader) -> tl.types.InputMediaPoll
     let r_solution_media: Option<tl.Raw> = if r_flags & (1 << 2) != 0 { .Some(tl.enums.InputMedia.read_raw(mut r)?) } else { .None }
     tl.types.InputMediaPoll { poll: r_poll, correct_answers: r_correct_answers, attached_media: r_attached_media, solution: r_solution, solution_entities: r_solution_entities, solution_media: r_solution_media,  }
 }
+pub fn tl.types.InputMediaPoll.id() -> u32 { 0x883A4108 }
 /// `inputMediaDice`
 pub struct tl.types.InputMediaDice {
     pub emoticon: str
@@ -1166,6 +1179,7 @@ pub fn tl.types.InputMediaDice.read(mut r: tl.Reader) -> tl.types.InputMediaDice
     let r_emoticon = r.str()?
     tl.types.InputMediaDice { emoticon: r_emoticon,  }
 }
+pub fn tl.types.InputMediaDice.id() -> u32 { 0xE66FBF7B }
 /// `inputMediaStory`
 pub struct tl.types.InputMediaStory {
     pub peer: tl.enums.InputPeer
@@ -1181,6 +1195,7 @@ pub fn tl.types.InputMediaStory.read(mut r: tl.Reader) -> tl.types.InputMediaSto
     let r_id = r.i32()?
     tl.types.InputMediaStory { peer: r_peer, id: r_id,  }
 }
+pub fn tl.types.InputMediaStory.id() -> u32 { 0x89FDD778 }
 /// `inputMediaWebPage`
 pub struct tl.types.InputMediaWebPage {
     pub force_large_media: bool = false
@@ -1205,6 +1220,7 @@ pub fn tl.types.InputMediaWebPage.read(mut r: tl.Reader) -> tl.types.InputMediaW
     let r_url = r.str()?
     tl.types.InputMediaWebPage { force_large_media: r_force_large_media, force_small_media: r_force_small_media, optional: r_optional, url: r_url,  }
 }
+pub fn tl.types.InputMediaWebPage.id() -> u32 { 0xC21B8849 }
 /// `inputMediaPaidMedia`
 pub struct tl.types.InputMediaPaidMedia {
     pub stars_amount: i64
@@ -1228,6 +1244,7 @@ pub fn tl.types.InputMediaPaidMedia.read(mut r: tl.Reader) -> tl.types.InputMedi
     let r_payload: Option<str> = if r_flags & (1 << 0) != 0 { .Some(r.str()?) } else { .None }
     tl.types.InputMediaPaidMedia { stars_amount: r_stars_amount, extended_media: r_extended_media, payload: r_payload,  }
 }
+pub fn tl.types.InputMediaPaidMedia.id() -> u32 { 0xC4103386 }
 /// `inputMediaTodo`
 pub struct tl.types.InputMediaTodo {
     pub todo: tl.enums.TodoList
@@ -1240,6 +1257,7 @@ pub fn tl.types.InputMediaTodo.read(mut r: tl.Reader) -> tl.types.InputMediaTodo
     let r_todo = tl.enums.TodoList.read(mut r)?
     tl.types.InputMediaTodo { todo: r_todo,  }
 }
+pub fn tl.types.InputMediaTodo.id() -> u32 { 0x9FC55FDE }
 /// `inputMediaStakeDice`
 pub struct tl.types.InputMediaStakeDice {
     pub game_hash: str
@@ -1258,6 +1276,7 @@ pub fn tl.types.InputMediaStakeDice.read(mut r: tl.Reader) -> tl.types.InputMedi
     let r_client_seed = r.bytes()?
     tl.types.InputMediaStakeDice { game_hash: r_game_hash, ton_amount: r_ton_amount, client_seed: r_client_seed,  }
 }
+pub fn tl.types.InputMediaStakeDice.id() -> u32 { 0xF3A9244A }
 /// `inputMediaWidget`
 pub struct tl.types.InputMediaWidget {
     pub allow_queries: bool = false
@@ -1293,6 +1312,7 @@ pub fn tl.types.InputMediaWidget.read(mut r: tl.Reader) -> tl.types.InputMediaWi
     let r_chat_data: Option<str> = if r_flags & (1 << 3) != 0 { .Some(r.str()?) } else { .None }
     tl.types.InputMediaWidget { allow_queries: r_allow_queries, shared_widget: r_shared_widget, width: r_width, height: r_height, html: r_html, public_data: r_public_data, chat_data: r_chat_data,  }
 }
+pub fn tl.types.InputMediaWidget.id() -> u32 { 0x44F6C04E }
 /// `inputMediaWidgetId`
 pub struct tl.types.InputMediaWidgetId {
     pub widget_id: i64
@@ -1312,6 +1332,7 @@ pub fn tl.types.InputMediaWidgetId.read(mut r: tl.Reader) -> tl.types.InputMedia
     let r_chat_data: Option<str> = if r_flags & (1 << 0) != 0 { .Some(r.str()?) } else { .None }
     tl.types.InputMediaWidgetId { widget_id: r_widget_id, chat_data: r_chat_data,  }
 }
+pub fn tl.types.InputMediaWidgetId.id() -> u32 { 0x7C855CB5 }
 /// `inputChatUploadedPhoto`
 pub struct tl.types.InputChatUploadedPhoto {
     pub file: Option<tl.enums.InputFile> = .None
@@ -3127,6 +3148,7 @@ pub fn tl.types.MessageMediaPhoto.read(mut r: tl.Reader) -> tl.types.MessageMedi
     let r_video: Option<tl.enums.Document> = if r_flags & (1 << 4) != 0 { .Some(tl.enums.Document.read(mut r)?) } else { .None }
     tl.types.MessageMediaPhoto { spoiler: r_spoiler, live_photo: r_live_photo, photo: r_photo, ttl_seconds: r_ttl_seconds, video: r_video,  }
 }
+pub fn tl.types.MessageMediaPhoto.id() -> u32 { 0xE216EB63 }
 /// `messageMediaGeo`
 pub struct tl.types.MessageMediaGeo {
     pub geo: tl.enums.GeoPoint
@@ -3139,6 +3161,7 @@ pub fn tl.types.MessageMediaGeo.read(mut r: tl.Reader) -> tl.types.MessageMediaG
     let r_geo = tl.enums.GeoPoint.read(mut r)?
     tl.types.MessageMediaGeo { geo: r_geo,  }
 }
+pub fn tl.types.MessageMediaGeo.id() -> u32 { 0x56E0D474 }
 /// `messageMediaContact`
 pub struct tl.types.MessageMediaContact {
     pub phone_number: str
@@ -3163,6 +3186,7 @@ pub fn tl.types.MessageMediaContact.read(mut r: tl.Reader) -> tl.types.MessageMe
     let r_user_id = r.i64()?
     tl.types.MessageMediaContact { phone_number: r_phone_number, first_name: r_first_name, last_name: r_last_name, vcard: r_vcard, user_id: r_user_id,  }
 }
+pub fn tl.types.MessageMediaContact.id() -> u32 { 0x70322949 }
 /// `messageMediaDocument`
 pub struct tl.types.MessageMediaDocument {
     pub nopremium: bool = false
@@ -3210,6 +3234,7 @@ pub fn tl.types.MessageMediaDocument.read(mut r: tl.Reader) -> tl.types.MessageM
     let r_ttl_seconds: Option<i32> = if r_flags & (1 << 2) != 0 { .Some(r.i32()?) } else { .None }
     tl.types.MessageMediaDocument { nopremium: r_nopremium, spoiler: r_spoiler, video: r_video, round: r_round, voice: r_voice, document: r_document, alt_documents: r_alt_documents, video_cover: r_video_cover, video_timestamp: r_video_timestamp, ttl_seconds: r_ttl_seconds,  }
 }
+pub fn tl.types.MessageMediaDocument.id() -> u32 { 0x52D8CCD9 }
 /// `messageMediaWebPage`
 pub struct tl.types.MessageMediaWebPage {
     pub force_large_media: bool = false
@@ -3238,6 +3263,7 @@ pub fn tl.types.MessageMediaWebPage.read(mut r: tl.Reader) -> tl.types.MessageMe
     let r_webpage = tl.enums.WebPage.read_raw(mut r)?
     tl.types.MessageMediaWebPage { force_large_media: r_force_large_media, force_small_media: r_force_small_media, manual: r_manual, safe: r_safe, webpage: r_webpage,  }
 }
+pub fn tl.types.MessageMediaWebPage.id() -> u32 { 0xDDF10C3B }
 /// `messageMediaVenue`
 pub struct tl.types.MessageMediaVenue {
     pub geo: tl.enums.GeoPoint
@@ -3265,6 +3291,7 @@ pub fn tl.types.MessageMediaVenue.read(mut r: tl.Reader) -> tl.types.MessageMedi
     let r_venue_type = r.str()?
     tl.types.MessageMediaVenue { geo: r_geo, title: r_title, address: r_address, provider: r_provider, venue_id: r_venue_id, venue_type: r_venue_type,  }
 }
+pub fn tl.types.MessageMediaVenue.id() -> u32 { 0x2EC0533F }
 /// `messageMediaGame`
 pub struct tl.types.MessageMediaGame {
     pub game: tl.enums.Game
@@ -3277,6 +3304,7 @@ pub fn tl.types.MessageMediaGame.read(mut r: tl.Reader) -> tl.types.MessageMedia
     let r_game = tl.enums.Game.read(mut r)?
     tl.types.MessageMediaGame { game: r_game,  }
 }
+pub fn tl.types.MessageMediaGame.id() -> u32 { 0xFDB19008 }
 /// `messageMediaInvoice`
 pub struct tl.types.MessageMediaInvoice {
     pub shipping_address_requested: bool = false
@@ -3322,6 +3350,7 @@ pub fn tl.types.MessageMediaInvoice.read(mut r: tl.Reader) -> tl.types.MessageMe
     let r_extended_media: Option<tl.enums.MessageExtendedMedia> = if r_flags & (1 << 4) != 0 { .Some(tl.enums.MessageExtendedMedia.read(mut r)?) } else { .None }
     tl.types.MessageMediaInvoice { shipping_address_requested: r_shipping_address_requested, test_: r_test_, title: r_title, description: r_description, photo: r_photo, receipt_msg_id: r_receipt_msg_id, currency: r_currency, total_amount: r_total_amount, start_param: r_start_param, extended_media: r_extended_media,  }
 }
+pub fn tl.types.MessageMediaInvoice.id() -> u32 { 0xF6A548D3 }
 /// `messageMediaGeoLive`
 pub struct tl.types.MessageMediaGeoLive {
     pub geo: tl.enums.GeoPoint
@@ -3348,6 +3377,7 @@ pub fn tl.types.MessageMediaGeoLive.read(mut r: tl.Reader) -> tl.types.MessageMe
     let r_proximity_notification_radius: Option<i32> = if r_flags & (1 << 1) != 0 { .Some(r.i32()?) } else { .None }
     tl.types.MessageMediaGeoLive { geo: r_geo, heading: r_heading, period: r_period, proximity_notification_radius: r_proximity_notification_radius,  }
 }
+pub fn tl.types.MessageMediaGeoLive.id() -> u32 { 0xB940C666 }
 /// `messageMediaPoll`
 pub struct tl.types.MessageMediaPoll {
     pub poll: tl.enums.Poll
@@ -3371,6 +3401,7 @@ pub fn tl.types.MessageMediaPoll.read(mut r: tl.Reader) -> tl.types.MessageMedia
     let r_attached_media: Option<tl.Raw> = if r_flags & (1 << 0) != 0 { .Some(tl.enums.MessageMedia.read_raw(mut r)?) } else { .None }
     tl.types.MessageMediaPoll { poll: r_poll, results: r_results, attached_media: r_attached_media,  }
 }
+pub fn tl.types.MessageMediaPoll.id() -> u32 { 0x773F4E66 }
 /// `messageMediaDice`
 pub struct tl.types.MessageMediaDice {
     pub value: i32
@@ -3393,6 +3424,7 @@ pub fn tl.types.MessageMediaDice.read(mut r: tl.Reader) -> tl.types.MessageMedia
     let r_game_outcome: Option<tl.enums.messages.EmojiGameOutcome> = if r_flags & (1 << 0) != 0 { .Some(tl.enums.messages.EmojiGameOutcome.read(mut r)?) } else { .None }
     tl.types.MessageMediaDice { value: r_value, emoticon: r_emoticon, game_outcome: r_game_outcome,  }
 }
+pub fn tl.types.MessageMediaDice.id() -> u32 { 0x08CBEC07 }
 /// `messageMediaStory`
 pub struct tl.types.MessageMediaStory {
     pub via_mention: bool = false
@@ -3419,6 +3451,7 @@ pub fn tl.types.MessageMediaStory.read(mut r: tl.Reader) -> tl.types.MessageMedi
     let r_story: Option<tl.Raw> = if r_flags & (1 << 0) != 0 { .Some(tl.enums.StoryItem.read_raw(mut r)?) } else { .None }
     tl.types.MessageMediaStory { via_mention: r_via_mention, peer: r_peer, id: r_id, story: r_story,  }
 }
+pub fn tl.types.MessageMediaStory.id() -> u32 { 0x68CB6283 }
 /// `messageMediaGiveaway`
 pub struct tl.types.MessageMediaGiveaway {
     pub only_new_subscribers: bool = false
@@ -3462,6 +3495,7 @@ pub fn tl.types.MessageMediaGiveaway.read(mut r: tl.Reader) -> tl.types.MessageM
     let r_until_date = r.i32()?
     tl.types.MessageMediaGiveaway { only_new_subscribers: r_only_new_subscribers, winners_are_visible: r_winners_are_visible, channels: r_channels, countries_iso2: r_countries_iso2, prize_description: r_prize_description, quantity: r_quantity, months: r_months, stars: r_stars, until_date: r_until_date,  }
 }
+pub fn tl.types.MessageMediaGiveaway.id() -> u32 { 0xAA073BEB }
 /// `messageMediaGiveawayResults`
 pub struct tl.types.MessageMediaGiveawayResults {
     pub only_new_subscribers: bool = false
@@ -3514,6 +3548,7 @@ pub fn tl.types.MessageMediaGiveawayResults.read(mut r: tl.Reader) -> tl.types.M
     let r_until_date = r.i32()?
     tl.types.MessageMediaGiveawayResults { only_new_subscribers: r_only_new_subscribers, refunded: r_refunded, channel_id: r_channel_id, additional_peers_count: r_additional_peers_count, launch_msg_id: r_launch_msg_id, winners_count: r_winners_count, unclaimed_count: r_unclaimed_count, winners: r_winners, months: r_months, stars: r_stars, prize_description: r_prize_description, until_date: r_until_date,  }
 }
+pub fn tl.types.MessageMediaGiveawayResults.id() -> u32 { 0xCEAA3EA1 }
 /// `messageMediaPaidMedia`
 pub struct tl.types.MessageMediaPaidMedia {
     pub stars_amount: i64
@@ -3529,6 +3564,7 @@ pub fn tl.types.MessageMediaPaidMedia.read(mut r: tl.Reader) -> tl.types.Message
     let r_extended_media = { let v: Vec<tl.enums.MessageExtendedMedia> = []; for _ in 0..r.vec_len()? { v.push(tl.enums.MessageExtendedMedia.read(mut r)?) }; v }
     tl.types.MessageMediaPaidMedia { stars_amount: r_stars_amount, extended_media: r_extended_media,  }
 }
+pub fn tl.types.MessageMediaPaidMedia.id() -> u32 { 0xA8852491 }
 /// `messageMediaToDo`
 pub struct tl.types.MessageMediaToDo {
     pub todo: tl.enums.TodoList
@@ -3548,6 +3584,7 @@ pub fn tl.types.MessageMediaToDo.read(mut r: tl.Reader) -> tl.types.MessageMedia
     let r_completions: Option<Vec<tl.enums.TodoCompletion>> = if r_flags & (1 << 0) != 0 { .Some({ let v: Vec<tl.enums.TodoCompletion> = []; for _ in 0..r.vec_len()? { v.push(tl.enums.TodoCompletion.read(mut r)?) }; v }) } else { .None }
     tl.types.MessageMediaToDo { todo: r_todo, completions: r_completions,  }
 }
+pub fn tl.types.MessageMediaToDo.id() -> u32 { 0x8A53B014 }
 /// `messageMediaVideoStream`
 pub struct tl.types.MessageMediaVideoStream {
     pub rtmp_stream: bool = false
@@ -3566,6 +3603,7 @@ pub fn tl.types.MessageMediaVideoStream.read(mut r: tl.Reader) -> tl.types.Messa
     let r_call = tl.enums.InputGroupCall.read(mut r)?
     tl.types.MessageMediaVideoStream { rtmp_stream: r_rtmp_stream, call: r_call,  }
 }
+pub fn tl.types.MessageMediaVideoStream.id() -> u32 { 0xCA5CAB89 }
 /// `messageMediaWidget`
 pub struct tl.types.MessageMediaWidget {
     pub is_copy: bool = false
@@ -3612,6 +3650,7 @@ pub fn tl.types.MessageMediaWidget.read(mut r: tl.Reader) -> tl.types.MessageMed
     let r_widget_id: Option<i64> = if r_flags & (1 << 5) != 0 { .Some(r.i64()?) } else { .None }
     tl.types.MessageMediaWidget { is_copy: r_is_copy, can_query: r_can_query, background_query: r_background_query, width: r_width, height: r_height, payload: r_payload, public_data: r_public_data, public_data_hash: r_public_data_hash, chat_data: r_chat_data, widget_id: r_widget_id,  }
 }
+pub fn tl.types.MessageMediaWidget.id() -> u32 { 0x2238F214 }
 /// `messageActionChatCreate`
 pub struct tl.types.MessageActionChatCreate {
     pub title: str
@@ -3627,6 +3666,7 @@ pub fn tl.types.MessageActionChatCreate.read(mut r: tl.Reader) -> tl.types.Messa
     let r_users = r.i64_vec()?
     tl.types.MessageActionChatCreate { title: r_title, users: r_users,  }
 }
+pub fn tl.types.MessageActionChatCreate.id() -> u32 { 0xBD47CBAD }
 /// `messageActionChatEditTitle`
 pub struct tl.types.MessageActionChatEditTitle {
     pub title: str
@@ -3639,6 +3679,7 @@ pub fn tl.types.MessageActionChatEditTitle.read(mut r: tl.Reader) -> tl.types.Me
     let r_title = r.str()?
     tl.types.MessageActionChatEditTitle { title: r_title,  }
 }
+pub fn tl.types.MessageActionChatEditTitle.id() -> u32 { 0xB5A1CE5A }
 /// `messageActionChatEditPhoto`
 pub struct tl.types.MessageActionChatEditPhoto {
     pub photo: tl.enums.Photo
@@ -3651,6 +3692,7 @@ pub fn tl.types.MessageActionChatEditPhoto.read(mut r: tl.Reader) -> tl.types.Me
     let r_photo = tl.enums.Photo.read(mut r)?
     tl.types.MessageActionChatEditPhoto { photo: r_photo,  }
 }
+pub fn tl.types.MessageActionChatEditPhoto.id() -> u32 { 0x7FCB13A8 }
 /// `messageActionChatAddUser`
 pub struct tl.types.MessageActionChatAddUser {
     pub users: Vec<i64>
@@ -3663,6 +3705,7 @@ pub fn tl.types.MessageActionChatAddUser.read(mut r: tl.Reader) -> tl.types.Mess
     let r_users = r.i64_vec()?
     tl.types.MessageActionChatAddUser { users: r_users,  }
 }
+pub fn tl.types.MessageActionChatAddUser.id() -> u32 { 0x15CEFD00 }
 /// `messageActionChatDeleteUser`
 pub struct tl.types.MessageActionChatDeleteUser {
     pub user_id: i64
@@ -3675,6 +3718,7 @@ pub fn tl.types.MessageActionChatDeleteUser.read(mut r: tl.Reader) -> tl.types.M
     let r_user_id = r.i64()?
     tl.types.MessageActionChatDeleteUser { user_id: r_user_id,  }
 }
+pub fn tl.types.MessageActionChatDeleteUser.id() -> u32 { 0xA43F30CC }
 /// `messageActionChatJoinedByLink`
 pub struct tl.types.MessageActionChatJoinedByLink {
     pub inviter_id: i64
@@ -3687,6 +3731,7 @@ pub fn tl.types.MessageActionChatJoinedByLink.read(mut r: tl.Reader) -> tl.types
     let r_inviter_id = r.i64()?
     tl.types.MessageActionChatJoinedByLink { inviter_id: r_inviter_id,  }
 }
+pub fn tl.types.MessageActionChatJoinedByLink.id() -> u32 { 0x031224C3 }
 /// `messageActionChannelCreate`
 pub struct tl.types.MessageActionChannelCreate {
     pub title: str
@@ -3699,6 +3744,7 @@ pub fn tl.types.MessageActionChannelCreate.read(mut r: tl.Reader) -> tl.types.Me
     let r_title = r.str()?
     tl.types.MessageActionChannelCreate { title: r_title,  }
 }
+pub fn tl.types.MessageActionChannelCreate.id() -> u32 { 0x95D2AC92 }
 /// `messageActionChatMigrateTo`
 pub struct tl.types.MessageActionChatMigrateTo {
     pub channel_id: i64
@@ -3711,6 +3757,7 @@ pub fn tl.types.MessageActionChatMigrateTo.read(mut r: tl.Reader) -> tl.types.Me
     let r_channel_id = r.i64()?
     tl.types.MessageActionChatMigrateTo { channel_id: r_channel_id,  }
 }
+pub fn tl.types.MessageActionChatMigrateTo.id() -> u32 { 0xE1037F92 }
 /// `messageActionChannelMigrateFrom`
 pub struct tl.types.MessageActionChannelMigrateFrom {
     pub title: str
@@ -3726,6 +3773,7 @@ pub fn tl.types.MessageActionChannelMigrateFrom.read(mut r: tl.Reader) -> tl.typ
     let r_chat_id = r.i64()?
     tl.types.MessageActionChannelMigrateFrom { title: r_title, chat_id: r_chat_id,  }
 }
+pub fn tl.types.MessageActionChannelMigrateFrom.id() -> u32 { 0xEA3948E9 }
 /// `messageActionGameScore`
 pub struct tl.types.MessageActionGameScore {
     pub game_id: i64
@@ -3741,6 +3789,7 @@ pub fn tl.types.MessageActionGameScore.read(mut r: tl.Reader) -> tl.types.Messag
     let r_score = r.i32()?
     tl.types.MessageActionGameScore { game_id: r_game_id, score: r_score,  }
 }
+pub fn tl.types.MessageActionGameScore.id() -> u32 { 0x92A72876 }
 /// `messageActionPaymentSentMe`
 pub struct tl.types.MessageActionPaymentSentMe {
     pub recurring_init: bool = false
@@ -3783,6 +3832,7 @@ pub fn tl.types.MessageActionPaymentSentMe.read(mut r: tl.Reader) -> tl.types.Me
     let r_subscription_until_date: Option<i32> = if r_flags & (1 << 4) != 0 { .Some(r.i32()?) } else { .None }
     tl.types.MessageActionPaymentSentMe { recurring_init: r_recurring_init, recurring_used: r_recurring_used, currency: r_currency, total_amount: r_total_amount, payload: r_payload, info: r_info, shipping_option_id: r_shipping_option_id, charge: r_charge, subscription_until_date: r_subscription_until_date,  }
 }
+pub fn tl.types.MessageActionPaymentSentMe.id() -> u32 { 0xFFA00CCC }
 /// `messageActionPaymentSent`
 pub struct tl.types.MessageActionPaymentSent {
     pub recurring_init: bool = false
@@ -3815,6 +3865,7 @@ pub fn tl.types.MessageActionPaymentSent.read(mut r: tl.Reader) -> tl.types.Mess
     let r_subscription_until_date: Option<i32> = if r_flags & (1 << 4) != 0 { .Some(r.i32()?) } else { .None }
     tl.types.MessageActionPaymentSent { recurring_init: r_recurring_init, recurring_used: r_recurring_used, currency: r_currency, total_amount: r_total_amount, invoice_slug: r_invoice_slug, subscription_until_date: r_subscription_until_date,  }
 }
+pub fn tl.types.MessageActionPaymentSent.id() -> u32 { 0xC624B16E }
 /// `messageActionPhoneCall`
 pub struct tl.types.MessageActionPhoneCall {
     pub video: bool = false
@@ -3841,6 +3892,7 @@ pub fn tl.types.MessageActionPhoneCall.read(mut r: tl.Reader) -> tl.types.Messag
     let r_duration: Option<i32> = if r_flags & (1 << 1) != 0 { .Some(r.i32()?) } else { .None }
     tl.types.MessageActionPhoneCall { video: r_video, call_id: r_call_id, reason: r_reason, duration: r_duration,  }
 }
+pub fn tl.types.MessageActionPhoneCall.id() -> u32 { 0x80E11A7F }
 /// `messageActionCustomAction`
 pub struct tl.types.MessageActionCustomAction {
     pub message: str
@@ -3853,6 +3905,7 @@ pub fn tl.types.MessageActionCustomAction.read(mut r: tl.Reader) -> tl.types.Mes
     let r_message = r.str()?
     tl.types.MessageActionCustomAction { message: r_message,  }
 }
+pub fn tl.types.MessageActionCustomAction.id() -> u32 { 0xFAE69F56 }
 /// `messageActionBotAllowed`
 pub struct tl.types.MessageActionBotAllowed {
     pub attach_menu: bool = false
@@ -3879,6 +3932,7 @@ pub fn tl.types.MessageActionBotAllowed.read(mut r: tl.Reader) -> tl.types.Messa
     let r_app: Option<tl.enums.BotApp> = if r_flags & (1 << 2) != 0 { .Some(tl.enums.BotApp.read(mut r)?) } else { .None }
     tl.types.MessageActionBotAllowed { attach_menu: r_attach_menu, from_request: r_from_request, domain: r_domain, app: r_app,  }
 }
+pub fn tl.types.MessageActionBotAllowed.id() -> u32 { 0xC516D679 }
 /// `messageActionSecureValuesSentMe`
 pub struct tl.types.MessageActionSecureValuesSentMe {
     pub values: Vec<tl.enums.SecureValue>
@@ -3894,6 +3948,7 @@ pub fn tl.types.MessageActionSecureValuesSentMe.read(mut r: tl.Reader) -> tl.typ
     let r_credentials = tl.enums.SecureCredentialsEncrypted.read(mut r)?
     tl.types.MessageActionSecureValuesSentMe { values: r_values, credentials: r_credentials,  }
 }
+pub fn tl.types.MessageActionSecureValuesSentMe.id() -> u32 { 0x1B287353 }
 /// `messageActionSecureValuesSent`
 pub struct tl.types.MessageActionSecureValuesSent {
     pub types: Vec<tl.enums.SecureValueType>
@@ -3906,6 +3961,7 @@ pub fn tl.types.MessageActionSecureValuesSent.read(mut r: tl.Reader) -> tl.types
     let r_types = { let v: Vec<tl.enums.SecureValueType> = []; for _ in 0..r.vec_len()? { v.push(tl.enums.SecureValueType.read(mut r)?) }; v }
     tl.types.MessageActionSecureValuesSent { types: r_types,  }
 }
+pub fn tl.types.MessageActionSecureValuesSent.id() -> u32 { 0xD95C6154 }
 /// `messageActionGeoProximityReached`
 pub struct tl.types.MessageActionGeoProximityReached {
     pub from_id: tl.enums.Peer
@@ -3924,6 +3980,7 @@ pub fn tl.types.MessageActionGeoProximityReached.read(mut r: tl.Reader) -> tl.ty
     let r_distance = r.i32()?
     tl.types.MessageActionGeoProximityReached { from_id: r_from_id, to_id: r_to_id, distance: r_distance,  }
 }
+pub fn tl.types.MessageActionGeoProximityReached.id() -> u32 { 0x98E0D697 }
 /// `messageActionGroupCall`
 pub struct tl.types.MessageActionGroupCall {
     pub call: tl.enums.InputGroupCall
@@ -3943,6 +4000,7 @@ pub fn tl.types.MessageActionGroupCall.read(mut r: tl.Reader) -> tl.types.Messag
     let r_duration: Option<i32> = if r_flags & (1 << 0) != 0 { .Some(r.i32()?) } else { .None }
     tl.types.MessageActionGroupCall { call: r_call, duration: r_duration,  }
 }
+pub fn tl.types.MessageActionGroupCall.id() -> u32 { 0x7A0D7F42 }
 /// `messageActionInviteToGroupCall`
 pub struct tl.types.MessageActionInviteToGroupCall {
     pub call: tl.enums.InputGroupCall
@@ -3958,6 +4016,7 @@ pub fn tl.types.MessageActionInviteToGroupCall.read(mut r: tl.Reader) -> tl.type
     let r_users = r.i64_vec()?
     tl.types.MessageActionInviteToGroupCall { call: r_call, users: r_users,  }
 }
+pub fn tl.types.MessageActionInviteToGroupCall.id() -> u32 { 0x502F92F7 }
 /// `messageActionSetMessagesTTL`
 pub struct tl.types.MessageActionSetMessagesTTL {
     pub period: i32
@@ -3977,6 +4036,7 @@ pub fn tl.types.MessageActionSetMessagesTTL.read(mut r: tl.Reader) -> tl.types.M
     let r_auto_setting_from: Option<i64> = if r_flags & (1 << 0) != 0 { .Some(r.i64()?) } else { .None }
     tl.types.MessageActionSetMessagesTTL { period: r_period, auto_setting_from: r_auto_setting_from,  }
 }
+pub fn tl.types.MessageActionSetMessagesTTL.id() -> u32 { 0x3C134D7B }
 /// `messageActionGroupCallScheduled`
 pub struct tl.types.MessageActionGroupCallScheduled {
     pub call: tl.enums.InputGroupCall
@@ -3992,6 +4052,7 @@ pub fn tl.types.MessageActionGroupCallScheduled.read(mut r: tl.Reader) -> tl.typ
     let r_schedule_date = r.i32()?
     tl.types.MessageActionGroupCallScheduled { call: r_call, schedule_date: r_schedule_date,  }
 }
+pub fn tl.types.MessageActionGroupCallScheduled.id() -> u32 { 0xB3A07661 }
 /// `messageActionSetChatTheme`
 pub struct tl.types.MessageActionSetChatTheme {
     pub theme: tl.enums.ChatTheme
@@ -4004,6 +4065,7 @@ pub fn tl.types.MessageActionSetChatTheme.read(mut r: tl.Reader) -> tl.types.Mes
     let r_theme = tl.enums.ChatTheme.read(mut r)?
     tl.types.MessageActionSetChatTheme { theme: r_theme,  }
 }
+pub fn tl.types.MessageActionSetChatTheme.id() -> u32 { 0xB91BBD3A }
 /// `messageActionWebViewDataSentMe`
 pub struct tl.types.MessageActionWebViewDataSentMe {
     pub text: str
@@ -4019,6 +4081,7 @@ pub fn tl.types.MessageActionWebViewDataSentMe.read(mut r: tl.Reader) -> tl.type
     let r_data = r.str()?
     tl.types.MessageActionWebViewDataSentMe { text: r_text, data: r_data,  }
 }
+pub fn tl.types.MessageActionWebViewDataSentMe.id() -> u32 { 0x47DD8079 }
 /// `messageActionWebViewDataSent`
 pub struct tl.types.MessageActionWebViewDataSent {
     pub text: str
@@ -4031,6 +4094,7 @@ pub fn tl.types.MessageActionWebViewDataSent.read(mut r: tl.Reader) -> tl.types.
     let r_text = r.str()?
     tl.types.MessageActionWebViewDataSent { text: r_text,  }
 }
+pub fn tl.types.MessageActionWebViewDataSent.id() -> u32 { 0xB4C38CB5 }
 /// `messageActionGiftPremium`
 pub struct tl.types.MessageActionGiftPremium {
     pub currency: str
@@ -4064,6 +4128,7 @@ pub fn tl.types.MessageActionGiftPremium.read(mut r: tl.Reader) -> tl.types.Mess
     let r_message: Option<tl.enums.TextWithEntities> = if r_flags & (1 << 1) != 0 { .Some(tl.enums.TextWithEntities.read(mut r)?) } else { .None }
     tl.types.MessageActionGiftPremium { currency: r_currency, amount: r_amount, days: r_days, crypto_currency: r_crypto_currency, crypto_amount: r_crypto_amount, message: r_message,  }
 }
+pub fn tl.types.MessageActionGiftPremium.id() -> u32 { 0x48E91302 }
 /// `messageActionTopicCreate`
 pub struct tl.types.MessageActionTopicCreate {
     pub title_missing: bool = false
@@ -4089,6 +4154,7 @@ pub fn tl.types.MessageActionTopicCreate.read(mut r: tl.Reader) -> tl.types.Mess
     let r_icon_emoji_id: Option<i64> = if r_flags & (1 << 0) != 0 { .Some(r.i64()?) } else { .None }
     tl.types.MessageActionTopicCreate { title_missing: r_title_missing, title: r_title, icon_color: r_icon_color, icon_emoji_id: r_icon_emoji_id,  }
 }
+pub fn tl.types.MessageActionTopicCreate.id() -> u32 { 0x0D999256 }
 /// `messageActionTopicEdit`
 pub struct tl.types.MessageActionTopicEdit {
     pub title: Option<str> = .None
@@ -4117,6 +4183,7 @@ pub fn tl.types.MessageActionTopicEdit.read(mut r: tl.Reader) -> tl.types.Messag
     let r_hidden: Option<bool> = if r_flags & (1 << 3) != 0 { .Some(r.bool()?) } else { .None }
     tl.types.MessageActionTopicEdit { title: r_title, icon_emoji_id: r_icon_emoji_id, closed: r_closed, hidden: r_hidden,  }
 }
+pub fn tl.types.MessageActionTopicEdit.id() -> u32 { 0xC0944820 }
 /// `messageActionSuggestProfilePhoto`
 pub struct tl.types.MessageActionSuggestProfilePhoto {
     pub photo: tl.enums.Photo
@@ -4129,6 +4196,7 @@ pub fn tl.types.MessageActionSuggestProfilePhoto.read(mut r: tl.Reader) -> tl.ty
     let r_photo = tl.enums.Photo.read(mut r)?
     tl.types.MessageActionSuggestProfilePhoto { photo: r_photo,  }
 }
+pub fn tl.types.MessageActionSuggestProfilePhoto.id() -> u32 { 0x57DE635E }
 /// `messageActionRequestedPeer`
 pub struct tl.types.MessageActionRequestedPeer {
     pub button_id: i32
@@ -4144,6 +4212,7 @@ pub fn tl.types.MessageActionRequestedPeer.read(mut r: tl.Reader) -> tl.types.Me
     let r_peers = { let v: Vec<tl.enums.Peer> = []; for _ in 0..r.vec_len()? { v.push(tl.enums.Peer.read(mut r)?) }; v }
     tl.types.MessageActionRequestedPeer { button_id: r_button_id, peers: r_peers,  }
 }
+pub fn tl.types.MessageActionRequestedPeer.id() -> u32 { 0x31518E9B }
 /// `messageActionSetChatWallPaper`
 pub struct tl.types.MessageActionSetChatWallPaper {
     pub same: bool = false
@@ -4165,6 +4234,7 @@ pub fn tl.types.MessageActionSetChatWallPaper.read(mut r: tl.Reader) -> tl.types
     let r_wallpaper = tl.enums.WallPaper.read(mut r)?
     tl.types.MessageActionSetChatWallPaper { same: r_same, for_both: r_for_both, wallpaper: r_wallpaper,  }
 }
+pub fn tl.types.MessageActionSetChatWallPaper.id() -> u32 { 0x5060A3F4 }
 /// `messageActionGiftCode`
 pub struct tl.types.MessageActionGiftCode {
     pub via_giveaway: bool = false
@@ -4213,6 +4283,7 @@ pub fn tl.types.MessageActionGiftCode.read(mut r: tl.Reader) -> tl.types.Message
     let r_message: Option<tl.enums.TextWithEntities> = if r_flags & (1 << 4) != 0 { .Some(tl.enums.TextWithEntities.read(mut r)?) } else { .None }
     tl.types.MessageActionGiftCode { via_giveaway: r_via_giveaway, unclaimed: r_unclaimed, boost_peer: r_boost_peer, days: r_days, slug: r_slug, currency: r_currency, amount: r_amount, crypto_currency: r_crypto_currency, crypto_amount: r_crypto_amount, message: r_message,  }
 }
+pub fn tl.types.MessageActionGiftCode.id() -> u32 { 0x31C48347 }
 /// `messageActionGiveawayLaunch`
 pub struct tl.types.MessageActionGiveawayLaunch {
     pub stars: Option<i64> = .None
@@ -4229,6 +4300,7 @@ pub fn tl.types.MessageActionGiveawayLaunch.read(mut r: tl.Reader) -> tl.types.M
     let r_stars: Option<i64> = if r_flags & (1 << 0) != 0 { .Some(r.i64()?) } else { .None }
     tl.types.MessageActionGiveawayLaunch { stars: r_stars,  }
 }
+pub fn tl.types.MessageActionGiveawayLaunch.id() -> u32 { 0xA80F51E4 }
 /// `messageActionGiveawayResults`
 pub struct tl.types.MessageActionGiveawayResults {
     pub stars: bool = false
@@ -4250,6 +4322,7 @@ pub fn tl.types.MessageActionGiveawayResults.read(mut r: tl.Reader) -> tl.types.
     let r_unclaimed_count = r.i32()?
     tl.types.MessageActionGiveawayResults { stars: r_stars, winners_count: r_winners_count, unclaimed_count: r_unclaimed_count,  }
 }
+pub fn tl.types.MessageActionGiveawayResults.id() -> u32 { 0x87E2F155 }
 /// `messageActionBoostApply`
 pub struct tl.types.MessageActionBoostApply {
     pub boosts: i32
@@ -4262,6 +4335,7 @@ pub fn tl.types.MessageActionBoostApply.read(mut r: tl.Reader) -> tl.types.Messa
     let r_boosts = r.i32()?
     tl.types.MessageActionBoostApply { boosts: r_boosts,  }
 }
+pub fn tl.types.MessageActionBoostApply.id() -> u32 { 0xCC02AA6D }
 /// `messageActionRequestedPeerSentMe`
 pub struct tl.types.MessageActionRequestedPeerSentMe {
     pub button_id: i32
@@ -4277,6 +4351,7 @@ pub fn tl.types.MessageActionRequestedPeerSentMe.read(mut r: tl.Reader) -> tl.ty
     let r_peers = { let v: Vec<tl.enums.RequestedPeer> = []; for _ in 0..r.vec_len()? { v.push(tl.enums.RequestedPeer.read(mut r)?) }; v }
     tl.types.MessageActionRequestedPeerSentMe { button_id: r_button_id, peers: r_peers,  }
 }
+pub fn tl.types.MessageActionRequestedPeerSentMe.id() -> u32 { 0x93B31848 }
 /// `messageActionPaymentRefunded`
 pub struct tl.types.MessageActionPaymentRefunded {
     pub peer: tl.enums.Peer
@@ -4305,6 +4380,7 @@ pub fn tl.types.MessageActionPaymentRefunded.read(mut r: tl.Reader) -> tl.types.
     let r_charge = tl.enums.PaymentCharge.read(mut r)?
     tl.types.MessageActionPaymentRefunded { peer: r_peer, currency: r_currency, total_amount: r_total_amount, payload: r_payload, charge: r_charge,  }
 }
+pub fn tl.types.MessageActionPaymentRefunded.id() -> u32 { 0x41B3E202 }
 /// `messageActionGiftStars`
 pub struct tl.types.MessageActionGiftStars {
     pub currency: str
@@ -4338,6 +4414,7 @@ pub fn tl.types.MessageActionGiftStars.read(mut r: tl.Reader) -> tl.types.Messag
     let r_transaction_id: Option<str> = if r_flags & (1 << 1) != 0 { .Some(r.str()?) } else { .None }
     tl.types.MessageActionGiftStars { currency: r_currency, amount: r_amount, stars: r_stars, crypto_currency: r_crypto_currency, crypto_amount: r_crypto_amount, transaction_id: r_transaction_id,  }
 }
+pub fn tl.types.MessageActionGiftStars.id() -> u32 { 0x45D5B021 }
 /// `messageActionPrizeStars`
 pub struct tl.types.MessageActionPrizeStars {
     pub unclaimed: bool = false
@@ -4365,6 +4442,7 @@ pub fn tl.types.MessageActionPrizeStars.read(mut r: tl.Reader) -> tl.types.Messa
     let r_giveaway_msg_id = r.i32()?
     tl.types.MessageActionPrizeStars { unclaimed: r_unclaimed, stars: r_stars, transaction_id: r_transaction_id, boost_peer: r_boost_peer, giveaway_msg_id: r_giveaway_msg_id,  }
 }
+pub fn tl.types.MessageActionPrizeStars.id() -> u32 { 0xB00C47A2 }
 /// `messageActionStarGift`
 pub struct tl.types.MessageActionStarGift {
     pub name_hidden: bool = false
@@ -4452,6 +4530,7 @@ pub fn tl.types.MessageActionStarGift.read(mut r: tl.Reader) -> tl.types.Message
     let r_gift_num: Option<i32> = if r_flags & (1 << 19) != 0 { .Some(r.i32()?) } else { .None }
     tl.types.MessageActionStarGift { name_hidden: r_name_hidden, saved: r_saved, converted: r_converted, upgraded: r_upgraded, refunded: r_refunded, can_upgrade: r_can_upgrade, prepaid_upgrade: r_prepaid_upgrade, upgrade_separate: r_upgrade_separate, auction_acquired: r_auction_acquired, gift: r_gift, message: r_message, convert_stars: r_convert_stars, upgrade_msg_id: r_upgrade_msg_id, upgrade_stars: r_upgrade_stars, from_id: r_from_id, peer: r_peer, saved_id: r_saved_id, prepaid_upgrade_hash: r_prepaid_upgrade_hash, gift_msg_id: r_gift_msg_id, to_id: r_to_id, gift_num: r_gift_num,  }
 }
+pub fn tl.types.MessageActionStarGift.id() -> u32 { 0xEA2C31D3 }
 /// `messageActionStarGiftUnique`
 pub struct tl.types.MessageActionStarGiftUnique {
     pub upgrade: bool = false
@@ -4539,6 +4618,7 @@ pub fn tl.types.MessageActionStarGiftUnique.read(mut r: tl.Reader) -> tl.types.M
     let r_message: Option<tl.enums.TextWithEntities> = if r_flags & (1 << 18) != 0 { .Some(tl.enums.TextWithEntities.read(mut r)?) } else { .None }
     tl.types.MessageActionStarGiftUnique { upgrade: r_upgrade, transferred: r_transferred, saved: r_saved, refunded: r_refunded, prepaid_upgrade: r_prepaid_upgrade, assigned: r_assigned, from_offer: r_from_offer, craft: r_craft, name_hidden: r_name_hidden, gift: r_gift, can_export_at: r_can_export_at, transfer_stars: r_transfer_stars, from_id: r_from_id, peer: r_peer, saved_id: r_saved_id, resale_amount: r_resale_amount, can_transfer_at: r_can_transfer_at, can_resell_at: r_can_resell_at, drop_original_details_stars: r_drop_original_details_stars, can_craft_at: r_can_craft_at, message: r_message,  }
 }
+pub fn tl.types.MessageActionStarGiftUnique.id() -> u32 { 0x7E1C1187 }
 /// `messageActionPaidMessagesRefunded`
 pub struct tl.types.MessageActionPaidMessagesRefunded {
     pub count: i32
@@ -4554,6 +4634,7 @@ pub fn tl.types.MessageActionPaidMessagesRefunded.read(mut r: tl.Reader) -> tl.t
     let r_stars = r.i64()?
     tl.types.MessageActionPaidMessagesRefunded { count: r_count, stars: r_stars,  }
 }
+pub fn tl.types.MessageActionPaidMessagesRefunded.id() -> u32 { 0xAC1F1FCD }
 /// `messageActionPaidMessagesPrice`
 pub struct tl.types.MessageActionPaidMessagesPrice {
     pub broadcast_messages_allowed: bool = false
@@ -4572,6 +4653,7 @@ pub fn tl.types.MessageActionPaidMessagesPrice.read(mut r: tl.Reader) -> tl.type
     let r_stars = r.i64()?
     tl.types.MessageActionPaidMessagesPrice { broadcast_messages_allowed: r_broadcast_messages_allowed, stars: r_stars,  }
 }
+pub fn tl.types.MessageActionPaidMessagesPrice.id() -> u32 { 0x84B88578 }
 /// `messageActionConferenceCall`
 pub struct tl.types.MessageActionConferenceCall {
     pub missed: bool = false
@@ -4604,6 +4686,7 @@ pub fn tl.types.MessageActionConferenceCall.read(mut r: tl.Reader) -> tl.types.M
     let r_other_participants: Option<Vec<tl.enums.Peer>> = if r_flags & (1 << 3) != 0 { .Some({ let v: Vec<tl.enums.Peer> = []; for _ in 0..r.vec_len()? { v.push(tl.enums.Peer.read(mut r)?) }; v }) } else { .None }
     tl.types.MessageActionConferenceCall { missed: r_missed, active: r_active, video: r_video, call_id: r_call_id, duration: r_duration, other_participants: r_other_participants,  }
 }
+pub fn tl.types.MessageActionConferenceCall.id() -> u32 { 0x2FFE2F7A }
 /// `messageActionTodoCompletions`
 pub struct tl.types.MessageActionTodoCompletions {
     pub completed: Vec<i32>
@@ -4619,6 +4702,7 @@ pub fn tl.types.MessageActionTodoCompletions.read(mut r: tl.Reader) -> tl.types.
     let r_incompleted = r.i32_vec()?
     tl.types.MessageActionTodoCompletions { completed: r_completed, incompleted: r_incompleted,  }
 }
+pub fn tl.types.MessageActionTodoCompletions.id() -> u32 { 0xCC7C5C89 }
 /// `messageActionTodoAppendTasks`
 pub struct tl.types.MessageActionTodoAppendTasks {
     pub list: Vec<tl.enums.TodoItem>
@@ -4631,6 +4715,7 @@ pub fn tl.types.MessageActionTodoAppendTasks.read(mut r: tl.Reader) -> tl.types.
     let r_list = { let v: Vec<tl.enums.TodoItem> = []; for _ in 0..r.vec_len()? { v.push(tl.enums.TodoItem.read(mut r)?) }; v }
     tl.types.MessageActionTodoAppendTasks { list: r_list,  }
 }
+pub fn tl.types.MessageActionTodoAppendTasks.id() -> u32 { 0xC7EDBC83 }
 /// `messageActionSuggestedPostApproval`
 pub struct tl.types.MessageActionSuggestedPostApproval {
     pub rejected: bool = false
@@ -4661,6 +4746,7 @@ pub fn tl.types.MessageActionSuggestedPostApproval.read(mut r: tl.Reader) -> tl.
     let r_price: Option<tl.enums.StarsAmount> = if r_flags & (1 << 4) != 0 { .Some(tl.enums.StarsAmount.read(mut r)?) } else { .None }
     tl.types.MessageActionSuggestedPostApproval { rejected: r_rejected, balance_too_low: r_balance_too_low, reject_comment: r_reject_comment, schedule_date: r_schedule_date, price: r_price,  }
 }
+pub fn tl.types.MessageActionSuggestedPostApproval.id() -> u32 { 0xEE7A1596 }
 /// `messageActionSuggestedPostSuccess`
 pub struct tl.types.MessageActionSuggestedPostSuccess {
     pub price: tl.enums.StarsAmount
@@ -4673,6 +4759,7 @@ pub fn tl.types.MessageActionSuggestedPostSuccess.read(mut r: tl.Reader) -> tl.t
     let r_price = tl.enums.StarsAmount.read(mut r)?
     tl.types.MessageActionSuggestedPostSuccess { price: r_price,  }
 }
+pub fn tl.types.MessageActionSuggestedPostSuccess.id() -> u32 { 0x95DDCF69 }
 /// `messageActionSuggestedPostRefund`
 pub struct tl.types.MessageActionSuggestedPostRefund {
     pub payer_initiated: bool = false
@@ -4688,6 +4775,7 @@ pub fn tl.types.MessageActionSuggestedPostRefund.read(mut r: tl.Reader) -> tl.ty
     let r_payer_initiated = r_flags & (1 << 0) != 0
     tl.types.MessageActionSuggestedPostRefund { payer_initiated: r_payer_initiated,  }
 }
+pub fn tl.types.MessageActionSuggestedPostRefund.id() -> u32 { 0x69F916F8 }
 /// `messageActionGiftTon`
 pub struct tl.types.MessageActionGiftTon {
     pub currency: str
@@ -4716,6 +4804,7 @@ pub fn tl.types.MessageActionGiftTon.read(mut r: tl.Reader) -> tl.types.MessageA
     let r_transaction_id: Option<str> = if r_flags & (1 << 0) != 0 { .Some(r.str()?) } else { .None }
     tl.types.MessageActionGiftTon { currency: r_currency, amount: r_amount, crypto_currency: r_crypto_currency, crypto_amount: r_crypto_amount, transaction_id: r_transaction_id,  }
 }
+pub fn tl.types.MessageActionGiftTon.id() -> u32 { 0xA8A3C699 }
 /// `messageActionSuggestBirthday`
 pub struct tl.types.MessageActionSuggestBirthday {
     pub birthday: tl.enums.Birthday
@@ -4728,6 +4817,7 @@ pub fn tl.types.MessageActionSuggestBirthday.read(mut r: tl.Reader) -> tl.types.
     let r_birthday = tl.enums.Birthday.read(mut r)?
     tl.types.MessageActionSuggestBirthday { birthday: r_birthday,  }
 }
+pub fn tl.types.MessageActionSuggestBirthday.id() -> u32 { 0x2C8F2A25 }
 /// `messageActionStarGiftPurchaseOffer`
 pub struct tl.types.MessageActionStarGiftPurchaseOffer {
     pub accepted: bool = false
@@ -4756,6 +4846,7 @@ pub fn tl.types.MessageActionStarGiftPurchaseOffer.read(mut r: tl.Reader) -> tl.
     let r_expires_at = r.i32()?
     tl.types.MessageActionStarGiftPurchaseOffer { accepted: r_accepted, declined: r_declined, gift: r_gift, price: r_price, expires_at: r_expires_at,  }
 }
+pub fn tl.types.MessageActionStarGiftPurchaseOffer.id() -> u32 { 0x774278D4 }
 /// `messageActionStarGiftPurchaseOfferDeclined`
 pub struct tl.types.MessageActionStarGiftPurchaseOfferDeclined {
     pub expired: bool = false
@@ -4778,6 +4869,7 @@ pub fn tl.types.MessageActionStarGiftPurchaseOfferDeclined.read(mut r: tl.Reader
     let r_price = tl.enums.StarsAmount.read(mut r)?
     tl.types.MessageActionStarGiftPurchaseOfferDeclined { expired: r_expired, gift: r_gift, price: r_price,  }
 }
+pub fn tl.types.MessageActionStarGiftPurchaseOfferDeclined.id() -> u32 { 0x73ADA76B }
 /// `messageActionNewCreatorPending`
 pub struct tl.types.MessageActionNewCreatorPending {
     pub new_creator_id: i64
@@ -4790,6 +4882,7 @@ pub fn tl.types.MessageActionNewCreatorPending.read(mut r: tl.Reader) -> tl.type
     let r_new_creator_id = r.i64()?
     tl.types.MessageActionNewCreatorPending { new_creator_id: r_new_creator_id,  }
 }
+pub fn tl.types.MessageActionNewCreatorPending.id() -> u32 { 0xB07ED085 }
 /// `messageActionChangeCreator`
 pub struct tl.types.MessageActionChangeCreator {
     pub new_creator_id: i64
@@ -4802,6 +4895,7 @@ pub fn tl.types.MessageActionChangeCreator.read(mut r: tl.Reader) -> tl.types.Me
     let r_new_creator_id = r.i64()?
     tl.types.MessageActionChangeCreator { new_creator_id: r_new_creator_id,  }
 }
+pub fn tl.types.MessageActionChangeCreator.id() -> u32 { 0xE188503B }
 /// `messageActionNoForwardsToggle`
 pub struct tl.types.MessageActionNoForwardsToggle {
     pub prev_value: bool
@@ -4817,6 +4911,7 @@ pub fn tl.types.MessageActionNoForwardsToggle.read(mut r: tl.Reader) -> tl.types
     let r_new_value = r.bool()?
     tl.types.MessageActionNoForwardsToggle { prev_value: r_prev_value, new_value: r_new_value,  }
 }
+pub fn tl.types.MessageActionNoForwardsToggle.id() -> u32 { 0xBF7D6572 }
 /// `messageActionNoForwardsRequest`
 pub struct tl.types.MessageActionNoForwardsRequest {
     pub expired: bool = false
@@ -4838,6 +4933,7 @@ pub fn tl.types.MessageActionNoForwardsRequest.read(mut r: tl.Reader) -> tl.type
     let r_new_value = r.bool()?
     tl.types.MessageActionNoForwardsRequest { expired: r_expired, prev_value: r_prev_value, new_value: r_new_value,  }
 }
+pub fn tl.types.MessageActionNoForwardsRequest.id() -> u32 { 0x3E2793BA }
 /// `messageActionPollAppendAnswer`
 pub struct tl.types.MessageActionPollAppendAnswer {
     pub answer: tl.enums.PollAnswer
@@ -4850,6 +4946,7 @@ pub fn tl.types.MessageActionPollAppendAnswer.read(mut r: tl.Reader) -> tl.types
     let r_answer = tl.enums.PollAnswer.read(mut r)?
     tl.types.MessageActionPollAppendAnswer { answer: r_answer,  }
 }
+pub fn tl.types.MessageActionPollAppendAnswer.id() -> u32 { 0x9DA1CD6C }
 /// `messageActionPollDeleteAnswer`
 pub struct tl.types.MessageActionPollDeleteAnswer {
     pub answer: tl.enums.PollAnswer
@@ -4862,6 +4959,7 @@ pub fn tl.types.MessageActionPollDeleteAnswer.read(mut r: tl.Reader) -> tl.types
     let r_answer = tl.enums.PollAnswer.read(mut r)?
     tl.types.MessageActionPollDeleteAnswer { answer: r_answer,  }
 }
+pub fn tl.types.MessageActionPollDeleteAnswer.id() -> u32 { 0x399674DC }
 /// `messageActionManagedBotCreated`
 pub struct tl.types.MessageActionManagedBotCreated {
     pub bot_id: i64
@@ -4874,6 +4972,7 @@ pub fn tl.types.MessageActionManagedBotCreated.read(mut r: tl.Reader) -> tl.type
     let r_bot_id = r.i64()?
     tl.types.MessageActionManagedBotCreated { bot_id: r_bot_id,  }
 }
+pub fn tl.types.MessageActionManagedBotCreated.id() -> u32 { 0x16605E3E }
 /// `messageActionChangeCommunity`
 pub struct tl.types.MessageActionChangeCommunity {
     pub community_id: Option<i64> = .None
@@ -4890,6 +4989,7 @@ pub fn tl.types.MessageActionChangeCommunity.read(mut r: tl.Reader) -> tl.types.
     let r_community_id: Option<i64> = if r_flags & (1 << 0) != 0 { .Some(r.i64()?) } else { .None }
     tl.types.MessageActionChangeCommunity { community_id: r_community_id,  }
 }
+pub fn tl.types.MessageActionChangeCommunity.id() -> u32 { 0x5D20BAE8 }
 /// `messageActionChatJoinedViaCommunity`
 pub struct tl.types.MessageActionChatJoinedViaCommunity {
     pub community_id: i64
@@ -4902,6 +5002,7 @@ pub fn tl.types.MessageActionChatJoinedViaCommunity.read(mut r: tl.Reader) -> tl
     let r_community_id = r.i64()?
     tl.types.MessageActionChatJoinedViaCommunity { community_id: r_community_id,  }
 }
+pub fn tl.types.MessageActionChatJoinedViaCommunity.id() -> u32 { 0x4A8BFE80 }
 /// `messageActionGramTransfer`
 pub struct tl.types.MessageActionGramTransfer {
     pub comment_encrypted: bool = false
@@ -4934,6 +5035,7 @@ pub fn tl.types.MessageActionGramTransfer.read(mut r: tl.Reader) -> tl.types.Mes
     let r_onramp_provider_name: Option<str> = if r_flags & (1 << 2) != 0 { .Some(r.str()?) } else { .None }
     tl.types.MessageActionGramTransfer { comment_encrypted: r_comment_encrypted, amount: r_amount, peer_address: r_peer_address, transaction_id: r_transaction_id, comment: r_comment, onramp_provider_name: r_onramp_provider_name,  }
 }
+pub fn tl.types.MessageActionGramTransfer.id() -> u32 { 0x34F87469 }
 /// `messageActionWalletTonConnectRequest`
 pub struct tl.types.MessageActionWalletTonConnectRequest {
     pub accepted: bool = false
@@ -4970,6 +5072,7 @@ pub fn tl.types.MessageActionWalletTonConnectRequest.read(mut r: tl.Reader) -> t
     let r_dapp_name: Option<str> = if r_flags & (1 << 4) != 0 { .Some(r.str()?) } else { .None }
     tl.types.MessageActionWalletTonConnectRequest { accepted: r_accepted, declined: r_declined, session_id: r_session_id, expires: r_expires, topic: r_topic, trace_id: r_trace_id, dapp_name: r_dapp_name,  }
 }
+pub fn tl.types.MessageActionWalletTonConnectRequest.id() -> u32 { 0x69B8C4BF }
 /// `messageActionStarGiftOnchainOffer`
 pub struct tl.types.MessageActionStarGiftOnchainOffer {
     pub accepted: bool = false
@@ -5030,6 +5133,7 @@ pub fn tl.types.MessageActionStarGiftOnchainOffer.read(mut r: tl.Reader) -> tl.t
     let r_fine: Option<i64> = if r_flags & (1 << 5) != 0 { .Some(r.i64()?) } else { .None }
     tl.types.MessageActionStarGiftOnchainOffer { accepted: r_accepted, declined: r_declined, cancelled: r_cancelled, expired: r_expired, settled: r_settled, buyer: r_buyer, cancelling: r_cancelling, offer_id: r_offer_id, gift: r_gift, amount: r_amount, fee_bps: r_fee_bps, expires_at: r_expires_at, offer_address: r_offer_address, buyer_refund: r_buyer_refund, fine: r_fine,  }
 }
+pub fn tl.types.MessageActionStarGiftOnchainOffer.id() -> u32 { 0x444A6568 }
 /// `messageActionBotInvite`
 pub struct tl.types.MessageActionBotInvite {
     pub inviter_id: i64
@@ -5042,6 +5146,7 @@ pub fn tl.types.MessageActionBotInvite.read(mut r: tl.Reader) -> tl.types.Messag
     let r_inviter_id = r.i64()?
     tl.types.MessageActionBotInvite { inviter_id: r_inviter_id,  }
 }
+pub fn tl.types.MessageActionBotInvite.id() -> u32 { 0xE509B17B }
 /// `dialog`
 pub struct tl.types.Dialog {
     pub pinned: bool = false
@@ -6407,6 +6512,7 @@ pub fn tl.types.UpdateNewMessage.read(mut r: tl.Reader) -> tl.types.UpdateNewMes
     let r_pts_count = r.i32()?
     tl.types.UpdateNewMessage { message: r_message, pts: r_pts, pts_count: r_pts_count,  }
 }
+pub fn tl.types.UpdateNewMessage.id() -> u32 { 0x1F2B0AFD }
 /// `updateMessageID`
 pub struct tl.types.UpdateMessageID {
     pub id: i32
@@ -6422,6 +6528,7 @@ pub fn tl.types.UpdateMessageID.read(mut r: tl.Reader) -> tl.types.UpdateMessage
     let r_random_id = r.i64()?
     tl.types.UpdateMessageID { id: r_id, random_id: r_random_id,  }
 }
+pub fn tl.types.UpdateMessageID.id() -> u32 { 0x4E90BFD6 }
 /// `updateDeleteMessages`
 pub struct tl.types.UpdateDeleteMessages {
     pub messages: Vec<i32>
@@ -6440,6 +6547,7 @@ pub fn tl.types.UpdateDeleteMessages.read(mut r: tl.Reader) -> tl.types.UpdateDe
     let r_pts_count = r.i32()?
     tl.types.UpdateDeleteMessages { messages: r_messages, pts: r_pts, pts_count: r_pts_count,  }
 }
+pub fn tl.types.UpdateDeleteMessages.id() -> u32 { 0xA20DB0E5 }
 /// `updateUserTyping`
 pub struct tl.types.UpdateUserTyping {
     pub user_id: i64
@@ -6462,6 +6570,7 @@ pub fn tl.types.UpdateUserTyping.read(mut r: tl.Reader) -> tl.types.UpdateUserTy
     let r_action = tl.enums.SendMessageAction.read(mut r)?
     tl.types.UpdateUserTyping { user_id: r_user_id, top_msg_id: r_top_msg_id, action: r_action,  }
 }
+pub fn tl.types.UpdateUserTyping.id() -> u32 { 0x2A17BF5C }
 /// `updateChatUserTyping`
 pub struct tl.types.UpdateChatUserTyping {
     pub chat_id: i64
@@ -6480,6 +6589,7 @@ pub fn tl.types.UpdateChatUserTyping.read(mut r: tl.Reader) -> tl.types.UpdateCh
     let r_action = tl.enums.SendMessageAction.read(mut r)?
     tl.types.UpdateChatUserTyping { chat_id: r_chat_id, from_id: r_from_id, action: r_action,  }
 }
+pub fn tl.types.UpdateChatUserTyping.id() -> u32 { 0x83487AF0 }
 /// `updateChatParticipants`
 pub struct tl.types.UpdateChatParticipants {
     pub participants: tl.enums.ChatParticipants
@@ -6492,6 +6602,7 @@ pub fn tl.types.UpdateChatParticipants.read(mut r: tl.Reader) -> tl.types.Update
     let r_participants = tl.enums.ChatParticipants.read(mut r)?
     tl.types.UpdateChatParticipants { participants: r_participants,  }
 }
+pub fn tl.types.UpdateChatParticipants.id() -> u32 { 0x07761198 }
 /// `updateUserStatus`
 pub struct tl.types.UpdateUserStatus {
     pub user_id: i64
@@ -6507,6 +6618,7 @@ pub fn tl.types.UpdateUserStatus.read(mut r: tl.Reader) -> tl.types.UpdateUserSt
     let r_status = tl.enums.UserStatus.read(mut r)?
     tl.types.UpdateUserStatus { user_id: r_user_id, status: r_status,  }
 }
+pub fn tl.types.UpdateUserStatus.id() -> u32 { 0xE5BDF8DE }
 /// `updateUserName`
 pub struct tl.types.UpdateUserName {
     pub user_id: i64
@@ -6528,6 +6640,7 @@ pub fn tl.types.UpdateUserName.read(mut r: tl.Reader) -> tl.types.UpdateUserName
     let r_usernames = { let v: Vec<tl.enums.Username> = []; for _ in 0..r.vec_len()? { v.push(tl.enums.Username.read(mut r)?) }; v }
     tl.types.UpdateUserName { user_id: r_user_id, first_name: r_first_name, last_name: r_last_name, usernames: r_usernames,  }
 }
+pub fn tl.types.UpdateUserName.id() -> u32 { 0xA7848924 }
 /// `updateNewAuthorization`
 pub struct tl.types.UpdateNewAuthorization {
     pub unconfirmed: bool = false
@@ -6558,6 +6671,7 @@ pub fn tl.types.UpdateNewAuthorization.read(mut r: tl.Reader) -> tl.types.Update
     let r_location: Option<str> = if r_flags & (1 << 0) != 0 { .Some(r.str()?) } else { .None }
     tl.types.UpdateNewAuthorization { unconfirmed: r_unconfirmed, hash: r_hash, date: r_date, device: r_device, location: r_location,  }
 }
+pub fn tl.types.UpdateNewAuthorization.id() -> u32 { 0x8951ABEF }
 /// `updateNewEncryptedMessage`
 pub struct tl.types.UpdateNewEncryptedMessage {
     pub message: tl.enums.EncryptedMessage
@@ -6573,6 +6687,7 @@ pub fn tl.types.UpdateNewEncryptedMessage.read(mut r: tl.Reader) -> tl.types.Upd
     let r_qts = r.i32()?
     tl.types.UpdateNewEncryptedMessage { message: r_message, qts: r_qts,  }
 }
+pub fn tl.types.UpdateNewEncryptedMessage.id() -> u32 { 0x12BCBD9A }
 /// `updateEncryptedChatTyping`
 pub struct tl.types.UpdateEncryptedChatTyping {
     pub chat_id: i32
@@ -6585,6 +6700,7 @@ pub fn tl.types.UpdateEncryptedChatTyping.read(mut r: tl.Reader) -> tl.types.Upd
     let r_chat_id = r.i32()?
     tl.types.UpdateEncryptedChatTyping { chat_id: r_chat_id,  }
 }
+pub fn tl.types.UpdateEncryptedChatTyping.id() -> u32 { 0x1710F156 }
 /// `updateEncryption`
 pub struct tl.types.UpdateEncryption {
     pub chat: tl.enums.EncryptedChat
@@ -6600,6 +6716,7 @@ pub fn tl.types.UpdateEncryption.read(mut r: tl.Reader) -> tl.types.UpdateEncryp
     let r_date = r.i32()?
     tl.types.UpdateEncryption { chat: r_chat, date: r_date,  }
 }
+pub fn tl.types.UpdateEncryption.id() -> u32 { 0xB4A2E88D }
 /// `updateEncryptedMessagesRead`
 pub struct tl.types.UpdateEncryptedMessagesRead {
     pub chat_id: i32
@@ -6618,6 +6735,7 @@ pub fn tl.types.UpdateEncryptedMessagesRead.read(mut r: tl.Reader) -> tl.types.U
     let r_date = r.i32()?
     tl.types.UpdateEncryptedMessagesRead { chat_id: r_chat_id, max_date: r_max_date, date: r_date,  }
 }
+pub fn tl.types.UpdateEncryptedMessagesRead.id() -> u32 { 0x38FE25B7 }
 /// `updateChatParticipantAdd`
 pub struct tl.types.UpdateChatParticipantAdd {
     pub chat_id: i64
@@ -6642,6 +6760,7 @@ pub fn tl.types.UpdateChatParticipantAdd.read(mut r: tl.Reader) -> tl.types.Upda
     let r_version = r.i32()?
     tl.types.UpdateChatParticipantAdd { chat_id: r_chat_id, user_id: r_user_id, inviter_id: r_inviter_id, date: r_date, version: r_version,  }
 }
+pub fn tl.types.UpdateChatParticipantAdd.id() -> u32 { 0x3DDA5451 }
 /// `updateChatParticipantDelete`
 pub struct tl.types.UpdateChatParticipantDelete {
     pub chat_id: i64
@@ -6660,6 +6779,7 @@ pub fn tl.types.UpdateChatParticipantDelete.read(mut r: tl.Reader) -> tl.types.U
     let r_version = r.i32()?
     tl.types.UpdateChatParticipantDelete { chat_id: r_chat_id, user_id: r_user_id, version: r_version,  }
 }
+pub fn tl.types.UpdateChatParticipantDelete.id() -> u32 { 0xE32F3D77 }
 /// `updateDcOptions`
 pub struct tl.types.UpdateDcOptions {
     pub dc_options: Vec<tl.enums.DcOption>
@@ -6672,6 +6792,7 @@ pub fn tl.types.UpdateDcOptions.read(mut r: tl.Reader) -> tl.types.UpdateDcOptio
     let r_dc_options = { let v: Vec<tl.enums.DcOption> = []; for _ in 0..r.vec_len()? { v.push(tl.enums.DcOption.read(mut r)?) }; v }
     tl.types.UpdateDcOptions { dc_options: r_dc_options,  }
 }
+pub fn tl.types.UpdateDcOptions.id() -> u32 { 0x8E5E9873 }
 /// `updateNotifySettings`
 pub struct tl.types.UpdateNotifySettings {
     pub peer: tl.enums.NotifyPeer
@@ -6687,6 +6808,7 @@ pub fn tl.types.UpdateNotifySettings.read(mut r: tl.Reader) -> tl.types.UpdateNo
     let r_notify_settings = tl.enums.PeerNotifySettings.read(mut r)?
     tl.types.UpdateNotifySettings { peer: r_peer, notify_settings: r_notify_settings,  }
 }
+pub fn tl.types.UpdateNotifySettings.id() -> u32 { 0xBEC268EF }
 /// `updateServiceNotification`
 pub struct tl.types.UpdateServiceNotification {
     pub popup: bool = false
@@ -6722,6 +6844,7 @@ pub fn tl.types.UpdateServiceNotification.read(mut r: tl.Reader) -> tl.types.Upd
     let r_entities = { let v: Vec<tl.enums.MessageEntity> = []; for _ in 0..r.vec_len()? { v.push(tl.enums.MessageEntity.read(mut r)?) }; v }
     tl.types.UpdateServiceNotification { popup: r_popup, invert_media: r_invert_media, inbox_date: r_inbox_date, type: r_type, message: r_message, media: r_media, entities: r_entities,  }
 }
+pub fn tl.types.UpdateServiceNotification.id() -> u32 { 0xEBE46819 }
 /// `updatePrivacy`
 pub struct tl.types.UpdatePrivacy {
     pub key: tl.enums.PrivacyKey
@@ -6737,6 +6860,7 @@ pub fn tl.types.UpdatePrivacy.read(mut r: tl.Reader) -> tl.types.UpdatePrivacy f
     let r_rules = { let v: Vec<tl.enums.PrivacyRule> = []; for _ in 0..r.vec_len()? { v.push(tl.enums.PrivacyRule.read(mut r)?) }; v }
     tl.types.UpdatePrivacy { key: r_key, rules: r_rules,  }
 }
+pub fn tl.types.UpdatePrivacy.id() -> u32 { 0xEE3B272A }
 /// `updateUserPhone`
 pub struct tl.types.UpdateUserPhone {
     pub user_id: i64
@@ -6752,6 +6876,7 @@ pub fn tl.types.UpdateUserPhone.read(mut r: tl.Reader) -> tl.types.UpdateUserPho
     let r_phone = r.str()?
     tl.types.UpdateUserPhone { user_id: r_user_id, phone: r_phone,  }
 }
+pub fn tl.types.UpdateUserPhone.id() -> u32 { 0x05492A13 }
 /// `updateReadHistoryInbox`
 pub struct tl.types.UpdateReadHistoryInbox {
     pub folder_id: Option<i32> = .None
@@ -6787,6 +6912,7 @@ pub fn tl.types.UpdateReadHistoryInbox.read(mut r: tl.Reader) -> tl.types.Update
     let r_pts_count = r.i32()?
     tl.types.UpdateReadHistoryInbox { folder_id: r_folder_id, peer: r_peer, top_msg_id: r_top_msg_id, max_id: r_max_id, still_unread_count: r_still_unread_count, pts: r_pts, pts_count: r_pts_count,  }
 }
+pub fn tl.types.UpdateReadHistoryInbox.id() -> u32 { 0x9E84BC99 }
 /// `updateReadHistoryOutbox`
 pub struct tl.types.UpdateReadHistoryOutbox {
     pub peer: tl.enums.Peer
@@ -6808,6 +6934,7 @@ pub fn tl.types.UpdateReadHistoryOutbox.read(mut r: tl.Reader) -> tl.types.Updat
     let r_pts_count = r.i32()?
     tl.types.UpdateReadHistoryOutbox { peer: r_peer, max_id: r_max_id, pts: r_pts, pts_count: r_pts_count,  }
 }
+pub fn tl.types.UpdateReadHistoryOutbox.id() -> u32 { 0x2F2F21BF }
 /// `updateWebPage`
 pub struct tl.types.UpdateWebPage {
     /// Serialized `tl.enums.WebPage`.
@@ -6827,6 +6954,7 @@ pub fn tl.types.UpdateWebPage.read(mut r: tl.Reader) -> tl.types.UpdateWebPage f
     let r_pts_count = r.i32()?
     tl.types.UpdateWebPage { webpage: r_webpage, pts: r_pts, pts_count: r_pts_count,  }
 }
+pub fn tl.types.UpdateWebPage.id() -> u32 { 0x7F891213 }
 /// `updateReadMessagesContents`
 pub struct tl.types.UpdateReadMessagesContents {
     pub messages: Vec<i32>
@@ -6852,6 +6980,7 @@ pub fn tl.types.UpdateReadMessagesContents.read(mut r: tl.Reader) -> tl.types.Up
     let r_date: Option<i32> = if r_flags & (1 << 0) != 0 { .Some(r.i32()?) } else { .None }
     tl.types.UpdateReadMessagesContents { messages: r_messages, pts: r_pts, pts_count: r_pts_count, date: r_date,  }
 }
+pub fn tl.types.UpdateReadMessagesContents.id() -> u32 { 0xF8227181 }
 /// `updateChannelTooLong`
 pub struct tl.types.UpdateChannelTooLong {
     pub channel_id: i64
@@ -6879,6 +7008,7 @@ pub fn tl.types.UpdateChannelTooLong.read(mut r: tl.Reader) -> tl.types.UpdateCh
     let r_last_msg_date: Option<i32> = if r_flags & (1 << 1) != 0 { .Some(r.i32()?) } else { .None }
     tl.types.UpdateChannelTooLong { channel_id: r_channel_id, pts: r_pts, last_msg_id: r_last_msg_id, last_msg_date: r_last_msg_date,  }
 }
+pub fn tl.types.UpdateChannelTooLong.id() -> u32 { 0x0F4E4E5A }
 /// `updateChannel`
 pub struct tl.types.UpdateChannel {
     pub channel_id: i64
@@ -6891,6 +7021,7 @@ pub fn tl.types.UpdateChannel.read(mut r: tl.Reader) -> tl.types.UpdateChannel f
     let r_channel_id = r.i64()?
     tl.types.UpdateChannel { channel_id: r_channel_id,  }
 }
+pub fn tl.types.UpdateChannel.id() -> u32 { 0x635B4C09 }
 /// `updateNewChannelMessage`
 pub struct tl.types.UpdateNewChannelMessage {
     pub message: tl.enums.Message
@@ -6909,6 +7040,7 @@ pub fn tl.types.UpdateNewChannelMessage.read(mut r: tl.Reader) -> tl.types.Updat
     let r_pts_count = r.i32()?
     tl.types.UpdateNewChannelMessage { message: r_message, pts: r_pts, pts_count: r_pts_count,  }
 }
+pub fn tl.types.UpdateNewChannelMessage.id() -> u32 { 0x62BA04D9 }
 /// `updateReadChannelInbox`
 pub struct tl.types.UpdateReadChannelInbox {
     pub folder_id: Option<i32> = .None
@@ -6937,6 +7069,7 @@ pub fn tl.types.UpdateReadChannelInbox.read(mut r: tl.Reader) -> tl.types.Update
     let r_pts = r.i32()?
     tl.types.UpdateReadChannelInbox { folder_id: r_folder_id, channel_id: r_channel_id, max_id: r_max_id, still_unread_count: r_still_unread_count, pts: r_pts,  }
 }
+pub fn tl.types.UpdateReadChannelInbox.id() -> u32 { 0x922E6E10 }
 /// `updateDeleteChannelMessages`
 pub struct tl.types.UpdateDeleteChannelMessages {
     pub channel_id: i64
@@ -6958,6 +7091,7 @@ pub fn tl.types.UpdateDeleteChannelMessages.read(mut r: tl.Reader) -> tl.types.U
     let r_pts_count = r.i32()?
     tl.types.UpdateDeleteChannelMessages { channel_id: r_channel_id, messages: r_messages, pts: r_pts, pts_count: r_pts_count,  }
 }
+pub fn tl.types.UpdateDeleteChannelMessages.id() -> u32 { 0xC32D5B12 }
 /// `updateChannelMessageViews`
 pub struct tl.types.UpdateChannelMessageViews {
     pub channel_id: i64
@@ -6976,6 +7110,7 @@ pub fn tl.types.UpdateChannelMessageViews.read(mut r: tl.Reader) -> tl.types.Upd
     let r_views = r.i32()?
     tl.types.UpdateChannelMessageViews { channel_id: r_channel_id, id: r_id, views: r_views,  }
 }
+pub fn tl.types.UpdateChannelMessageViews.id() -> u32 { 0xF226AC08 }
 /// `updateChatParticipantAdmin`
 pub struct tl.types.UpdateChatParticipantAdmin {
     pub chat_id: i64
@@ -6997,6 +7132,7 @@ pub fn tl.types.UpdateChatParticipantAdmin.read(mut r: tl.Reader) -> tl.types.Up
     let r_version = r.i32()?
     tl.types.UpdateChatParticipantAdmin { chat_id: r_chat_id, user_id: r_user_id, is_admin: r_is_admin, version: r_version,  }
 }
+pub fn tl.types.UpdateChatParticipantAdmin.id() -> u32 { 0xD7CA61A2 }
 /// `updateNewStickerSet`
 pub struct tl.types.UpdateNewStickerSet {
     pub stickerset: tl.enums.messages.StickerSet
@@ -7009,6 +7145,7 @@ pub fn tl.types.UpdateNewStickerSet.read(mut r: tl.Reader) -> tl.types.UpdateNew
     let r_stickerset = tl.enums.messages.StickerSet.read(mut r)?
     tl.types.UpdateNewStickerSet { stickerset: r_stickerset,  }
 }
+pub fn tl.types.UpdateNewStickerSet.id() -> u32 { 0x688A30AA }
 /// `updateStickerSetsOrder`
 pub struct tl.types.UpdateStickerSetsOrder {
     pub masks: bool = false
@@ -7030,6 +7167,7 @@ pub fn tl.types.UpdateStickerSetsOrder.read(mut r: tl.Reader) -> tl.types.Update
     let r_order = r.i64_vec()?
     tl.types.UpdateStickerSetsOrder { masks: r_masks, emojis: r_emojis, order: r_order,  }
 }
+pub fn tl.types.UpdateStickerSetsOrder.id() -> u32 { 0x0BB2D201 }
 /// `updateStickerSets`
 pub struct tl.types.UpdateStickerSets {
     pub masks: bool = false
@@ -7048,6 +7186,7 @@ pub fn tl.types.UpdateStickerSets.read(mut r: tl.Reader) -> tl.types.UpdateStick
     let r_emojis = r_flags & (1 << 1) != 0
     tl.types.UpdateStickerSets { masks: r_masks, emojis: r_emojis,  }
 }
+pub fn tl.types.UpdateStickerSets.id() -> u32 { 0x31C24808 }
 /// `updateBotInlineQuery`
 pub struct tl.types.UpdateBotInlineQuery {
     pub query_id: i64
@@ -7080,6 +7219,7 @@ pub fn tl.types.UpdateBotInlineQuery.read(mut r: tl.Reader) -> tl.types.UpdateBo
     let r_offset = r.str()?
     tl.types.UpdateBotInlineQuery { query_id: r_query_id, user_id: r_user_id, query: r_query, geo: r_geo, peer_type: r_peer_type, offset: r_offset,  }
 }
+pub fn tl.types.UpdateBotInlineQuery.id() -> u32 { 0x496F379C }
 /// `updateBotInlineSend`
 pub struct tl.types.UpdateBotInlineSend {
     pub user_id: i64
@@ -7109,6 +7249,7 @@ pub fn tl.types.UpdateBotInlineSend.read(mut r: tl.Reader) -> tl.types.UpdateBot
     let r_msg_id: Option<tl.enums.InputBotInlineMessageID> = if r_flags & (1 << 1) != 0 { .Some(tl.enums.InputBotInlineMessageID.read(mut r)?) } else { .None }
     tl.types.UpdateBotInlineSend { user_id: r_user_id, query: r_query, geo: r_geo, id: r_id, msg_id: r_msg_id,  }
 }
+pub fn tl.types.UpdateBotInlineSend.id() -> u32 { 0x12F12A07 }
 /// `updateEditChannelMessage`
 pub struct tl.types.UpdateEditChannelMessage {
     pub message: tl.enums.Message
@@ -7127,6 +7268,7 @@ pub fn tl.types.UpdateEditChannelMessage.read(mut r: tl.Reader) -> tl.types.Upda
     let r_pts_count = r.i32()?
     tl.types.UpdateEditChannelMessage { message: r_message, pts: r_pts, pts_count: r_pts_count,  }
 }
+pub fn tl.types.UpdateEditChannelMessage.id() -> u32 { 0x1B3F4DF7 }
 /// `updateBotCallbackQuery`
 pub struct tl.types.UpdateBotCallbackQuery {
     pub query_id: i64
@@ -7162,6 +7304,7 @@ pub fn tl.types.UpdateBotCallbackQuery.read(mut r: tl.Reader) -> tl.types.Update
     let r_game_short_name: Option<str> = if r_flags & (1 << 1) != 0 { .Some(r.str()?) } else { .None }
     tl.types.UpdateBotCallbackQuery { query_id: r_query_id, user_id: r_user_id, peer: r_peer, msg_id: r_msg_id, chat_instance: r_chat_instance, data: r_data, game_short_name: r_game_short_name,  }
 }
+pub fn tl.types.UpdateBotCallbackQuery.id() -> u32 { 0xB9CFC48D }
 /// `updateEditMessage`
 pub struct tl.types.UpdateEditMessage {
     pub message: tl.enums.Message
@@ -7180,6 +7323,7 @@ pub fn tl.types.UpdateEditMessage.read(mut r: tl.Reader) -> tl.types.UpdateEditM
     let r_pts_count = r.i32()?
     tl.types.UpdateEditMessage { message: r_message, pts: r_pts, pts_count: r_pts_count,  }
 }
+pub fn tl.types.UpdateEditMessage.id() -> u32 { 0xE40370A3 }
 /// `updateInlineBotCallbackQuery`
 pub struct tl.types.UpdateInlineBotCallbackQuery {
     pub query_id: i64
@@ -7212,6 +7356,7 @@ pub fn tl.types.UpdateInlineBotCallbackQuery.read(mut r: tl.Reader) -> tl.types.
     let r_game_short_name: Option<str> = if r_flags & (1 << 1) != 0 { .Some(r.str()?) } else { .None }
     tl.types.UpdateInlineBotCallbackQuery { query_id: r_query_id, user_id: r_user_id, msg_id: r_msg_id, chat_instance: r_chat_instance, data: r_data, game_short_name: r_game_short_name,  }
 }
+pub fn tl.types.UpdateInlineBotCallbackQuery.id() -> u32 { 0x691E9052 }
 /// `updateReadChannelOutbox`
 pub struct tl.types.UpdateReadChannelOutbox {
     pub channel_id: i64
@@ -7227,6 +7372,7 @@ pub fn tl.types.UpdateReadChannelOutbox.read(mut r: tl.Reader) -> tl.types.Updat
     let r_max_id = r.i32()?
     tl.types.UpdateReadChannelOutbox { channel_id: r_channel_id, max_id: r_max_id,  }
 }
+pub fn tl.types.UpdateReadChannelOutbox.id() -> u32 { 0xB75F99A9 }
 /// `updateDraftMessage`
 pub struct tl.types.UpdateDraftMessage {
     pub peer: tl.enums.Peer
@@ -7253,6 +7399,7 @@ pub fn tl.types.UpdateDraftMessage.read(mut r: tl.Reader) -> tl.types.UpdateDraf
     let r_draft = tl.enums.DraftMessage.read(mut r)?
     tl.types.UpdateDraftMessage { peer: r_peer, top_msg_id: r_top_msg_id, saved_peer_id: r_saved_peer_id, draft: r_draft,  }
 }
+pub fn tl.types.UpdateDraftMessage.id() -> u32 { 0xEDFC111E }
 /// `updateChannelWebPage`
 pub struct tl.types.UpdateChannelWebPage {
     pub channel_id: i64
@@ -7275,6 +7422,7 @@ pub fn tl.types.UpdateChannelWebPage.read(mut r: tl.Reader) -> tl.types.UpdateCh
     let r_pts_count = r.i32()?
     tl.types.UpdateChannelWebPage { channel_id: r_channel_id, webpage: r_webpage, pts: r_pts, pts_count: r_pts_count,  }
 }
+pub fn tl.types.UpdateChannelWebPage.id() -> u32 { 0x2F2BA99F }
 /// `updateDialogPinned`
 pub struct tl.types.UpdateDialogPinned {
     pub pinned: bool = false
@@ -7297,6 +7445,7 @@ pub fn tl.types.UpdateDialogPinned.read(mut r: tl.Reader) -> tl.types.UpdateDial
     let r_peer = tl.enums.DialogPeer.read(mut r)?
     tl.types.UpdateDialogPinned { pinned: r_pinned, folder_id: r_folder_id, peer: r_peer,  }
 }
+pub fn tl.types.UpdateDialogPinned.id() -> u32 { 0x6E6FE51C }
 /// `updatePinnedDialogs`
 pub struct tl.types.UpdatePinnedDialogs {
     pub folder_id: Option<i32> = .None
@@ -7317,6 +7466,7 @@ pub fn tl.types.UpdatePinnedDialogs.read(mut r: tl.Reader) -> tl.types.UpdatePin
     let r_order: Option<Vec<tl.enums.DialogPeer>> = if r_flags & (1 << 0) != 0 { .Some({ let v: Vec<tl.enums.DialogPeer> = []; for _ in 0..r.vec_len()? { v.push(tl.enums.DialogPeer.read(mut r)?) }; v }) } else { .None }
     tl.types.UpdatePinnedDialogs { folder_id: r_folder_id, order: r_order,  }
 }
+pub fn tl.types.UpdatePinnedDialogs.id() -> u32 { 0xFA0F3CA2 }
 /// `updateBotWebhookJSON`
 pub struct tl.types.UpdateBotWebhookJSON {
     pub data: tl.enums.DataJSON
@@ -7329,6 +7479,7 @@ pub fn tl.types.UpdateBotWebhookJSON.read(mut r: tl.Reader) -> tl.types.UpdateBo
     let r_data = tl.enums.DataJSON.read(mut r)?
     tl.types.UpdateBotWebhookJSON { data: r_data,  }
 }
+pub fn tl.types.UpdateBotWebhookJSON.id() -> u32 { 0x8317C0C3 }
 /// `updateBotWebhookJSONQuery`
 pub struct tl.types.UpdateBotWebhookJSONQuery {
     pub query_id: i64
@@ -7347,6 +7498,7 @@ pub fn tl.types.UpdateBotWebhookJSONQuery.read(mut r: tl.Reader) -> tl.types.Upd
     let r_timeout = r.i32()?
     tl.types.UpdateBotWebhookJSONQuery { query_id: r_query_id, data: r_data, timeout: r_timeout,  }
 }
+pub fn tl.types.UpdateBotWebhookJSONQuery.id() -> u32 { 0x9B9240A6 }
 /// `updateBotShippingQuery`
 pub struct tl.types.UpdateBotShippingQuery {
     pub query_id: i64
@@ -7368,6 +7520,7 @@ pub fn tl.types.UpdateBotShippingQuery.read(mut r: tl.Reader) -> tl.types.Update
     let r_shipping_address = tl.enums.PostAddress.read(mut r)?
     tl.types.UpdateBotShippingQuery { query_id: r_query_id, user_id: r_user_id, payload: r_payload, shipping_address: r_shipping_address,  }
 }
+pub fn tl.types.UpdateBotShippingQuery.id() -> u32 { 0xB5AEFD7D }
 /// `updateBotPrecheckoutQuery`
 pub struct tl.types.UpdateBotPrecheckoutQuery {
     pub query_id: i64
@@ -7403,6 +7556,7 @@ pub fn tl.types.UpdateBotPrecheckoutQuery.read(mut r: tl.Reader) -> tl.types.Upd
     let r_total_amount = r.i64()?
     tl.types.UpdateBotPrecheckoutQuery { query_id: r_query_id, user_id: r_user_id, payload: r_payload, info: r_info, shipping_option_id: r_shipping_option_id, currency: r_currency, total_amount: r_total_amount,  }
 }
+pub fn tl.types.UpdateBotPrecheckoutQuery.id() -> u32 { 0x8CAA9A96 }
 /// `updatePhoneCall`
 pub struct tl.types.UpdatePhoneCall {
     pub phone_call: tl.enums.PhoneCall
@@ -7415,6 +7569,7 @@ pub fn tl.types.UpdatePhoneCall.read(mut r: tl.Reader) -> tl.types.UpdatePhoneCa
     let r_phone_call = tl.enums.PhoneCall.read(mut r)?
     tl.types.UpdatePhoneCall { phone_call: r_phone_call,  }
 }
+pub fn tl.types.UpdatePhoneCall.id() -> u32 { 0xAB0F6B1E }
 /// `updateLangPackTooLong`
 pub struct tl.types.UpdateLangPackTooLong {
     pub lang_code: str
@@ -7427,6 +7582,7 @@ pub fn tl.types.UpdateLangPackTooLong.read(mut r: tl.Reader) -> tl.types.UpdateL
     let r_lang_code = r.str()?
     tl.types.UpdateLangPackTooLong { lang_code: r_lang_code,  }
 }
+pub fn tl.types.UpdateLangPackTooLong.id() -> u32 { 0x46560264 }
 /// `updateLangPack`
 pub struct tl.types.UpdateLangPack {
     pub difference: tl.enums.LangPackDifference
@@ -7439,6 +7595,7 @@ pub fn tl.types.UpdateLangPack.read(mut r: tl.Reader) -> tl.types.UpdateLangPack
     let r_difference = tl.enums.LangPackDifference.read(mut r)?
     tl.types.UpdateLangPack { difference: r_difference,  }
 }
+pub fn tl.types.UpdateLangPack.id() -> u32 { 0x56022F4D }
 /// `updateChannelReadMessagesContents`
 pub struct tl.types.UpdateChannelReadMessagesContents {
     pub channel_id: i64
@@ -7465,6 +7622,7 @@ pub fn tl.types.UpdateChannelReadMessagesContents.read(mut r: tl.Reader) -> tl.t
     let r_messages = r.i32_vec()?
     tl.types.UpdateChannelReadMessagesContents { channel_id: r_channel_id, top_msg_id: r_top_msg_id, saved_peer_id: r_saved_peer_id, messages: r_messages,  }
 }
+pub fn tl.types.UpdateChannelReadMessagesContents.id() -> u32 { 0x25F324F7 }
 /// `updateChannelAvailableMessages`
 pub struct tl.types.UpdateChannelAvailableMessages {
     pub channel_id: i64
@@ -7480,6 +7638,7 @@ pub fn tl.types.UpdateChannelAvailableMessages.read(mut r: tl.Reader) -> tl.type
     let r_available_min_id = r.i32()?
     tl.types.UpdateChannelAvailableMessages { channel_id: r_channel_id, available_min_id: r_available_min_id,  }
 }
+pub fn tl.types.UpdateChannelAvailableMessages.id() -> u32 { 0xB23FC698 }
 /// `updateDialogUnreadMark`
 pub struct tl.types.UpdateDialogUnreadMark {
     pub unread: bool = false
@@ -7502,6 +7661,7 @@ pub fn tl.types.UpdateDialogUnreadMark.read(mut r: tl.Reader) -> tl.types.Update
     let r_saved_peer_id: Option<tl.enums.Peer> = if r_flags & (1 << 1) != 0 { .Some(tl.enums.Peer.read(mut r)?) } else { .None }
     tl.types.UpdateDialogUnreadMark { unread: r_unread, peer: r_peer, saved_peer_id: r_saved_peer_id,  }
 }
+pub fn tl.types.UpdateDialogUnreadMark.id() -> u32 { 0xB658F23E }
 /// `updateMessagePoll`
 pub struct tl.types.UpdateMessagePoll {
     pub peer: Option<tl.enums.Peer> = .None
@@ -7536,6 +7696,7 @@ pub fn tl.types.UpdateMessagePoll.read(mut r: tl.Reader) -> tl.types.UpdateMessa
     let r_results = tl.enums.PollResults.read(mut r)?
     tl.types.UpdateMessagePoll { peer: r_peer, msg_id: r_msg_id, top_msg_id: r_top_msg_id, poll_id: r_poll_id, poll: r_poll, results: r_results,  }
 }
+pub fn tl.types.UpdateMessagePoll.id() -> u32 { 0xD64C522B }
 /// `updateChatDefaultBannedRights`
 pub struct tl.types.UpdateChatDefaultBannedRights {
     pub peer: tl.enums.Peer
@@ -7554,6 +7715,7 @@ pub fn tl.types.UpdateChatDefaultBannedRights.read(mut r: tl.Reader) -> tl.types
     let r_version = r.i32()?
     tl.types.UpdateChatDefaultBannedRights { peer: r_peer, default_banned_rights: r_default_banned_rights, version: r_version,  }
 }
+pub fn tl.types.UpdateChatDefaultBannedRights.id() -> u32 { 0x54C01850 }
 /// `updateFolderPeers`
 pub struct tl.types.UpdateFolderPeers {
     pub folder_peers: Vec<tl.enums.FolderPeer>
@@ -7572,6 +7734,7 @@ pub fn tl.types.UpdateFolderPeers.read(mut r: tl.Reader) -> tl.types.UpdateFolde
     let r_pts_count = r.i32()?
     tl.types.UpdateFolderPeers { folder_peers: r_folder_peers, pts: r_pts, pts_count: r_pts_count,  }
 }
+pub fn tl.types.UpdateFolderPeers.id() -> u32 { 0x19360DC0 }
 /// `updatePeerSettings`
 pub struct tl.types.UpdatePeerSettings {
     pub peer: tl.enums.Peer
@@ -7587,6 +7750,7 @@ pub fn tl.types.UpdatePeerSettings.read(mut r: tl.Reader) -> tl.types.UpdatePeer
     let r_settings = tl.enums.PeerSettings.read(mut r)?
     tl.types.UpdatePeerSettings { peer: r_peer, settings: r_settings,  }
 }
+pub fn tl.types.UpdatePeerSettings.id() -> u32 { 0x6A7E7366 }
 /// `updatePeerLocated`
 pub struct tl.types.UpdatePeerLocated {
     pub peers: Vec<tl.enums.PeerLocated>
@@ -7599,6 +7763,7 @@ pub fn tl.types.UpdatePeerLocated.read(mut r: tl.Reader) -> tl.types.UpdatePeerL
     let r_peers = { let v: Vec<tl.enums.PeerLocated> = []; for _ in 0..r.vec_len()? { v.push(tl.enums.PeerLocated.read(mut r)?) }; v }
     tl.types.UpdatePeerLocated { peers: r_peers,  }
 }
+pub fn tl.types.UpdatePeerLocated.id() -> u32 { 0xB4AFCFB0 }
 /// `updateNewScheduledMessage`
 pub struct tl.types.UpdateNewScheduledMessage {
     pub message: tl.enums.Message
@@ -7611,6 +7776,7 @@ pub fn tl.types.UpdateNewScheduledMessage.read(mut r: tl.Reader) -> tl.types.Upd
     let r_message = tl.enums.Message.read(mut r)?
     tl.types.UpdateNewScheduledMessage { message: r_message,  }
 }
+pub fn tl.types.UpdateNewScheduledMessage.id() -> u32 { 0x39A51DFB }
 /// `updateDeleteScheduledMessages`
 pub struct tl.types.UpdateDeleteScheduledMessages {
     pub peer: tl.enums.Peer
@@ -7633,6 +7799,7 @@ pub fn tl.types.UpdateDeleteScheduledMessages.read(mut r: tl.Reader) -> tl.types
     let r_sent_messages: Option<Vec<i32>> = if r_flags & (1 << 0) != 0 { .Some(r.i32_vec()?) } else { .None }
     tl.types.UpdateDeleteScheduledMessages { peer: r_peer, messages: r_messages, sent_messages: r_sent_messages,  }
 }
+pub fn tl.types.UpdateDeleteScheduledMessages.id() -> u32 { 0xF2A71983 }
 /// `updateTheme`
 pub struct tl.types.UpdateTheme {
     pub theme: tl.enums.Theme
@@ -7645,6 +7812,7 @@ pub fn tl.types.UpdateTheme.read(mut r: tl.Reader) -> tl.types.UpdateTheme from 
     let r_theme = tl.enums.Theme.read(mut r)?
     tl.types.UpdateTheme { theme: r_theme,  }
 }
+pub fn tl.types.UpdateTheme.id() -> u32 { 0x8216FBA3 }
 /// `updateGeoLiveViewed`
 pub struct tl.types.UpdateGeoLiveViewed {
     pub peer: tl.enums.Peer
@@ -7660,6 +7828,7 @@ pub fn tl.types.UpdateGeoLiveViewed.read(mut r: tl.Reader) -> tl.types.UpdateGeo
     let r_msg_id = r.i32()?
     tl.types.UpdateGeoLiveViewed { peer: r_peer, msg_id: r_msg_id,  }
 }
+pub fn tl.types.UpdateGeoLiveViewed.id() -> u32 { 0x871FB939 }
 /// `updateMessagePollVote`
 pub struct tl.types.UpdateMessagePollVote {
     pub poll_id: i64
@@ -7684,6 +7853,7 @@ pub fn tl.types.UpdateMessagePollVote.read(mut r: tl.Reader) -> tl.types.UpdateM
     let r_qts = r.i32()?
     tl.types.UpdateMessagePollVote { poll_id: r_poll_id, peer: r_peer, options: r_options, positions: r_positions, qts: r_qts,  }
 }
+pub fn tl.types.UpdateMessagePollVote.id() -> u32 { 0x7699F014 }
 /// `updateDialogFilter`
 pub struct tl.types.UpdateDialogFilter {
     pub id: i32
@@ -7703,6 +7873,7 @@ pub fn tl.types.UpdateDialogFilter.read(mut r: tl.Reader) -> tl.types.UpdateDial
     let r_filter: Option<tl.enums.DialogFilter> = if r_flags & (1 << 0) != 0 { .Some(tl.enums.DialogFilter.read(mut r)?) } else { .None }
     tl.types.UpdateDialogFilter { id: r_id, filter: r_filter,  }
 }
+pub fn tl.types.UpdateDialogFilter.id() -> u32 { 0x26FFDE7D }
 /// `updateDialogFilterOrder`
 pub struct tl.types.UpdateDialogFilterOrder {
     pub order: Vec<i32>
@@ -7715,6 +7886,7 @@ pub fn tl.types.UpdateDialogFilterOrder.read(mut r: tl.Reader) -> tl.types.Updat
     let r_order = r.i32_vec()?
     tl.types.UpdateDialogFilterOrder { order: r_order,  }
 }
+pub fn tl.types.UpdateDialogFilterOrder.id() -> u32 { 0xA5D72105 }
 /// `updatePhoneCallSignalingData`
 pub struct tl.types.UpdatePhoneCallSignalingData {
     pub phone_call_id: i64
@@ -7730,6 +7902,7 @@ pub fn tl.types.UpdatePhoneCallSignalingData.read(mut r: tl.Reader) -> tl.types.
     let r_data = r.bytes()?
     tl.types.UpdatePhoneCallSignalingData { phone_call_id: r_phone_call_id, data: r_data,  }
 }
+pub fn tl.types.UpdatePhoneCallSignalingData.id() -> u32 { 0x2661BF09 }
 /// `updateChannelMessageForwards`
 pub struct tl.types.UpdateChannelMessageForwards {
     pub channel_id: i64
@@ -7748,6 +7921,7 @@ pub fn tl.types.UpdateChannelMessageForwards.read(mut r: tl.Reader) -> tl.types.
     let r_forwards = r.i32()?
     tl.types.UpdateChannelMessageForwards { channel_id: r_channel_id, id: r_id, forwards: r_forwards,  }
 }
+pub fn tl.types.UpdateChannelMessageForwards.id() -> u32 { 0xD29A27F4 }
 /// `updateReadChannelDiscussionInbox`
 pub struct tl.types.UpdateReadChannelDiscussionInbox {
     pub channel_id: i64
@@ -7777,6 +7951,7 @@ pub fn tl.types.UpdateReadChannelDiscussionInbox.read(mut r: tl.Reader) -> tl.ty
     let r_broadcast_post: Option<i32> = if r_flags & (1 << 0) != 0 { .Some(r.i32()?) } else { .None }
     tl.types.UpdateReadChannelDiscussionInbox { channel_id: r_channel_id, top_msg_id: r_top_msg_id, read_max_id: r_read_max_id, broadcast_id: r_broadcast_id, broadcast_post: r_broadcast_post,  }
 }
+pub fn tl.types.UpdateReadChannelDiscussionInbox.id() -> u32 { 0xD6B19546 }
 /// `updateReadChannelDiscussionOutbox`
 pub struct tl.types.UpdateReadChannelDiscussionOutbox {
     pub channel_id: i64
@@ -7795,6 +7970,7 @@ pub fn tl.types.UpdateReadChannelDiscussionOutbox.read(mut r: tl.Reader) -> tl.t
     let r_read_max_id = r.i32()?
     tl.types.UpdateReadChannelDiscussionOutbox { channel_id: r_channel_id, top_msg_id: r_top_msg_id, read_max_id: r_read_max_id,  }
 }
+pub fn tl.types.UpdateReadChannelDiscussionOutbox.id() -> u32 { 0x695C9E7C }
 /// `updatePeerBlocked`
 pub struct tl.types.UpdatePeerBlocked {
     pub blocked: bool = false
@@ -7816,6 +7992,7 @@ pub fn tl.types.UpdatePeerBlocked.read(mut r: tl.Reader) -> tl.types.UpdatePeerB
     let r_peer_id = tl.enums.Peer.read(mut r)?
     tl.types.UpdatePeerBlocked { blocked: r_blocked, blocked_my_stories_from: r_blocked_my_stories_from, peer_id: r_peer_id,  }
 }
+pub fn tl.types.UpdatePeerBlocked.id() -> u32 { 0xEBE07752 }
 /// `updateChannelUserTyping`
 pub struct tl.types.UpdateChannelUserTyping {
     pub channel_id: i64
@@ -7841,6 +8018,7 @@ pub fn tl.types.UpdateChannelUserTyping.read(mut r: tl.Reader) -> tl.types.Updat
     let r_action = tl.enums.SendMessageAction.read(mut r)?
     tl.types.UpdateChannelUserTyping { channel_id: r_channel_id, top_msg_id: r_top_msg_id, from_id: r_from_id, action: r_action,  }
 }
+pub fn tl.types.UpdateChannelUserTyping.id() -> u32 { 0x8C88C923 }
 /// `updatePinnedMessages`
 pub struct tl.types.UpdatePinnedMessages {
     pub pinned: bool = false
@@ -7868,6 +8046,7 @@ pub fn tl.types.UpdatePinnedMessages.read(mut r: tl.Reader) -> tl.types.UpdatePi
     let r_pts_count = r.i32()?
     tl.types.UpdatePinnedMessages { pinned: r_pinned, peer: r_peer, messages: r_messages, pts: r_pts, pts_count: r_pts_count,  }
 }
+pub fn tl.types.UpdatePinnedMessages.id() -> u32 { 0xED85EAB5 }
 /// `updatePinnedChannelMessages`
 pub struct tl.types.UpdatePinnedChannelMessages {
     pub pinned: bool = false
@@ -7895,6 +8074,7 @@ pub fn tl.types.UpdatePinnedChannelMessages.read(mut r: tl.Reader) -> tl.types.U
     let r_pts_count = r.i32()?
     tl.types.UpdatePinnedChannelMessages { pinned: r_pinned, channel_id: r_channel_id, messages: r_messages, pts: r_pts, pts_count: r_pts_count,  }
 }
+pub fn tl.types.UpdatePinnedChannelMessages.id() -> u32 { 0x5BB98608 }
 /// `updateChat`
 pub struct tl.types.UpdateChat {
     pub chat_id: i64
@@ -7907,6 +8087,7 @@ pub fn tl.types.UpdateChat.read(mut r: tl.Reader) -> tl.types.UpdateChat from {}
     let r_chat_id = r.i64()?
     tl.types.UpdateChat { chat_id: r_chat_id,  }
 }
+pub fn tl.types.UpdateChat.id() -> u32 { 0xF89A6A4E }
 /// `updateGroupCallParticipants`
 pub struct tl.types.UpdateGroupCallParticipants {
     pub call: tl.enums.InputGroupCall
@@ -7925,6 +8106,7 @@ pub fn tl.types.UpdateGroupCallParticipants.read(mut r: tl.Reader) -> tl.types.U
     let r_version = r.i32()?
     tl.types.UpdateGroupCallParticipants { call: r_call, participants: r_participants, version: r_version,  }
 }
+pub fn tl.types.UpdateGroupCallParticipants.id() -> u32 { 0xF2EBDB4E }
 /// `updateGroupCall`
 pub struct tl.types.UpdateGroupCall {
     pub live_story: bool = false
@@ -7947,6 +8129,7 @@ pub fn tl.types.UpdateGroupCall.read(mut r: tl.Reader) -> tl.types.UpdateGroupCa
     let r_call = tl.enums.GroupCall.read(mut r)?
     tl.types.UpdateGroupCall { live_story: r_live_story, peer: r_peer, call: r_call,  }
 }
+pub fn tl.types.UpdateGroupCall.id() -> u32 { 0x9D2216E0 }
 /// `updatePeerHistoryTTL`
 pub struct tl.types.UpdatePeerHistoryTTL {
     pub peer: tl.enums.Peer
@@ -7966,6 +8149,7 @@ pub fn tl.types.UpdatePeerHistoryTTL.read(mut r: tl.Reader) -> tl.types.UpdatePe
     let r_ttl_period: Option<i32> = if r_flags & (1 << 0) != 0 { .Some(r.i32()?) } else { .None }
     tl.types.UpdatePeerHistoryTTL { peer: r_peer, ttl_period: r_ttl_period,  }
 }
+pub fn tl.types.UpdatePeerHistoryTTL.id() -> u32 { 0xBB9BB9A5 }
 /// `updateChatParticipant`
 pub struct tl.types.UpdateChatParticipant {
     pub chat_id: i64
@@ -8005,6 +8189,7 @@ pub fn tl.types.UpdateChatParticipant.read(mut r: tl.Reader) -> tl.types.UpdateC
     let r_qts = r.i32()?
     tl.types.UpdateChatParticipant { chat_id: r_chat_id, date: r_date, actor_id: r_actor_id, user_id: r_user_id, prev_participant: r_prev_participant, new_participant: r_new_participant, invite: r_invite, qts: r_qts,  }
 }
+pub fn tl.types.UpdateChatParticipant.id() -> u32 { 0xD087663A }
 /// `updateChannelParticipant`
 pub struct tl.types.UpdateChannelParticipant {
     pub via_chatlist: bool = false
@@ -8047,6 +8232,7 @@ pub fn tl.types.UpdateChannelParticipant.read(mut r: tl.Reader) -> tl.types.Upda
     let r_qts = r.i32()?
     tl.types.UpdateChannelParticipant { via_chatlist: r_via_chatlist, channel_id: r_channel_id, date: r_date, actor_id: r_actor_id, user_id: r_user_id, prev_participant: r_prev_participant, new_participant: r_new_participant, invite: r_invite, qts: r_qts,  }
 }
+pub fn tl.types.UpdateChannelParticipant.id() -> u32 { 0x985D3ABB }
 /// `updateBotStopped`
 pub struct tl.types.UpdateBotStopped {
     pub user_id: i64
@@ -8068,6 +8254,7 @@ pub fn tl.types.UpdateBotStopped.read(mut r: tl.Reader) -> tl.types.UpdateBotSto
     let r_qts = r.i32()?
     tl.types.UpdateBotStopped { user_id: r_user_id, date: r_date, stopped: r_stopped, qts: r_qts,  }
 }
+pub fn tl.types.UpdateBotStopped.id() -> u32 { 0xC4870A49 }
 /// `updateGroupCallConnection`
 pub struct tl.types.UpdateGroupCallConnection {
     pub presentation: bool = false
@@ -8086,6 +8273,7 @@ pub fn tl.types.UpdateGroupCallConnection.read(mut r: tl.Reader) -> tl.types.Upd
     let r_params = tl.enums.DataJSON.read(mut r)?
     tl.types.UpdateGroupCallConnection { presentation: r_presentation, params: r_params,  }
 }
+pub fn tl.types.UpdateGroupCallConnection.id() -> u32 { 0x0B783982 }
 /// `updateBotCommands`
 pub struct tl.types.UpdateBotCommands {
     pub peer: tl.enums.Peer
@@ -8104,6 +8292,7 @@ pub fn tl.types.UpdateBotCommands.read(mut r: tl.Reader) -> tl.types.UpdateBotCo
     let r_commands = { let v: Vec<tl.enums.BotCommand> = []; for _ in 0..r.vec_len()? { v.push(tl.enums.BotCommand.read(mut r)?) }; v }
     tl.types.UpdateBotCommands { peer: r_peer, bot_id: r_bot_id, commands: r_commands,  }
 }
+pub fn tl.types.UpdateBotCommands.id() -> u32 { 0x4D712F2E }
 /// `updatePendingJoinRequests`
 pub struct tl.types.UpdatePendingJoinRequests {
     pub peer: tl.enums.Peer
@@ -8122,6 +8311,7 @@ pub fn tl.types.UpdatePendingJoinRequests.read(mut r: tl.Reader) -> tl.types.Upd
     let r_recent_requesters = r.i64_vec()?
     tl.types.UpdatePendingJoinRequests { peer: r_peer, requests_pending: r_requests_pending, recent_requesters: r_recent_requesters,  }
 }
+pub fn tl.types.UpdatePendingJoinRequests.id() -> u32 { 0x7063C3DB }
 /// `updateBotChatInviteRequester`
 pub struct tl.types.UpdateBotChatInviteRequester {
     pub peer: tl.enums.Peer
@@ -8156,6 +8346,7 @@ pub fn tl.types.UpdateBotChatInviteRequester.read(mut r: tl.Reader) -> tl.types.
     let r_query_id: Option<i64> = if r_flags & (1 << 0) != 0 { .Some(r.i64()?) } else { .None }
     tl.types.UpdateBotChatInviteRequester { peer: r_peer, date: r_date, user_id: r_user_id, about: r_about, invite: r_invite, qts: r_qts, query_id: r_query_id,  }
 }
+pub fn tl.types.UpdateBotChatInviteRequester.id() -> u32 { 0x7CB34D79 }
 /// `updateMessageReactions`
 pub struct tl.types.UpdateMessageReactions {
     pub peer: tl.enums.Peer
@@ -8185,6 +8376,7 @@ pub fn tl.types.UpdateMessageReactions.read(mut r: tl.Reader) -> tl.types.Update
     let r_reactions = tl.enums.MessageReactions.read(mut r)?
     tl.types.UpdateMessageReactions { peer: r_peer, msg_id: r_msg_id, top_msg_id: r_top_msg_id, saved_peer_id: r_saved_peer_id, reactions: r_reactions,  }
 }
+pub fn tl.types.UpdateMessageReactions.id() -> u32 { 0x1E297BFA }
 /// `updateWebViewResultSent`
 pub struct tl.types.UpdateWebViewResultSent {
     pub query_id: i64
@@ -8197,6 +8389,7 @@ pub fn tl.types.UpdateWebViewResultSent.read(mut r: tl.Reader) -> tl.types.Updat
     let r_query_id = r.i64()?
     tl.types.UpdateWebViewResultSent { query_id: r_query_id,  }
 }
+pub fn tl.types.UpdateWebViewResultSent.id() -> u32 { 0x1592B79D }
 /// `updateBotMenuButton`
 pub struct tl.types.UpdateBotMenuButton {
     pub bot_id: i64
@@ -8212,6 +8405,7 @@ pub fn tl.types.UpdateBotMenuButton.read(mut r: tl.Reader) -> tl.types.UpdateBot
     let r_button = tl.enums.BotMenuButton.read(mut r)?
     tl.types.UpdateBotMenuButton { bot_id: r_bot_id, button: r_button,  }
 }
+pub fn tl.types.UpdateBotMenuButton.id() -> u32 { 0x14B85813 }
 /// `updateTranscribedAudio`
 pub struct tl.types.UpdateTranscribedAudio {
     pub pending: bool = false
@@ -8239,6 +8433,7 @@ pub fn tl.types.UpdateTranscribedAudio.read(mut r: tl.Reader) -> tl.types.Update
     let r_text = r.str()?
     tl.types.UpdateTranscribedAudio { pending: r_pending, peer: r_peer, msg_id: r_msg_id, transcription_id: r_transcription_id, text: r_text,  }
 }
+pub fn tl.types.UpdateTranscribedAudio.id() -> u32 { 0x0084CD5A }
 /// `updateUserEmojiStatus`
 pub struct tl.types.UpdateUserEmojiStatus {
     pub user_id: i64
@@ -8254,6 +8449,7 @@ pub fn tl.types.UpdateUserEmojiStatus.read(mut r: tl.Reader) -> tl.types.UpdateU
     let r_emoji_status = tl.enums.EmojiStatus.read(mut r)?
     tl.types.UpdateUserEmojiStatus { user_id: r_user_id, emoji_status: r_emoji_status,  }
 }
+pub fn tl.types.UpdateUserEmojiStatus.id() -> u32 { 0x28373599 }
 /// `updateMoveStickerSetToTop`
 pub struct tl.types.UpdateMoveStickerSetToTop {
     pub masks: bool = false
@@ -8275,6 +8471,7 @@ pub fn tl.types.UpdateMoveStickerSetToTop.read(mut r: tl.Reader) -> tl.types.Upd
     let r_stickerset = r.i64()?
     tl.types.UpdateMoveStickerSetToTop { masks: r_masks, emojis: r_emojis, stickerset: r_stickerset,  }
 }
+pub fn tl.types.UpdateMoveStickerSetToTop.id() -> u32 { 0x86FCCF85 }
 /// `updateMessageExtendedMedia`
 pub struct tl.types.UpdateMessageExtendedMedia {
     pub peer: tl.enums.Peer
@@ -8293,6 +8490,7 @@ pub fn tl.types.UpdateMessageExtendedMedia.read(mut r: tl.Reader) -> tl.types.Up
     let r_extended_media = { let v: Vec<tl.enums.MessageExtendedMedia> = []; for _ in 0..r.vec_len()? { v.push(tl.enums.MessageExtendedMedia.read(mut r)?) }; v }
     tl.types.UpdateMessageExtendedMedia { peer: r_peer, msg_id: r_msg_id, extended_media: r_extended_media,  }
 }
+pub fn tl.types.UpdateMessageExtendedMedia.id() -> u32 { 0xD5A41724 }
 /// `updateUser`
 pub struct tl.types.UpdateUser {
     pub user_id: i64
@@ -8305,6 +8503,7 @@ pub fn tl.types.UpdateUser.read(mut r: tl.Reader) -> tl.types.UpdateUser from {}
     let r_user_id = r.i64()?
     tl.types.UpdateUser { user_id: r_user_id,  }
 }
+pub fn tl.types.UpdateUser.id() -> u32 { 0x20529438 }
 /// `updateStory`
 pub struct tl.types.UpdateStory {
     pub peer: tl.enums.Peer
@@ -8321,6 +8520,7 @@ pub fn tl.types.UpdateStory.read(mut r: tl.Reader) -> tl.types.UpdateStory from 
     let r_story = tl.enums.StoryItem.read_raw(mut r)?
     tl.types.UpdateStory { peer: r_peer, story: r_story,  }
 }
+pub fn tl.types.UpdateStory.id() -> u32 { 0x75B3B798 }
 /// `updateReadStories`
 pub struct tl.types.UpdateReadStories {
     pub peer: tl.enums.Peer
@@ -8336,6 +8536,7 @@ pub fn tl.types.UpdateReadStories.read(mut r: tl.Reader) -> tl.types.UpdateReadS
     let r_max_id = r.i32()?
     tl.types.UpdateReadStories { peer: r_peer, max_id: r_max_id,  }
 }
+pub fn tl.types.UpdateReadStories.id() -> u32 { 0xF74E932B }
 /// `updateStoryID`
 pub struct tl.types.UpdateStoryID {
     pub id: i32
@@ -8351,6 +8552,7 @@ pub fn tl.types.UpdateStoryID.read(mut r: tl.Reader) -> tl.types.UpdateStoryID f
     let r_random_id = r.i64()?
     tl.types.UpdateStoryID { id: r_id, random_id: r_random_id,  }
 }
+pub fn tl.types.UpdateStoryID.id() -> u32 { 0x1BF335B9 }
 /// `updateStoriesStealthMode`
 pub struct tl.types.UpdateStoriesStealthMode {
     pub stealth_mode: tl.enums.StoriesStealthMode
@@ -8363,6 +8565,7 @@ pub fn tl.types.UpdateStoriesStealthMode.read(mut r: tl.Reader) -> tl.types.Upda
     let r_stealth_mode = tl.enums.StoriesStealthMode.read(mut r)?
     tl.types.UpdateStoriesStealthMode { stealth_mode: r_stealth_mode,  }
 }
+pub fn tl.types.UpdateStoriesStealthMode.id() -> u32 { 0x2C084DC1 }
 /// `updateSentStoryReaction`
 pub struct tl.types.UpdateSentStoryReaction {
     pub peer: tl.enums.Peer
@@ -8381,6 +8584,7 @@ pub fn tl.types.UpdateSentStoryReaction.read(mut r: tl.Reader) -> tl.types.Updat
     let r_reaction = tl.enums.Reaction.read(mut r)?
     tl.types.UpdateSentStoryReaction { peer: r_peer, story_id: r_story_id, reaction: r_reaction,  }
 }
+pub fn tl.types.UpdateSentStoryReaction.id() -> u32 { 0x7D627683 }
 /// `updateBotChatBoost`
 pub struct tl.types.UpdateBotChatBoost {
     pub peer: tl.enums.Peer
@@ -8399,6 +8603,7 @@ pub fn tl.types.UpdateBotChatBoost.read(mut r: tl.Reader) -> tl.types.UpdateBotC
     let r_qts = r.i32()?
     tl.types.UpdateBotChatBoost { peer: r_peer, boost: r_boost, qts: r_qts,  }
 }
+pub fn tl.types.UpdateBotChatBoost.id() -> u32 { 0x904DD49C }
 /// `updateChannelViewForumAsMessages`
 pub struct tl.types.UpdateChannelViewForumAsMessages {
     pub channel_id: i64
@@ -8414,6 +8619,7 @@ pub fn tl.types.UpdateChannelViewForumAsMessages.read(mut r: tl.Reader) -> tl.ty
     let r_enabled = r.bool()?
     tl.types.UpdateChannelViewForumAsMessages { channel_id: r_channel_id, enabled: r_enabled,  }
 }
+pub fn tl.types.UpdateChannelViewForumAsMessages.id() -> u32 { 0x07B68920 }
 /// `updatePeerWallpaper`
 pub struct tl.types.UpdatePeerWallpaper {
     pub wallpaper_overridden: bool = false
@@ -8436,6 +8642,7 @@ pub fn tl.types.UpdatePeerWallpaper.read(mut r: tl.Reader) -> tl.types.UpdatePee
     let r_wallpaper: Option<tl.enums.WallPaper> = if r_flags & (1 << 0) != 0 { .Some(tl.enums.WallPaper.read(mut r)?) } else { .None }
     tl.types.UpdatePeerWallpaper { wallpaper_overridden: r_wallpaper_overridden, peer: r_peer, wallpaper: r_wallpaper,  }
 }
+pub fn tl.types.UpdatePeerWallpaper.id() -> u32 { 0xAE3F101D }
 /// `updateBotMessageReaction`
 pub struct tl.types.UpdateBotMessageReaction {
     pub peer: tl.enums.Peer
@@ -8466,6 +8673,7 @@ pub fn tl.types.UpdateBotMessageReaction.read(mut r: tl.Reader) -> tl.types.Upda
     let r_qts = r.i32()?
     tl.types.UpdateBotMessageReaction { peer: r_peer, msg_id: r_msg_id, date: r_date, actor: r_actor, old_reactions: r_old_reactions, new_reactions: r_new_reactions, qts: r_qts,  }
 }
+pub fn tl.types.UpdateBotMessageReaction.id() -> u32 { 0xAC21D3CE }
 /// `updateBotMessageReactions`
 pub struct tl.types.UpdateBotMessageReactions {
     pub peer: tl.enums.Peer
@@ -8490,6 +8698,7 @@ pub fn tl.types.UpdateBotMessageReactions.read(mut r: tl.Reader) -> tl.types.Upd
     let r_qts = r.i32()?
     tl.types.UpdateBotMessageReactions { peer: r_peer, msg_id: r_msg_id, date: r_date, reactions: r_reactions, qts: r_qts,  }
 }
+pub fn tl.types.UpdateBotMessageReactions.id() -> u32 { 0x09CB7759 }
 /// `updateSavedDialogPinned`
 pub struct tl.types.UpdateSavedDialogPinned {
     pub pinned: bool = false
@@ -8508,6 +8717,7 @@ pub fn tl.types.UpdateSavedDialogPinned.read(mut r: tl.Reader) -> tl.types.Updat
     let r_peer = tl.enums.DialogPeer.read(mut r)?
     tl.types.UpdateSavedDialogPinned { pinned: r_pinned, peer: r_peer,  }
 }
+pub fn tl.types.UpdateSavedDialogPinned.id() -> u32 { 0xAEAF9E74 }
 /// `updatePinnedSavedDialogs`
 pub struct tl.types.UpdatePinnedSavedDialogs {
     pub order: Option<Vec<tl.enums.DialogPeer>> = .None
@@ -8524,6 +8734,7 @@ pub fn tl.types.UpdatePinnedSavedDialogs.read(mut r: tl.Reader) -> tl.types.Upda
     let r_order: Option<Vec<tl.enums.DialogPeer>> = if r_flags & (1 << 0) != 0 { .Some({ let v: Vec<tl.enums.DialogPeer> = []; for _ in 0..r.vec_len()? { v.push(tl.enums.DialogPeer.read(mut r)?) }; v }) } else { .None }
     tl.types.UpdatePinnedSavedDialogs { order: r_order,  }
 }
+pub fn tl.types.UpdatePinnedSavedDialogs.id() -> u32 { 0x686C85A6 }
 /// `updateSmsJob`
 pub struct tl.types.UpdateSmsJob {
     pub job_id: str
@@ -8536,6 +8747,7 @@ pub fn tl.types.UpdateSmsJob.read(mut r: tl.Reader) -> tl.types.UpdateSmsJob fro
     let r_job_id = r.str()?
     tl.types.UpdateSmsJob { job_id: r_job_id,  }
 }
+pub fn tl.types.UpdateSmsJob.id() -> u32 { 0xF16269D4 }
 /// `updateQuickReplies`
 pub struct tl.types.UpdateQuickReplies {
     pub quick_replies: Vec<tl.enums.QuickReply>
@@ -8548,6 +8760,7 @@ pub fn tl.types.UpdateQuickReplies.read(mut r: tl.Reader) -> tl.types.UpdateQuic
     let r_quick_replies = { let v: Vec<tl.enums.QuickReply> = []; for _ in 0..r.vec_len()? { v.push(tl.enums.QuickReply.read(mut r)?) }; v }
     tl.types.UpdateQuickReplies { quick_replies: r_quick_replies,  }
 }
+pub fn tl.types.UpdateQuickReplies.id() -> u32 { 0xF9470AB2 }
 /// `updateNewQuickReply`
 pub struct tl.types.UpdateNewQuickReply {
     pub quick_reply: tl.enums.QuickReply
@@ -8560,6 +8773,7 @@ pub fn tl.types.UpdateNewQuickReply.read(mut r: tl.Reader) -> tl.types.UpdateNew
     let r_quick_reply = tl.enums.QuickReply.read(mut r)?
     tl.types.UpdateNewQuickReply { quick_reply: r_quick_reply,  }
 }
+pub fn tl.types.UpdateNewQuickReply.id() -> u32 { 0xF53DA717 }
 /// `updateDeleteQuickReply`
 pub struct tl.types.UpdateDeleteQuickReply {
     pub shortcut_id: i32
@@ -8572,6 +8786,7 @@ pub fn tl.types.UpdateDeleteQuickReply.read(mut r: tl.Reader) -> tl.types.Update
     let r_shortcut_id = r.i32()?
     tl.types.UpdateDeleteQuickReply { shortcut_id: r_shortcut_id,  }
 }
+pub fn tl.types.UpdateDeleteQuickReply.id() -> u32 { 0x53E6F1EC }
 /// `updateQuickReplyMessage`
 pub struct tl.types.UpdateQuickReplyMessage {
     pub message: tl.enums.Message
@@ -8584,6 +8799,7 @@ pub fn tl.types.UpdateQuickReplyMessage.read(mut r: tl.Reader) -> tl.types.Updat
     let r_message = tl.enums.Message.read(mut r)?
     tl.types.UpdateQuickReplyMessage { message: r_message,  }
 }
+pub fn tl.types.UpdateQuickReplyMessage.id() -> u32 { 0x3E050D0F }
 /// `updateDeleteQuickReplyMessages`
 pub struct tl.types.UpdateDeleteQuickReplyMessages {
     pub shortcut_id: i32
@@ -8599,6 +8815,7 @@ pub fn tl.types.UpdateDeleteQuickReplyMessages.read(mut r: tl.Reader) -> tl.type
     let r_messages = r.i32_vec()?
     tl.types.UpdateDeleteQuickReplyMessages { shortcut_id: r_shortcut_id, messages: r_messages,  }
 }
+pub fn tl.types.UpdateDeleteQuickReplyMessages.id() -> u32 { 0x566FE7CD }
 /// `updateBotBusinessConnect`
 pub struct tl.types.UpdateBotBusinessConnect {
     pub connection: tl.enums.BotBusinessConnection
@@ -8614,6 +8831,7 @@ pub fn tl.types.UpdateBotBusinessConnect.read(mut r: tl.Reader) -> tl.types.Upda
     let r_qts = r.i32()?
     tl.types.UpdateBotBusinessConnect { connection: r_connection, qts: r_qts,  }
 }
+pub fn tl.types.UpdateBotBusinessConnect.id() -> u32 { 0x8AE5C97A }
 /// `updateBotNewBusinessMessage`
 pub struct tl.types.UpdateBotNewBusinessMessage {
     pub connection_id: str
@@ -8639,6 +8857,7 @@ pub fn tl.types.UpdateBotNewBusinessMessage.read(mut r: tl.Reader) -> tl.types.U
     let r_qts = r.i32()?
     tl.types.UpdateBotNewBusinessMessage { connection_id: r_connection_id, message: r_message, reply_to_message: r_reply_to_message, qts: r_qts,  }
 }
+pub fn tl.types.UpdateBotNewBusinessMessage.id() -> u32 { 0x9DDB347C }
 /// `updateBotEditBusinessMessage`
 pub struct tl.types.UpdateBotEditBusinessMessage {
     pub connection_id: str
@@ -8664,6 +8883,7 @@ pub fn tl.types.UpdateBotEditBusinessMessage.read(mut r: tl.Reader) -> tl.types.
     let r_qts = r.i32()?
     tl.types.UpdateBotEditBusinessMessage { connection_id: r_connection_id, message: r_message, reply_to_message: r_reply_to_message, qts: r_qts,  }
 }
+pub fn tl.types.UpdateBotEditBusinessMessage.id() -> u32 { 0x07DF587C }
 /// `updateBotDeleteBusinessMessage`
 pub struct tl.types.UpdateBotDeleteBusinessMessage {
     pub connection_id: str
@@ -8685,6 +8905,7 @@ pub fn tl.types.UpdateBotDeleteBusinessMessage.read(mut r: tl.Reader) -> tl.type
     let r_qts = r.i32()?
     tl.types.UpdateBotDeleteBusinessMessage { connection_id: r_connection_id, peer: r_peer, messages: r_messages, qts: r_qts,  }
 }
+pub fn tl.types.UpdateBotDeleteBusinessMessage.id() -> u32 { 0xA02A982E }
 /// `updateNewStoryReaction`
 pub struct tl.types.UpdateNewStoryReaction {
     pub story_id: i32
@@ -8703,6 +8924,7 @@ pub fn tl.types.UpdateNewStoryReaction.read(mut r: tl.Reader) -> tl.types.Update
     let r_reaction = tl.enums.Reaction.read(mut r)?
     tl.types.UpdateNewStoryReaction { story_id: r_story_id, peer: r_peer, reaction: r_reaction,  }
 }
+pub fn tl.types.UpdateNewStoryReaction.id() -> u32 { 0x1824E40B }
 /// `updateStarsBalance`
 pub struct tl.types.UpdateStarsBalance {
     pub balance: tl.enums.StarsAmount
@@ -8715,6 +8937,7 @@ pub fn tl.types.UpdateStarsBalance.read(mut r: tl.Reader) -> tl.types.UpdateStar
     let r_balance = tl.enums.StarsAmount.read(mut r)?
     tl.types.UpdateStarsBalance { balance: r_balance,  }
 }
+pub fn tl.types.UpdateStarsBalance.id() -> u32 { 0x4E80A379 }
 /// `updateBusinessBotCallbackQuery`
 pub struct tl.types.UpdateBusinessBotCallbackQuery {
     pub query_id: i64
@@ -8750,6 +8973,7 @@ pub fn tl.types.UpdateBusinessBotCallbackQuery.read(mut r: tl.Reader) -> tl.type
     let r_data: Option<Vec<u8>> = if r_flags & (1 << 0) != 0 { .Some(r.bytes()?) } else { .None }
     tl.types.UpdateBusinessBotCallbackQuery { query_id: r_query_id, user_id: r_user_id, connection_id: r_connection_id, message: r_message, reply_to_message: r_reply_to_message, chat_instance: r_chat_instance, data: r_data,  }
 }
+pub fn tl.types.UpdateBusinessBotCallbackQuery.id() -> u32 { 0x1EA2FDA7 }
 /// `updateStarsRevenueStatus`
 pub struct tl.types.UpdateStarsRevenueStatus {
     pub peer: tl.enums.Peer
@@ -8765,6 +8989,7 @@ pub fn tl.types.UpdateStarsRevenueStatus.read(mut r: tl.Reader) -> tl.types.Upda
     let r_status = tl.enums.StarsRevenueStatus.read(mut r)?
     tl.types.UpdateStarsRevenueStatus { peer: r_peer, status: r_status,  }
 }
+pub fn tl.types.UpdateStarsRevenueStatus.id() -> u32 { 0xA584B019 }
 /// `updateBotPurchasedPaidMedia`
 pub struct tl.types.UpdateBotPurchasedPaidMedia {
     pub user_id: i64
@@ -8783,6 +9008,7 @@ pub fn tl.types.UpdateBotPurchasedPaidMedia.read(mut r: tl.Reader) -> tl.types.U
     let r_qts = r.i32()?
     tl.types.UpdateBotPurchasedPaidMedia { user_id: r_user_id, payload: r_payload, qts: r_qts,  }
 }
+pub fn tl.types.UpdateBotPurchasedPaidMedia.id() -> u32 { 0x283BD312 }
 /// `updatePaidReactionPrivacy`
 pub struct tl.types.UpdatePaidReactionPrivacy {
     pub private: tl.enums.PaidReactionPrivacy
@@ -8795,6 +9021,7 @@ pub fn tl.types.UpdatePaidReactionPrivacy.read(mut r: tl.Reader) -> tl.types.Upd
     let r_private = tl.enums.PaidReactionPrivacy.read(mut r)?
     tl.types.UpdatePaidReactionPrivacy { private: r_private,  }
 }
+pub fn tl.types.UpdatePaidReactionPrivacy.id() -> u32 { 0x8B725FCE }
 /// `updateSentPhoneCode`
 pub struct tl.types.UpdateSentPhoneCode {
     pub sent_code: tl.enums.auth.SentCode
@@ -8807,6 +9034,7 @@ pub fn tl.types.UpdateSentPhoneCode.read(mut r: tl.Reader) -> tl.types.UpdateSen
     let r_sent_code = tl.enums.auth.SentCode.read(mut r)?
     tl.types.UpdateSentPhoneCode { sent_code: r_sent_code,  }
 }
+pub fn tl.types.UpdateSentPhoneCode.id() -> u32 { 0x504AA18F }
 /// `updateGroupCallChainBlocks`
 pub struct tl.types.UpdateGroupCallChainBlocks {
     pub call: tl.enums.InputGroupCall
@@ -8828,6 +9056,7 @@ pub fn tl.types.UpdateGroupCallChainBlocks.read(mut r: tl.Reader) -> tl.types.Up
     let r_next_offset = r.i32()?
     tl.types.UpdateGroupCallChainBlocks { call: r_call, sub_chain_id: r_sub_chain_id, blocks: r_blocks, next_offset: r_next_offset,  }
 }
+pub fn tl.types.UpdateGroupCallChainBlocks.id() -> u32 { 0xA477288F }
 /// `updateReadMonoForumInbox`
 pub struct tl.types.UpdateReadMonoForumInbox {
     pub channel_id: i64
@@ -8846,6 +9075,7 @@ pub fn tl.types.UpdateReadMonoForumInbox.read(mut r: tl.Reader) -> tl.types.Upda
     let r_read_max_id = r.i32()?
     tl.types.UpdateReadMonoForumInbox { channel_id: r_channel_id, saved_peer_id: r_saved_peer_id, read_max_id: r_read_max_id,  }
 }
+pub fn tl.types.UpdateReadMonoForumInbox.id() -> u32 { 0x77B0E372 }
 /// `updateReadMonoForumOutbox`
 pub struct tl.types.UpdateReadMonoForumOutbox {
     pub channel_id: i64
@@ -8864,6 +9094,7 @@ pub fn tl.types.UpdateReadMonoForumOutbox.read(mut r: tl.Reader) -> tl.types.Upd
     let r_read_max_id = r.i32()?
     tl.types.UpdateReadMonoForumOutbox { channel_id: r_channel_id, saved_peer_id: r_saved_peer_id, read_max_id: r_read_max_id,  }
 }
+pub fn tl.types.UpdateReadMonoForumOutbox.id() -> u32 { 0xA4A79376 }
 /// `updateMonoForumNoPaidException`
 pub struct tl.types.UpdateMonoForumNoPaidException {
     pub exception: bool = false
@@ -8885,6 +9116,7 @@ pub fn tl.types.UpdateMonoForumNoPaidException.read(mut r: tl.Reader) -> tl.type
     let r_saved_peer_id = tl.enums.Peer.read(mut r)?
     tl.types.UpdateMonoForumNoPaidException { exception: r_exception, channel_id: r_channel_id, saved_peer_id: r_saved_peer_id,  }
 }
+pub fn tl.types.UpdateMonoForumNoPaidException.id() -> u32 { 0x9F812B08 }
 /// `updateGroupCallMessage`
 pub struct tl.types.UpdateGroupCallMessage {
     pub call: tl.enums.InputGroupCall
@@ -8900,6 +9132,7 @@ pub fn tl.types.UpdateGroupCallMessage.read(mut r: tl.Reader) -> tl.types.Update
     let r_message = tl.enums.GroupCallMessage.read(mut r)?
     tl.types.UpdateGroupCallMessage { call: r_call, message: r_message,  }
 }
+pub fn tl.types.UpdateGroupCallMessage.id() -> u32 { 0xD8326F0D }
 /// `updateGroupCallEncryptedMessage`
 pub struct tl.types.UpdateGroupCallEncryptedMessage {
     pub call: tl.enums.InputGroupCall
@@ -8918,6 +9151,7 @@ pub fn tl.types.UpdateGroupCallEncryptedMessage.read(mut r: tl.Reader) -> tl.typ
     let r_encrypted_message = r.bytes()?
     tl.types.UpdateGroupCallEncryptedMessage { call: r_call, from_id: r_from_id, encrypted_message: r_encrypted_message,  }
 }
+pub fn tl.types.UpdateGroupCallEncryptedMessage.id() -> u32 { 0xC957A766 }
 /// `updatePinnedForumTopic`
 pub struct tl.types.UpdatePinnedForumTopic {
     pub pinned: bool = false
@@ -8939,6 +9173,7 @@ pub fn tl.types.UpdatePinnedForumTopic.read(mut r: tl.Reader) -> tl.types.Update
     let r_topic_id = r.i32()?
     tl.types.UpdatePinnedForumTopic { pinned: r_pinned, peer: r_peer, topic_id: r_topic_id,  }
 }
+pub fn tl.types.UpdatePinnedForumTopic.id() -> u32 { 0x683B2C52 }
 /// `updatePinnedForumTopics`
 pub struct tl.types.UpdatePinnedForumTopics {
     pub peer: tl.enums.Peer
@@ -8958,6 +9193,7 @@ pub fn tl.types.UpdatePinnedForumTopics.read(mut r: tl.Reader) -> tl.types.Updat
     let r_order: Option<Vec<i32>> = if r_flags & (1 << 0) != 0 { .Some(r.i32_vec()?) } else { .None }
     tl.types.UpdatePinnedForumTopics { peer: r_peer, order: r_order,  }
 }
+pub fn tl.types.UpdatePinnedForumTopics.id() -> u32 { 0xDEF143D0 }
 /// `updateDeleteGroupCallMessages`
 pub struct tl.types.UpdateDeleteGroupCallMessages {
     pub call: tl.enums.InputGroupCall
@@ -8973,6 +9209,7 @@ pub fn tl.types.UpdateDeleteGroupCallMessages.read(mut r: tl.Reader) -> tl.types
     let r_messages = r.i32_vec()?
     tl.types.UpdateDeleteGroupCallMessages { call: r_call, messages: r_messages,  }
 }
+pub fn tl.types.UpdateDeleteGroupCallMessages.id() -> u32 { 0x3E85E92C }
 /// `updateStarGiftAuctionState`
 pub struct tl.types.UpdateStarGiftAuctionState {
     pub gift_id: i64
@@ -8988,6 +9225,7 @@ pub fn tl.types.UpdateStarGiftAuctionState.read(mut r: tl.Reader) -> tl.types.Up
     let r_state = tl.enums.StarGiftAuctionState.read(mut r)?
     tl.types.UpdateStarGiftAuctionState { gift_id: r_gift_id, state: r_state,  }
 }
+pub fn tl.types.UpdateStarGiftAuctionState.id() -> u32 { 0x48E246C2 }
 /// `updateStarGiftAuctionUserState`
 pub struct tl.types.UpdateStarGiftAuctionUserState {
     pub gift_id: i64
@@ -9003,6 +9241,7 @@ pub fn tl.types.UpdateStarGiftAuctionUserState.read(mut r: tl.Reader) -> tl.type
     let r_user_state = tl.enums.StarGiftAuctionUserState.read(mut r)?
     tl.types.UpdateStarGiftAuctionUserState { gift_id: r_gift_id, user_state: r_user_state,  }
 }
+pub fn tl.types.UpdateStarGiftAuctionUserState.id() -> u32 { 0xDC58F31E }
 /// `updateEmojiGameInfo`
 pub struct tl.types.UpdateEmojiGameInfo {
     pub info: tl.enums.messages.EmojiGameInfo
@@ -9015,6 +9254,7 @@ pub fn tl.types.UpdateEmojiGameInfo.read(mut r: tl.Reader) -> tl.types.UpdateEmo
     let r_info = tl.enums.messages.EmojiGameInfo.read(mut r)?
     tl.types.UpdateEmojiGameInfo { info: r_info,  }
 }
+pub fn tl.types.UpdateEmojiGameInfo.id() -> u32 { 0xFB9C547A }
 /// `updateChatParticipantRank`
 pub struct tl.types.UpdateChatParticipantRank {
     pub chat_id: i64
@@ -9036,6 +9276,7 @@ pub fn tl.types.UpdateChatParticipantRank.read(mut r: tl.Reader) -> tl.types.Upd
     let r_version = r.i32()?
     tl.types.UpdateChatParticipantRank { chat_id: r_chat_id, user_id: r_user_id, rank: r_rank, version: r_version,  }
 }
+pub fn tl.types.UpdateChatParticipantRank.id() -> u32 { 0xBD8367B9 }
 /// `updateManagedBot`
 pub struct tl.types.UpdateManagedBot {
     pub user_id: i64
@@ -9054,6 +9295,7 @@ pub fn tl.types.UpdateManagedBot.read(mut r: tl.Reader) -> tl.types.UpdateManage
     let r_qts = r.i32()?
     tl.types.UpdateManagedBot { user_id: r_user_id, bot_id: r_bot_id, qts: r_qts,  }
 }
+pub fn tl.types.UpdateManagedBot.id() -> u32 { 0x4880ED9A }
 /// `updateBotGuestChatQuery`
 pub struct tl.types.UpdateBotGuestChatQuery {
     pub query_id: i64
@@ -9079,6 +9321,7 @@ pub fn tl.types.UpdateBotGuestChatQuery.read(mut r: tl.Reader) -> tl.types.Updat
     let r_qts = r.i32()?
     tl.types.UpdateBotGuestChatQuery { query_id: r_query_id, message: r_message, reference_messages: r_reference_messages, qts: r_qts,  }
 }
+pub fn tl.types.UpdateBotGuestChatQuery.id() -> u32 { 0xCDD4093D }
 /// `updateJoinChatWebViewDecision`
 pub struct tl.types.UpdateJoinChatWebViewDecision {
     pub peer: tl.enums.Peer
@@ -9097,6 +9340,7 @@ pub fn tl.types.UpdateJoinChatWebViewDecision.read(mut r: tl.Reader) -> tl.types
     let r_result = tl.enums.JoinChatBotResult.read(mut r)?
     tl.types.UpdateJoinChatWebViewDecision { peer: r_peer, query_id: r_query_id, result: r_result,  }
 }
+pub fn tl.types.UpdateJoinChatWebViewDecision.id() -> u32 { 0xBDAC7E70 }
 /// `updateNewBotConnection`
 pub struct tl.types.UpdateNewBotConnection {
     pub confirmed: bool = false
@@ -9127,6 +9371,7 @@ pub fn tl.types.UpdateNewBotConnection.read(mut r: tl.Reader) -> tl.types.Update
     let r_location: Option<str> = if r_flags & (1 << 1) != 0 { .Some(r.str()?) } else { .None }
     tl.types.UpdateNewBotConnection { confirmed: r_confirmed, bot_id: r_bot_id, date: r_date, device: r_device, location: r_location,  }
 }
+pub fn tl.types.UpdateNewBotConnection.id() -> u32 { 0xB22083A6 }
 /// `updateWebBrowserSettings`
 pub struct tl.types.UpdateWebBrowserSettings {
     pub open_external_browser: bool = false
@@ -9145,6 +9390,7 @@ pub fn tl.types.UpdateWebBrowserSettings.read(mut r: tl.Reader) -> tl.types.Upda
     let r_display_close_button = r_flags & (1 << 1) != 0
     tl.types.UpdateWebBrowserSettings { open_external_browser: r_open_external_browser, display_close_button: r_display_close_button,  }
 }
+pub fn tl.types.UpdateWebBrowserSettings.id() -> u32 { 0xC39A2ADE }
 /// `updateWebBrowserException`
 pub struct tl.types.UpdateWebBrowserException {
     pub delete: bool = false
@@ -9167,6 +9413,7 @@ pub fn tl.types.UpdateWebBrowserException.read(mut r: tl.Reader) -> tl.types.Upd
     let r_exception = tl.enums.WebDomainException.read(mut r)?
     tl.types.UpdateWebBrowserException { delete: r_delete, open_external_browser: r_open_external_browser, exception: r_exception,  }
 }
+pub fn tl.types.UpdateWebBrowserException.id() -> u32 { 0x140502D1 }
 /// `updateNewEphemeralMessage`
 pub struct tl.types.UpdateNewEphemeralMessage {
     pub message: tl.enums.EphemeralMessage
@@ -9179,6 +9426,7 @@ pub fn tl.types.UpdateNewEphemeralMessage.read(mut r: tl.Reader) -> tl.types.Upd
     let r_message = tl.enums.EphemeralMessage.read(mut r)?
     tl.types.UpdateNewEphemeralMessage { message: r_message,  }
 }
+pub fn tl.types.UpdateNewEphemeralMessage.id() -> u32 { 0x20BCBBA1 }
 /// `updateDeleteEphemeralMessages`
 pub struct tl.types.UpdateDeleteEphemeralMessages {
     pub peer: tl.enums.Peer
@@ -9194,6 +9442,7 @@ pub fn tl.types.UpdateDeleteEphemeralMessages.read(mut r: tl.Reader) -> tl.types
     let r_ids = r.i32_vec()?
     tl.types.UpdateDeleteEphemeralMessages { peer: r_peer, ids: r_ids,  }
 }
+pub fn tl.types.UpdateDeleteEphemeralMessages.id() -> u32 { 0x56DBFCF8 }
 /// `updateEditEphemeralMessage`
 pub struct tl.types.UpdateEditEphemeralMessage {
     pub message: tl.enums.EphemeralMessage
@@ -9206,6 +9455,7 @@ pub fn tl.types.UpdateEditEphemeralMessage.read(mut r: tl.Reader) -> tl.types.Up
     let r_message = tl.enums.EphemeralMessage.read(mut r)?
     tl.types.UpdateEditEphemeralMessage { message: r_message,  }
 }
+pub fn tl.types.UpdateEditEphemeralMessage.id() -> u32 { 0x4BBB8F01 }
 /// `updateEphemeralBotCallbackQuery`
 pub struct tl.types.UpdateEphemeralBotCallbackQuery {
     pub query_id: i64
@@ -9241,6 +9491,7 @@ pub fn tl.types.UpdateEphemeralBotCallbackQuery.read(mut r: tl.Reader) -> tl.typ
     let r_message = tl.enums.EphemeralMessage.read(mut r)?
     tl.types.UpdateEphemeralBotCallbackQuery { query_id: r_query_id, user_id: r_user_id, peer: r_peer, msg_id: r_msg_id, data: r_data, chat_instance: r_chat_instance, message: r_message,  }
 }
+pub fn tl.types.UpdateEphemeralBotCallbackQuery.id() -> u32 { 0x7C1079D6 }
 /// `updateBotStarsSubscription`
 pub struct tl.types.UpdateBotStarsSubscription {
     pub canceled: bool = false
@@ -9271,6 +9522,7 @@ pub fn tl.types.UpdateBotStarsSubscription.read(mut r: tl.Reader) -> tl.types.Up
     let r_qts = r.i32()?
     tl.types.UpdateBotStarsSubscription { canceled: r_canceled, payment_failed: r_payment_failed, restored: r_restored, user_id: r_user_id, payload: r_payload, qts: r_qts,  }
 }
+pub fn tl.types.UpdateBotStarsSubscription.id() -> u32 { 0x6C0D8E23 }
 /// `updateWalletState`
 pub struct tl.types.UpdateWalletState {
     pub state: tl.enums.WalletState
@@ -9283,6 +9535,7 @@ pub fn tl.types.UpdateWalletState.read(mut r: tl.Reader) -> tl.types.UpdateWalle
     let r_state = tl.enums.WalletState.read(mut r)?
     tl.types.UpdateWalletState { state: r_state,  }
 }
+pub fn tl.types.UpdateWalletState.id() -> u32 { 0x6AC3F2AA }
 /// `updateSentWalletTransaction`
 pub struct tl.types.UpdateSentWalletTransaction {
     pub gasless: bool = false
@@ -9305,6 +9558,7 @@ pub fn tl.types.UpdateSentWalletTransaction.read(mut r: tl.Reader) -> tl.types.U
     let r_transaction: Option<tl.enums.WalletTransaction> = if r_flags & (1 << 1) != 0 { .Some(tl.enums.WalletTransaction.read(mut r)?) } else { .None }
     tl.types.UpdateSentWalletTransaction { gasless: r_gasless, msg_hash: r_msg_hash, transaction: r_transaction,  }
 }
+pub fn tl.types.UpdateSentWalletTransaction.id() -> u32 { 0xB1434D4A }
 /// `updateWalletGaslessInfo`
 pub struct tl.types.UpdateWalletGaslessInfo {
     pub available: bool = false
@@ -9332,6 +9586,7 @@ pub fn tl.types.UpdateWalletGaslessInfo.read(mut r: tl.Reader) -> tl.types.Updat
     let r_relayer_address = r.str()?
     tl.types.UpdateWalletGaslessInfo { available: r_available, left: r_left, reset_at: r_reset_at, min_amount: r_min_amount, relayer_address: r_relayer_address,  }
 }
+pub fn tl.types.UpdateWalletGaslessInfo.id() -> u32 { 0xA8AE1CAC }
 /// `updateWalletTonConnectSession`
 pub struct tl.types.UpdateWalletTonConnectSession {
     pub session: tl.enums.TonConnectSession
@@ -9344,6 +9599,7 @@ pub fn tl.types.UpdateWalletTonConnectSession.read(mut r: tl.Reader) -> tl.types
     let r_session = tl.enums.TonConnectSession.read(mut r)?
     tl.types.UpdateWalletTonConnectSession { session: r_session,  }
 }
+pub fn tl.types.UpdateWalletTonConnectSession.id() -> u32 { 0x50A38E0E }
 /// `updateWalletTonConnectPendingDisconnect`
 pub struct tl.types.UpdateWalletTonConnectPendingDisconnect {
     pub session_ids: Vec<i64>
@@ -9356,6 +9612,7 @@ pub fn tl.types.UpdateWalletTonConnectPendingDisconnect.read(mut r: tl.Reader) -
     let r_session_ids = r.i64_vec()?
     tl.types.UpdateWalletTonConnectPendingDisconnect { session_ids: r_session_ids,  }
 }
+pub fn tl.types.UpdateWalletTonConnectPendingDisconnect.id() -> u32 { 0xD1EE8199 }
 /// `updateEditForumTopic`
 pub struct tl.types.UpdateEditForumTopic {
     pub peer: tl.enums.Peer
@@ -9390,6 +9647,7 @@ pub fn tl.types.UpdateEditForumTopic.read(mut r: tl.Reader) -> tl.types.UpdateEd
     let r_hidden: Option<bool> = if r_flags & (1 << 3) != 0 { .Some(r.bool()?) } else { .None }
     tl.types.UpdateEditForumTopic { peer: r_peer, topic_id: r_topic_id, title: r_title, icon_emoji_id: r_icon_emoji_id, closed: r_closed, hidden: r_hidden,  }
 }
+pub fn tl.types.UpdateEditForumTopic.id() -> u32 { 0x2366665C }
 /// `updateBotWidgetQuery`
 pub struct tl.types.UpdateBotWidgetQuery {
     pub query_id: i64
@@ -9434,6 +9692,7 @@ pub fn tl.types.UpdateBotWidgetQuery.read(mut r: tl.Reader) -> tl.types.UpdateBo
     let r_wallet_card: Option<tl.enums.wallet.Card> = if r_flags & (1 << 1) != 0 { .Some(tl.enums.wallet.Card.read(mut r)?) } else { .None }
     tl.types.UpdateBotWidgetQuery { query_id: r_query_id, query_type: r_query_type, user_id: r_user_id, peer: r_peer, msg_id: r_msg_id, chat_instance: r_chat_instance, chat_type: r_chat_type, data: r_data, widget_id: r_widget_id, wallet_card: r_wallet_card,  }
 }
+pub fn tl.types.UpdateBotWidgetQuery.id() -> u32 { 0xB373FE68 }
 /// `updateInlineBotWidgetQuery`
 pub struct tl.types.UpdateInlineBotWidgetQuery {
     pub query_id: i64
@@ -9475,6 +9734,7 @@ pub fn tl.types.UpdateInlineBotWidgetQuery.read(mut r: tl.Reader) -> tl.types.Up
     let r_wallet_card: Option<tl.enums.wallet.Card> = if r_flags & (1 << 1) != 0 { .Some(tl.enums.wallet.Card.read(mut r)?) } else { .None }
     tl.types.UpdateInlineBotWidgetQuery { query_id: r_query_id, query_type: r_query_type, user_id: r_user_id, inline_message_id: r_inline_message_id, chat_instance: r_chat_instance, chat_type: r_chat_type, data: r_data, widget_id: r_widget_id, wallet_card: r_wallet_card,  }
 }
+pub fn tl.types.UpdateInlineBotWidgetQuery.id() -> u32 { 0xA5F07E08 }
 /// `updateBotWidgetCopyQuery`
 pub struct tl.types.UpdateBotWidgetCopyQuery {
     pub query_id: i64
@@ -9506,6 +9766,7 @@ pub fn tl.types.UpdateBotWidgetCopyQuery.read(mut r: tl.Reader) -> tl.types.Upda
     let r_wallet_card: Option<tl.enums.wallet.Card> = if r_flags & (1 << 1) != 0 { .Some(tl.enums.wallet.Card.read(mut r)?) } else { .None }
     tl.types.UpdateBotWidgetCopyQuery { query_id: r_query_id, query_type: r_query_type, user_id: r_user_id, data: r_data, widget_id: r_widget_id, wallet_card: r_wallet_card,  }
 }
+pub fn tl.types.UpdateBotWidgetCopyQuery.id() -> u32 { 0xFA89BEF7 }
 /// `updateMessageWidgetData`
 pub struct tl.types.UpdateMessageWidgetData {
     pub peer: tl.enums.Peer
@@ -9542,6 +9803,7 @@ pub fn tl.types.UpdateMessageWidgetData.read(mut r: tl.Reader) -> tl.types.Updat
     let r_pts_count = r.i32()?
     tl.types.UpdateMessageWidgetData { peer: r_peer, msg_id: r_msg_id, public_data: r_public_data, public_data_hash: r_public_data_hash, chat_data: r_chat_data, pts: r_pts, pts_count: r_pts_count,  }
 }
+pub fn tl.types.UpdateMessageWidgetData.id() -> u32 { 0xBBB078DD }
 /// `updateTranscribedAudioFile`
 pub struct tl.types.UpdateTranscribedAudioFile {
     pub pending: bool = false
@@ -9563,6 +9825,7 @@ pub fn tl.types.UpdateTranscribedAudioFile.read(mut r: tl.Reader) -> tl.types.Up
     let r_text = r.str()?
     tl.types.UpdateTranscribedAudioFile { pending: r_pending, transcription_id: r_transcription_id, text: r_text,  }
 }
+pub fn tl.types.UpdateTranscribedAudioFile.id() -> u32 { 0x734C2E7B }
 /// `updateBotProfileWidgetQuery`
 pub struct tl.types.UpdateBotProfileWidgetQuery {
     pub query_id: i64
@@ -9591,6 +9854,7 @@ pub fn tl.types.UpdateBotProfileWidgetQuery.read(mut r: tl.Reader) -> tl.types.U
     let r_wallet_card: Option<tl.enums.wallet.Card> = if r_flags & (1 << 0) != 0 { .Some(tl.enums.wallet.Card.read(mut r)?) } else { .None }
     tl.types.UpdateBotProfileWidgetQuery { query_id: r_query_id, query_type: r_query_type, user_id: r_user_id, data: r_data, wallet_card: r_wallet_card,  }
 }
+pub fn tl.types.UpdateBotProfileWidgetQuery.id() -> u32 { 0xA9E0F526 }
 /// `updateBotProfileWidgetData`
 pub struct tl.types.UpdateBotProfileWidgetData {
     pub bot_id: i64
@@ -9606,6 +9870,7 @@ pub fn tl.types.UpdateBotProfileWidgetData.read(mut r: tl.Reader) -> tl.types.Up
     let r_chat_data = r.str()?
     tl.types.UpdateBotProfileWidgetData { bot_id: r_bot_id, chat_data: r_chat_data,  }
 }
+pub fn tl.types.UpdateBotProfileWidgetData.id() -> u32 { 0xE8C61AA8 }
 /// `updateBotProfileWidget`
 pub struct tl.types.UpdateBotProfileWidget {
     pub bot_id: i64
@@ -9625,6 +9890,7 @@ pub fn tl.types.UpdateBotProfileWidget.read(mut r: tl.Reader) -> tl.types.Update
     let r_widget: Option<tl.enums.BotProfileWidget> = if r_flags & (1 << 0) != 0 { .Some(tl.enums.BotProfileWidget.read(mut r)?) } else { .None }
     tl.types.UpdateBotProfileWidget { bot_id: r_bot_id, widget: r_widget,  }
 }
+pub fn tl.types.UpdateBotProfileWidget.id() -> u32 { 0x8ECBFBED }
 /// `updateReadFeed`
 pub struct tl.types.UpdateReadFeed {
     pub filter_id: i32
@@ -9651,6 +9917,7 @@ pub fn tl.types.UpdateReadFeed.read(mut r: tl.Reader) -> tl.types.UpdateReadFeed
     let r_unread_muted_count: Option<i32> = if r_flags & (1 << 0) != 0 { .Some(r.i32()?) } else { .None }
     tl.types.UpdateReadFeed { filter_id: r_filter_id, max_position: r_max_position, unread_count: r_unread_count, unread_muted_count: r_unread_muted_count,  }
 }
+pub fn tl.types.UpdateReadFeed.id() -> u32 { 0x74585FB1 }
 /// `updateSimBindState`
 pub struct tl.types.UpdateSimBindState {
     pub state: tl.enums.account.SimBindState
@@ -9663,6 +9930,7 @@ pub fn tl.types.UpdateSimBindState.read(mut r: tl.Reader) -> tl.types.UpdateSimB
     let r_state = tl.enums.account.SimBindState.read(mut r)?
     tl.types.UpdateSimBindState { state: r_state,  }
 }
+pub fn tl.types.UpdateSimBindState.id() -> u32 { 0xC5ADBAC5 }
 /// `updateForYouSettings`
 pub struct tl.types.UpdateForYouSettings {
     pub settings: tl.enums.FeedSettings
@@ -9675,6 +9943,7 @@ pub fn tl.types.UpdateForYouSettings.read(mut r: tl.Reader) -> tl.types.UpdateFo
     let r_settings = tl.enums.FeedSettings.read(mut r)?
     tl.types.UpdateForYouSettings { settings: r_settings,  }
 }
+pub fn tl.types.UpdateForYouSettings.id() -> u32 { 0xB61725AE }
 /// `updates.state`
 pub struct tl.types.updates.State {
     pub pts: i32
@@ -9719,7 +9988,8 @@ pub struct tl.types.updates.Difference {
     pub topics: Option<Vec<tl.enums.ForumTopic>> = .None
     pub new_messages: Vec<tl.enums.Message>
     pub new_encrypted_messages: Vec<tl.enums.EncryptedMessage>
-    pub other_updates: Vec<tl.enums.Update>
+    /// Serialized `tl.enums.Update`.
+    pub other_updates: Vec<tl.Raw>
     pub chats: Vec<tl.enums.Chat>
     pub users: Vec<tl.enums.User>
     pub state: tl.enums.updates.State
@@ -9732,7 +10002,7 @@ pub fn tl.types.updates.Difference.write(x: tl.types.updates.Difference, mut out
     if x.topics is .Some(v) { tl.put_vec_len(mut out, v.len()); for e in v { e.write(mut out) } }
     tl.put_vec_len(mut out, x.new_messages.len()); for e in x.new_messages { e.write(mut out) }
     tl.put_vec_len(mut out, x.new_encrypted_messages.len()); for e in x.new_encrypted_messages { e.write(mut out) }
-    tl.put_vec_len(mut out, x.other_updates.len()); for e in x.other_updates { e.write(mut out) }
+    tl.put_vec_len(mut out, x.other_updates.len()); for e in x.other_updates { out.push_bytes(e.data) }
     tl.put_vec_len(mut out, x.chats.len()); for e in x.chats { e.write(mut out) }
     tl.put_vec_len(mut out, x.users.len()); for e in x.users { e.write(mut out) }
     x.state.write(mut out)
@@ -9742,7 +10012,7 @@ pub fn tl.types.updates.Difference.read(mut r: tl.Reader) -> tl.types.updates.Di
     let r_topics: Option<Vec<tl.enums.ForumTopic>> = if r_flags & (1 << 0) != 0 { .Some({ let v: Vec<tl.enums.ForumTopic> = []; for _ in 0..r.vec_len()? { v.push(tl.enums.ForumTopic.read(mut r)?) }; v }) } else { .None }
     let r_new_messages = { let v: Vec<tl.enums.Message> = []; for _ in 0..r.vec_len()? { v.push(tl.enums.Message.read(mut r)?) }; v }
     let r_new_encrypted_messages = { let v: Vec<tl.enums.EncryptedMessage> = []; for _ in 0..r.vec_len()? { v.push(tl.enums.EncryptedMessage.read(mut r)?) }; v }
-    let r_other_updates = { let v: Vec<tl.enums.Update> = []; for _ in 0..r.vec_len()? { v.push(tl.enums.Update.read(mut r)?) }; v }
+    let r_other_updates = { let v: Vec<tl.Raw> = []; for _ in 0..r.vec_len()? { v.push(tl.enums.Update.read_raw(mut r)?) }; v }
     let r_chats = { let v: Vec<tl.enums.Chat> = []; for _ in 0..r.vec_len()? { v.push(tl.enums.Chat.read(mut r)?) }; v }
     let r_users = { let v: Vec<tl.enums.User> = []; for _ in 0..r.vec_len()? { v.push(tl.enums.User.read(mut r)?) }; v }
     let r_state = tl.enums.updates.State.read(mut r)?
@@ -9753,7 +10023,8 @@ pub struct tl.types.updates.DifferenceSlice {
     pub topics: Option<Vec<tl.enums.ForumTopic>> = .None
     pub new_messages: Vec<tl.enums.Message>
     pub new_encrypted_messages: Vec<tl.enums.EncryptedMessage>
-    pub other_updates: Vec<tl.enums.Update>
+    /// Serialized `tl.enums.Update`.
+    pub other_updates: Vec<tl.Raw>
     pub chats: Vec<tl.enums.Chat>
     pub users: Vec<tl.enums.User>
     pub intermediate_state: tl.enums.updates.State
@@ -9766,7 +10037,7 @@ pub fn tl.types.updates.DifferenceSlice.write(x: tl.types.updates.DifferenceSlic
     if x.topics is .Some(v) { tl.put_vec_len(mut out, v.len()); for e in v { e.write(mut out) } }
     tl.put_vec_len(mut out, x.new_messages.len()); for e in x.new_messages { e.write(mut out) }
     tl.put_vec_len(mut out, x.new_encrypted_messages.len()); for e in x.new_encrypted_messages { e.write(mut out) }
-    tl.put_vec_len(mut out, x.other_updates.len()); for e in x.other_updates { e.write(mut out) }
+    tl.put_vec_len(mut out, x.other_updates.len()); for e in x.other_updates { out.push_bytes(e.data) }
     tl.put_vec_len(mut out, x.chats.len()); for e in x.chats { e.write(mut out) }
     tl.put_vec_len(mut out, x.users.len()); for e in x.users { e.write(mut out) }
     x.intermediate_state.write(mut out)
@@ -9776,7 +10047,7 @@ pub fn tl.types.updates.DifferenceSlice.read(mut r: tl.Reader) -> tl.types.updat
     let r_topics: Option<Vec<tl.enums.ForumTopic>> = if r_flags & (1 << 0) != 0 { .Some({ let v: Vec<tl.enums.ForumTopic> = []; for _ in 0..r.vec_len()? { v.push(tl.enums.ForumTopic.read(mut r)?) }; v }) } else { .None }
     let r_new_messages = { let v: Vec<tl.enums.Message> = []; for _ in 0..r.vec_len()? { v.push(tl.enums.Message.read(mut r)?) }; v }
     let r_new_encrypted_messages = { let v: Vec<tl.enums.EncryptedMessage> = []; for _ in 0..r.vec_len()? { v.push(tl.enums.EncryptedMessage.read(mut r)?) }; v }
-    let r_other_updates = { let v: Vec<tl.enums.Update> = []; for _ in 0..r.vec_len()? { v.push(tl.enums.Update.read(mut r)?) }; v }
+    let r_other_updates = { let v: Vec<tl.Raw> = []; for _ in 0..r.vec_len()? { v.push(tl.enums.Update.read_raw(mut r)?) }; v }
     let r_chats = { let v: Vec<tl.enums.Chat> = []; for _ in 0..r.vec_len()? { v.push(tl.enums.Chat.read(mut r)?) }; v }
     let r_users = { let v: Vec<tl.enums.User> = []; for _ in 0..r.vec_len()? { v.push(tl.enums.User.read(mut r)?) }; v }
     let r_intermediate_state = tl.enums.updates.State.read(mut r)?
@@ -9923,22 +10194,24 @@ pub fn tl.types.UpdateShortChatMessage.read(mut r: tl.Reader) -> tl.types.Update
 }
 /// `updateShort`
 pub struct tl.types.UpdateShort {
-    pub update: tl.enums.Update
+    /// Serialized `tl.enums.Update`.
+    pub update: tl.Raw
     pub date: i32
 }
 pub fn tl.types.UpdateShort.write(x: tl.types.UpdateShort, mut out: std.bytes.Bytes) {
     out.push_u32_le(0x78D4DEC1)
-    x.update.write(mut out)
+    out.push_bytes(x.update.data)
     tl.put_i32(mut out, x.date)
 }
 pub fn tl.types.UpdateShort.read(mut r: tl.Reader) -> tl.types.UpdateShort from {} fails { tl.Bad } {
-    let r_update = tl.enums.Update.read(mut r)?
+    let r_update = tl.enums.Update.read_raw(mut r)?
     let r_date = r.i32()?
     tl.types.UpdateShort { update: r_update, date: r_date,  }
 }
 /// `updatesCombined`
 pub struct tl.types.UpdatesCombined {
-    pub updates: Vec<tl.enums.Update>
+    /// Serialized `tl.enums.Update`.
+    pub updates: Vec<tl.Raw>
     pub users: Vec<tl.enums.User>
     pub chats: Vec<tl.enums.Chat>
     pub date: i32
@@ -9947,7 +10220,7 @@ pub struct tl.types.UpdatesCombined {
 }
 pub fn tl.types.UpdatesCombined.write(x: tl.types.UpdatesCombined, mut out: std.bytes.Bytes) {
     out.push_u32_le(0x725B04C3)
-    tl.put_vec_len(mut out, x.updates.len()); for e in x.updates { e.write(mut out) }
+    tl.put_vec_len(mut out, x.updates.len()); for e in x.updates { out.push_bytes(e.data) }
     tl.put_vec_len(mut out, x.users.len()); for e in x.users { e.write(mut out) }
     tl.put_vec_len(mut out, x.chats.len()); for e in x.chats { e.write(mut out) }
     tl.put_i32(mut out, x.date)
@@ -9955,7 +10228,7 @@ pub fn tl.types.UpdatesCombined.write(x: tl.types.UpdatesCombined, mut out: std.
     tl.put_i32(mut out, x.seq)
 }
 pub fn tl.types.UpdatesCombined.read(mut r: tl.Reader) -> tl.types.UpdatesCombined from {} fails { tl.Bad } {
-    let r_updates = { let v: Vec<tl.enums.Update> = []; for _ in 0..r.vec_len()? { v.push(tl.enums.Update.read(mut r)?) }; v }
+    let r_updates = { let v: Vec<tl.Raw> = []; for _ in 0..r.vec_len()? { v.push(tl.enums.Update.read_raw(mut r)?) }; v }
     let r_users = { let v: Vec<tl.enums.User> = []; for _ in 0..r.vec_len()? { v.push(tl.enums.User.read(mut r)?) }; v }
     let r_chats = { let v: Vec<tl.enums.Chat> = []; for _ in 0..r.vec_len()? { v.push(tl.enums.Chat.read(mut r)?) }; v }
     let r_date = r.i32()?
@@ -9965,7 +10238,8 @@ pub fn tl.types.UpdatesCombined.read(mut r: tl.Reader) -> tl.types.UpdatesCombin
 }
 /// `updates`
 pub struct tl.types.Updates {
-    pub updates: Vec<tl.enums.Update>
+    /// Serialized `tl.enums.Update`.
+    pub updates: Vec<tl.Raw>
     pub users: Vec<tl.enums.User>
     pub chats: Vec<tl.enums.Chat>
     pub date: i32
@@ -9973,14 +10247,14 @@ pub struct tl.types.Updates {
 }
 pub fn tl.types.Updates.write(x: tl.types.Updates, mut out: std.bytes.Bytes) {
     out.push_u32_le(0x74AE4240)
-    tl.put_vec_len(mut out, x.updates.len()); for e in x.updates { e.write(mut out) }
+    tl.put_vec_len(mut out, x.updates.len()); for e in x.updates { out.push_bytes(e.data) }
     tl.put_vec_len(mut out, x.users.len()); for e in x.users { e.write(mut out) }
     tl.put_vec_len(mut out, x.chats.len()); for e in x.chats { e.write(mut out) }
     tl.put_i32(mut out, x.date)
     tl.put_i32(mut out, x.seq)
 }
 pub fn tl.types.Updates.read(mut r: tl.Reader) -> tl.types.Updates from {} fails { tl.Bad } {
-    let r_updates = { let v: Vec<tl.enums.Update> = []; for _ in 0..r.vec_len()? { v.push(tl.enums.Update.read(mut r)?) }; v }
+    let r_updates = { let v: Vec<tl.Raw> = []; for _ in 0..r.vec_len()? { v.push(tl.enums.Update.read_raw(mut r)?) }; v }
     let r_users = { let v: Vec<tl.enums.User> = []; for _ in 0..r.vec_len()? { v.push(tl.enums.User.read(mut r)?) }; v }
     let r_chats = { let v: Vec<tl.enums.Chat> = []; for _ in 0..r.vec_len()? { v.push(tl.enums.Chat.read(mut r)?) }; v }
     let r_date = r.i32()?
@@ -11400,6 +11674,7 @@ pub fn tl.types.WebPageEmpty.read(mut r: tl.Reader) -> tl.types.WebPageEmpty fro
     let r_url: Option<str> = if r_flags & (1 << 0) != 0 { .Some(r.str()?) } else { .None }
     tl.types.WebPageEmpty { id: r_id, url: r_url,  }
 }
+pub fn tl.types.WebPageEmpty.id() -> u32 { 0x211A1788 }
 /// `webPagePending`
 pub struct tl.types.WebPagePending {
     pub id: i64
@@ -11422,6 +11697,7 @@ pub fn tl.types.WebPagePending.read(mut r: tl.Reader) -> tl.types.WebPagePending
     let r_date = r.i32()?
     tl.types.WebPagePending { id: r_id, url: r_url, date: r_date,  }
 }
+pub fn tl.types.WebPagePending.id() -> u32 { 0xB0D13E47 }
 /// `webPage`
 pub struct tl.types.WebPage {
     pub has_large_media: bool = false
@@ -11508,6 +11784,7 @@ pub fn tl.types.WebPage.read(mut r: tl.Reader) -> tl.types.WebPage from {} fails
     let r_attributes: Option<Vec<tl.enums.WebPageAttribute>> = if r_flags & (1 << 12) != 0 { .Some({ let v: Vec<tl.enums.WebPageAttribute> = []; for _ in 0..r.vec_len()? { v.push(tl.enums.WebPageAttribute.read(mut r)?) }; v }) } else { .None }
     tl.types.WebPage { has_large_media: r_has_large_media, video_cover_photo: r_video_cover_photo, id: r_id, url: r_url, display_url: r_display_url, hash: r_hash, type: r_type, site_name: r_site_name, title: r_title, description: r_description, photo: r_photo, embed_url: r_embed_url, embed_type: r_embed_type, embed_width: r_embed_width, embed_height: r_embed_height, duration: r_duration, author: r_author, document: r_document, cached_page: r_cached_page, attributes: r_attributes,  }
 }
+pub fn tl.types.WebPage.id() -> u32 { 0xE89C45B2 }
 /// `webPageNotModified`
 pub struct tl.types.WebPageNotModified {
     pub cached_page_views: Option<i32> = .None
@@ -11524,6 +11801,7 @@ pub fn tl.types.WebPageNotModified.read(mut r: tl.Reader) -> tl.types.WebPageNot
     let r_cached_page_views: Option<i32> = if r_flags & (1 << 0) != 0 { .Some(r.i32()?) } else { .None }
     tl.types.WebPageNotModified { cached_page_views: r_cached_page_views,  }
 }
+pub fn tl.types.WebPageNotModified.id() -> u32 { 0x7311CA11 }
 /// `authorization`
 pub struct tl.types.Authorization {
     pub current: bool = false
@@ -12799,7 +13077,8 @@ pub struct tl.types.updates.ChannelDifference {
     pub timeout: Option<i32> = .None
     pub topics: Option<Vec<tl.enums.ForumTopic>> = .None
     pub new_messages: Vec<tl.enums.Message>
-    pub other_updates: Vec<tl.enums.Update>
+    /// Serialized `tl.enums.Update`.
+    pub other_updates: Vec<tl.Raw>
     pub chats: Vec<tl.enums.Chat>
     pub users: Vec<tl.enums.User>
 }
@@ -12814,7 +13093,7 @@ pub fn tl.types.updates.ChannelDifference.write(x: tl.types.updates.ChannelDiffe
     if x.timeout is .Some(v) { tl.put_i32(mut out, v) }
     if x.topics is .Some(v) { tl.put_vec_len(mut out, v.len()); for e in v { e.write(mut out) } }
     tl.put_vec_len(mut out, x.new_messages.len()); for e in x.new_messages { e.write(mut out) }
-    tl.put_vec_len(mut out, x.other_updates.len()); for e in x.other_updates { e.write(mut out) }
+    tl.put_vec_len(mut out, x.other_updates.len()); for e in x.other_updates { out.push_bytes(e.data) }
     tl.put_vec_len(mut out, x.chats.len()); for e in x.chats { e.write(mut out) }
     tl.put_vec_len(mut out, x.users.len()); for e in x.users { e.write(mut out) }
 }
@@ -12825,7 +13104,7 @@ pub fn tl.types.updates.ChannelDifference.read(mut r: tl.Reader) -> tl.types.upd
     let r_timeout: Option<i32> = if r_flags & (1 << 1) != 0 { .Some(r.i32()?) } else { .None }
     let r_topics: Option<Vec<tl.enums.ForumTopic>> = if r_flags & (1 << 2) != 0 { .Some({ let v: Vec<tl.enums.ForumTopic> = []; for _ in 0..r.vec_len()? { v.push(tl.enums.ForumTopic.read(mut r)?) }; v }) } else { .None }
     let r_new_messages = { let v: Vec<tl.enums.Message> = []; for _ in 0..r.vec_len()? { v.push(tl.enums.Message.read(mut r)?) }; v }
-    let r_other_updates = { let v: Vec<tl.enums.Update> = []; for _ in 0..r.vec_len()? { v.push(tl.enums.Update.read(mut r)?) }; v }
+    let r_other_updates = { let v: Vec<tl.Raw> = []; for _ in 0..r.vec_len()? { v.push(tl.enums.Update.read_raw(mut r)?) }; v }
     let r_chats = { let v: Vec<tl.enums.Chat> = []; for _ in 0..r.vec_len()? { v.push(tl.enums.Chat.read(mut r)?) }; v }
     let r_users = { let v: Vec<tl.enums.User> = []; for _ in 0..r.vec_len()? { v.push(tl.enums.User.read(mut r)?) }; v }
     tl.types.updates.ChannelDifference { final: r_final, pts: r_pts, timeout: r_timeout, topics: r_topics, new_messages: r_new_messages, other_updates: r_other_updates, chats: r_chats, users: r_users,  }
@@ -15293,6 +15572,7 @@ pub fn tl.types.PageBlockTitle.read(mut r: tl.Reader) -> tl.types.PageBlockTitle
     let r_text = tl.enums.RichText.read(mut r)?
     tl.types.PageBlockTitle { text: r_text,  }
 }
+pub fn tl.types.PageBlockTitle.id() -> u32 { 0x70ABC3FD }
 /// `pageBlockSubtitle`
 pub struct tl.types.PageBlockSubtitle {
     pub text: tl.enums.RichText
@@ -15305,6 +15585,7 @@ pub fn tl.types.PageBlockSubtitle.read(mut r: tl.Reader) -> tl.types.PageBlockSu
     let r_text = tl.enums.RichText.read(mut r)?
     tl.types.PageBlockSubtitle { text: r_text,  }
 }
+pub fn tl.types.PageBlockSubtitle.id() -> u32 { 0x8FFA9A1F }
 /// `pageBlockAuthorDate`
 pub struct tl.types.PageBlockAuthorDate {
     pub author: tl.enums.RichText
@@ -15320,6 +15601,7 @@ pub fn tl.types.PageBlockAuthorDate.read(mut r: tl.Reader) -> tl.types.PageBlock
     let r_published_date = r.i32()?
     tl.types.PageBlockAuthorDate { author: r_author, published_date: r_published_date,  }
 }
+pub fn tl.types.PageBlockAuthorDate.id() -> u32 { 0xBAAFE5E0 }
 /// `pageBlockHeader`
 pub struct tl.types.PageBlockHeader {
     pub text: tl.enums.RichText
@@ -15332,6 +15614,7 @@ pub fn tl.types.PageBlockHeader.read(mut r: tl.Reader) -> tl.types.PageBlockHead
     let r_text = tl.enums.RichText.read(mut r)?
     tl.types.PageBlockHeader { text: r_text,  }
 }
+pub fn tl.types.PageBlockHeader.id() -> u32 { 0xBFD064EC }
 /// `pageBlockSubheader`
 pub struct tl.types.PageBlockSubheader {
     pub text: tl.enums.RichText
@@ -15344,6 +15627,7 @@ pub fn tl.types.PageBlockSubheader.read(mut r: tl.Reader) -> tl.types.PageBlockS
     let r_text = tl.enums.RichText.read(mut r)?
     tl.types.PageBlockSubheader { text: r_text,  }
 }
+pub fn tl.types.PageBlockSubheader.id() -> u32 { 0xF12BB6E1 }
 /// `pageBlockParagraph`
 pub struct tl.types.PageBlockParagraph {
     pub text: tl.enums.RichText
@@ -15356,6 +15640,7 @@ pub fn tl.types.PageBlockParagraph.read(mut r: tl.Reader) -> tl.types.PageBlockP
     let r_text = tl.enums.RichText.read(mut r)?
     tl.types.PageBlockParagraph { text: r_text,  }
 }
+pub fn tl.types.PageBlockParagraph.id() -> u32 { 0x467A0766 }
 /// `pageBlockPreformatted`
 pub struct tl.types.PageBlockPreformatted {
     pub text: tl.enums.RichText
@@ -15371,6 +15656,7 @@ pub fn tl.types.PageBlockPreformatted.read(mut r: tl.Reader) -> tl.types.PageBlo
     let r_language = r.str()?
     tl.types.PageBlockPreformatted { text: r_text, language: r_language,  }
 }
+pub fn tl.types.PageBlockPreformatted.id() -> u32 { 0xC070D93E }
 /// `pageBlockFooter`
 pub struct tl.types.PageBlockFooter {
     pub text: tl.enums.RichText
@@ -15383,6 +15669,7 @@ pub fn tl.types.PageBlockFooter.read(mut r: tl.Reader) -> tl.types.PageBlockFoot
     let r_text = tl.enums.RichText.read(mut r)?
     tl.types.PageBlockFooter { text: r_text,  }
 }
+pub fn tl.types.PageBlockFooter.id() -> u32 { 0x48870999 }
 /// `pageBlockAnchor`
 pub struct tl.types.PageBlockAnchor {
     pub name: str
@@ -15395,6 +15682,7 @@ pub fn tl.types.PageBlockAnchor.read(mut r: tl.Reader) -> tl.types.PageBlockAnch
     let r_name = r.str()?
     tl.types.PageBlockAnchor { name: r_name,  }
 }
+pub fn tl.types.PageBlockAnchor.id() -> u32 { 0xCE0D37B0 }
 /// `pageBlockList`
 pub struct tl.types.PageBlockList {
     pub items: Vec<tl.enums.PageListItem>
@@ -15407,6 +15695,7 @@ pub fn tl.types.PageBlockList.read(mut r: tl.Reader) -> tl.types.PageBlockList f
     let r_items = { let v: Vec<tl.enums.PageListItem> = []; for _ in 0..r.vec_len()? { v.push(tl.enums.PageListItem.read(mut r)?) }; v }
     tl.types.PageBlockList { items: r_items,  }
 }
+pub fn tl.types.PageBlockList.id() -> u32 { 0xE4E88011 }
 /// `pageBlockBlockquote`
 pub struct tl.types.PageBlockBlockquote {
     pub collapsed: bool = false
@@ -15428,6 +15717,7 @@ pub fn tl.types.PageBlockBlockquote.read(mut r: tl.Reader) -> tl.types.PageBlock
     let r_caption = tl.enums.RichText.read(mut r)?
     tl.types.PageBlockBlockquote { collapsed: r_collapsed, text: r_text, caption: r_caption,  }
 }
+pub fn tl.types.PageBlockBlockquote.id() -> u32 { 0x66D1670B }
 /// `pageBlockPullquote`
 pub struct tl.types.PageBlockPullquote {
     pub text: tl.enums.RichText
@@ -15443,6 +15733,7 @@ pub fn tl.types.PageBlockPullquote.read(mut r: tl.Reader) -> tl.types.PageBlockP
     let r_caption = tl.enums.RichText.read(mut r)?
     tl.types.PageBlockPullquote { text: r_text, caption: r_caption,  }
 }
+pub fn tl.types.PageBlockPullquote.id() -> u32 { 0x4F4456D3 }
 /// `pageBlockPhoto`
 pub struct tl.types.PageBlockPhoto {
     pub spoiler: bool = false
@@ -15472,6 +15763,7 @@ pub fn tl.types.PageBlockPhoto.read(mut r: tl.Reader) -> tl.types.PageBlockPhoto
     let r_webpage_id: Option<i64> = if r_flags & (1 << 0) != 0 { .Some(r.i64()?) } else { .None }
     tl.types.PageBlockPhoto { spoiler: r_spoiler, photo_id: r_photo_id, caption: r_caption, url: r_url, webpage_id: r_webpage_id,  }
 }
+pub fn tl.types.PageBlockPhoto.id() -> u32 { 0x1759C560 }
 /// `pageBlockVideo`
 pub struct tl.types.PageBlockVideo {
     pub autoplay: bool = false
@@ -15499,6 +15791,7 @@ pub fn tl.types.PageBlockVideo.read(mut r: tl.Reader) -> tl.types.PageBlockVideo
     let r_caption = tl.enums.PageCaption.read(mut r)?
     tl.types.PageBlockVideo { autoplay: r_autoplay, loop_: r_loop_, spoiler: r_spoiler, video_id: r_video_id, caption: r_caption,  }
 }
+pub fn tl.types.PageBlockVideo.id() -> u32 { 0x7C8FE7B6 }
 /// `pageBlockCover`
 pub struct tl.types.PageBlockCover {
     /// Serialized `tl.enums.PageBlock`.
@@ -15512,6 +15805,7 @@ pub fn tl.types.PageBlockCover.read(mut r: tl.Reader) -> tl.types.PageBlockCover
     let r_cover = tl.enums.PageBlock.read_raw(mut r)?
     tl.types.PageBlockCover { cover: r_cover,  }
 }
+pub fn tl.types.PageBlockCover.id() -> u32 { 0x39F23300 }
 /// `pageBlockEmbed`
 pub struct tl.types.PageBlockEmbed {
     pub full_width: bool = false
@@ -15553,6 +15847,7 @@ pub fn tl.types.PageBlockEmbed.read(mut r: tl.Reader) -> tl.types.PageBlockEmbed
     let r_caption = tl.enums.PageCaption.read(mut r)?
     tl.types.PageBlockEmbed { full_width: r_full_width, allow_scrolling: r_allow_scrolling, url: r_url, html: r_html, poster_photo_id: r_poster_photo_id, w: r_w, h: r_h, caption: r_caption,  }
 }
+pub fn tl.types.PageBlockEmbed.id() -> u32 { 0xA8718DC5 }
 /// `pageBlockEmbedPost`
 pub struct tl.types.PageBlockEmbedPost {
     pub url: str
@@ -15584,6 +15879,7 @@ pub fn tl.types.PageBlockEmbedPost.read(mut r: tl.Reader) -> tl.types.PageBlockE
     let r_caption = tl.enums.PageCaption.read(mut r)?
     tl.types.PageBlockEmbedPost { url: r_url, webpage_id: r_webpage_id, author_photo_id: r_author_photo_id, author: r_author, date: r_date, blocks: r_blocks, caption: r_caption,  }
 }
+pub fn tl.types.PageBlockEmbedPost.id() -> u32 { 0xF259A80B }
 /// `pageBlockCollage`
 pub struct tl.types.PageBlockCollage {
     /// Serialized `tl.enums.PageBlock`.
@@ -15600,6 +15896,7 @@ pub fn tl.types.PageBlockCollage.read(mut r: tl.Reader) -> tl.types.PageBlockCol
     let r_caption = tl.enums.PageCaption.read(mut r)?
     tl.types.PageBlockCollage { items: r_items, caption: r_caption,  }
 }
+pub fn tl.types.PageBlockCollage.id() -> u32 { 0x65A0FA4D }
 /// `pageBlockSlideshow`
 pub struct tl.types.PageBlockSlideshow {
     /// Serialized `tl.enums.PageBlock`.
@@ -15616,6 +15913,7 @@ pub fn tl.types.PageBlockSlideshow.read(mut r: tl.Reader) -> tl.types.PageBlockS
     let r_caption = tl.enums.PageCaption.read(mut r)?
     tl.types.PageBlockSlideshow { items: r_items, caption: r_caption,  }
 }
+pub fn tl.types.PageBlockSlideshow.id() -> u32 { 0x031F9590 }
 /// `pageBlockChannel`
 pub struct tl.types.PageBlockChannel {
     pub channel: tl.enums.Chat
@@ -15628,6 +15926,7 @@ pub fn tl.types.PageBlockChannel.read(mut r: tl.Reader) -> tl.types.PageBlockCha
     let r_channel = tl.enums.Chat.read(mut r)?
     tl.types.PageBlockChannel { channel: r_channel,  }
 }
+pub fn tl.types.PageBlockChannel.id() -> u32 { 0xEF1751B5 }
 /// `pageBlockAudio`
 pub struct tl.types.PageBlockAudio {
     pub audio_id: i64
@@ -15643,6 +15942,7 @@ pub fn tl.types.PageBlockAudio.read(mut r: tl.Reader) -> tl.types.PageBlockAudio
     let r_caption = tl.enums.PageCaption.read(mut r)?
     tl.types.PageBlockAudio { audio_id: r_audio_id, caption: r_caption,  }
 }
+pub fn tl.types.PageBlockAudio.id() -> u32 { 0x804361EA }
 /// `pageBlockKicker`
 pub struct tl.types.PageBlockKicker {
     pub text: tl.enums.RichText
@@ -15655,6 +15955,7 @@ pub fn tl.types.PageBlockKicker.read(mut r: tl.Reader) -> tl.types.PageBlockKick
     let r_text = tl.enums.RichText.read(mut r)?
     tl.types.PageBlockKicker { text: r_text,  }
 }
+pub fn tl.types.PageBlockKicker.id() -> u32 { 0x1E148390 }
 /// `pageBlockTable`
 pub struct tl.types.PageBlockTable {
     pub bordered: bool = false
@@ -15682,6 +15983,7 @@ pub fn tl.types.PageBlockTable.read(mut r: tl.Reader) -> tl.types.PageBlockTable
     let r_rows = { let v: Vec<tl.enums.PageTableRow> = []; for _ in 0..r.vec_len()? { v.push(tl.enums.PageTableRow.read(mut r)?) }; v }
     tl.types.PageBlockTable { bordered: r_bordered, striped: r_striped, compact: r_compact, title: r_title, rows: r_rows,  }
 }
+pub fn tl.types.PageBlockTable.id() -> u32 { 0xBF4DEA82 }
 /// `pageBlockOrderedList`
 pub struct tl.types.PageBlockOrderedList {
     pub reversed: bool = false
@@ -15708,6 +16010,7 @@ pub fn tl.types.PageBlockOrderedList.read(mut r: tl.Reader) -> tl.types.PageBloc
     let r_type: Option<str> = if r_flags & (1 << 1) != 0 { .Some(r.str()?) } else { .None }
     tl.types.PageBlockOrderedList { reversed: r_reversed, items: r_items, start: r_start, type: r_type,  }
 }
+pub fn tl.types.PageBlockOrderedList.id() -> u32 { 0x1FD6F6C1 }
 /// `pageBlockDetails`
 pub struct tl.types.PageBlockDetails {
     pub open: bool = false
@@ -15730,6 +16033,7 @@ pub fn tl.types.PageBlockDetails.read(mut r: tl.Reader) -> tl.types.PageBlockDet
     let r_title = tl.enums.RichText.read(mut r)?
     tl.types.PageBlockDetails { open: r_open, blocks: r_blocks, title: r_title,  }
 }
+pub fn tl.types.PageBlockDetails.id() -> u32 { 0x76768BED }
 /// `pageBlockRelatedArticles`
 pub struct tl.types.PageBlockRelatedArticles {
     pub title: tl.enums.RichText
@@ -15745,6 +16049,7 @@ pub fn tl.types.PageBlockRelatedArticles.read(mut r: tl.Reader) -> tl.types.Page
     let r_articles = { let v: Vec<tl.enums.PageRelatedArticle> = []; for _ in 0..r.vec_len()? { v.push(tl.enums.PageRelatedArticle.read(mut r)?) }; v }
     tl.types.PageBlockRelatedArticles { title: r_title, articles: r_articles,  }
 }
+pub fn tl.types.PageBlockRelatedArticles.id() -> u32 { 0x16115A96 }
 /// `pageBlockMap`
 pub struct tl.types.PageBlockMap {
     pub geo: tl.enums.GeoPoint
@@ -15769,6 +16074,7 @@ pub fn tl.types.PageBlockMap.read(mut r: tl.Reader) -> tl.types.PageBlockMap fro
     let r_caption = tl.enums.PageCaption.read(mut r)?
     tl.types.PageBlockMap { geo: r_geo, zoom: r_zoom, w: r_w, h: r_h, caption: r_caption,  }
 }
+pub fn tl.types.PageBlockMap.id() -> u32 { 0xA44F3EF6 }
 /// `pageBlockHeading1`
 pub struct tl.types.PageBlockHeading1 {
     pub text: tl.enums.RichText
@@ -15781,6 +16087,7 @@ pub fn tl.types.PageBlockHeading1.read(mut r: tl.Reader) -> tl.types.PageBlockHe
     let r_text = tl.enums.RichText.read(mut r)?
     tl.types.PageBlockHeading1 { text: r_text,  }
 }
+pub fn tl.types.PageBlockHeading1.id() -> u32 { 0xBAFF072F }
 /// `pageBlockHeading2`
 pub struct tl.types.PageBlockHeading2 {
     pub text: tl.enums.RichText
@@ -15793,6 +16100,7 @@ pub fn tl.types.PageBlockHeading2.read(mut r: tl.Reader) -> tl.types.PageBlockHe
     let r_text = tl.enums.RichText.read(mut r)?
     tl.types.PageBlockHeading2 { text: r_text,  }
 }
+pub fn tl.types.PageBlockHeading2.id() -> u32 { 0x096B2AEC }
 /// `pageBlockHeading3`
 pub struct tl.types.PageBlockHeading3 {
     pub text: tl.enums.RichText
@@ -15805,6 +16113,7 @@ pub fn tl.types.PageBlockHeading3.read(mut r: tl.Reader) -> tl.types.PageBlockHe
     let r_text = tl.enums.RichText.read(mut r)?
     tl.types.PageBlockHeading3 { text: r_text,  }
 }
+pub fn tl.types.PageBlockHeading3.id() -> u32 { 0x67E731AD }
 /// `pageBlockHeading4`
 pub struct tl.types.PageBlockHeading4 {
     pub text: tl.enums.RichText
@@ -15817,6 +16126,7 @@ pub fn tl.types.PageBlockHeading4.read(mut r: tl.Reader) -> tl.types.PageBlockHe
     let r_text = tl.enums.RichText.read(mut r)?
     tl.types.PageBlockHeading4 { text: r_text,  }
 }
+pub fn tl.types.PageBlockHeading4.id() -> u32 { 0xB532772B }
 /// `pageBlockHeading5`
 pub struct tl.types.PageBlockHeading5 {
     pub text: tl.enums.RichText
@@ -15829,6 +16139,7 @@ pub fn tl.types.PageBlockHeading5.read(mut r: tl.Reader) -> tl.types.PageBlockHe
     let r_text = tl.enums.RichText.read(mut r)?
     tl.types.PageBlockHeading5 { text: r_text,  }
 }
+pub fn tl.types.PageBlockHeading5.id() -> u32 { 0xDBBE6C6A }
 /// `pageBlockHeading6`
 pub struct tl.types.PageBlockHeading6 {
     pub text: tl.enums.RichText
@@ -15841,6 +16152,7 @@ pub fn tl.types.PageBlockHeading6.read(mut r: tl.Reader) -> tl.types.PageBlockHe
     let r_text = tl.enums.RichText.read(mut r)?
     tl.types.PageBlockHeading6 { text: r_text,  }
 }
+pub fn tl.types.PageBlockHeading6.id() -> u32 { 0x682A41A9 }
 /// `pageBlockMath`
 pub struct tl.types.PageBlockMath {
     pub source: str
@@ -15853,6 +16165,7 @@ pub fn tl.types.PageBlockMath.read(mut r: tl.Reader) -> tl.types.PageBlockMath f
     let r_source = r.str()?
     tl.types.PageBlockMath { source: r_source,  }
 }
+pub fn tl.types.PageBlockMath.id() -> u32 { 0x59080C20 }
 /// `pageBlockThinking`
 pub struct tl.types.PageBlockThinking {
     pub text: tl.enums.RichText
@@ -15865,6 +16178,7 @@ pub fn tl.types.PageBlockThinking.read(mut r: tl.Reader) -> tl.types.PageBlockTh
     let r_text = tl.enums.RichText.read(mut r)?
     tl.types.PageBlockThinking { text: r_text,  }
 }
+pub fn tl.types.PageBlockThinking.id() -> u32 { 0x3C29A3E2 }
 /// `inputPageBlockMap`
 pub struct tl.types.InputPageBlockMap {
     pub geo: tl.enums.InputGeoPoint
@@ -15889,6 +16203,7 @@ pub fn tl.types.InputPageBlockMap.read(mut r: tl.Reader) -> tl.types.InputPageBl
     let r_caption = tl.enums.PageCaption.read(mut r)?
     tl.types.InputPageBlockMap { geo: r_geo, zoom: r_zoom, w: r_w, h: r_h, caption: r_caption,  }
 }
+pub fn tl.types.InputPageBlockMap.id() -> u32 { 0x574B617F }
 /// `pageBlockBlockquoteBlocks`
 pub struct tl.types.PageBlockBlockquoteBlocks {
     pub collapsed: bool = false
@@ -15911,6 +16226,7 @@ pub fn tl.types.PageBlockBlockquoteBlocks.read(mut r: tl.Reader) -> tl.types.Pag
     let r_caption = tl.enums.RichText.read(mut r)?
     tl.types.PageBlockBlockquoteBlocks { collapsed: r_collapsed, blocks: r_blocks, caption: r_caption,  }
 }
+pub fn tl.types.PageBlockBlockquoteBlocks.id() -> u32 { 0x2613F896 }
 /// `pageBlockButtonRow`
 pub struct tl.types.PageBlockButtonRow {
     pub align_left: bool = false
@@ -15935,6 +16251,7 @@ pub fn tl.types.PageBlockButtonRow.read(mut r: tl.Reader) -> tl.types.PageBlockB
     let r_buttons = { let v: Vec<tl.enums.PageButton> = []; for _ in 0..r.vec_len()? { v.push(tl.enums.PageButton.read(mut r)?) }; v }
     tl.types.PageBlockButtonRow { align_left: r_align_left, align_center: r_align_center, align_right: r_align_right, buttons: r_buttons,  }
 }
+pub fn tl.types.PageBlockButtonRow.id() -> u32 { 0x6D640318 }
 /// `pageBlockDocument`
 pub struct tl.types.PageBlockDocument {
     pub document_id: i64
@@ -15950,6 +16267,7 @@ pub fn tl.types.PageBlockDocument.read(mut r: tl.Reader) -> tl.types.PageBlockDo
     let r_caption = tl.enums.PageCaption.read(mut r)?
     tl.types.PageBlockDocument { document_id: r_document_id, caption: r_caption,  }
 }
+pub fn tl.types.PageBlockDocument.id() -> u32 { 0x38FA3BA3 }
 /// `phoneCallDiscardReasonMigrateConferenceCall`
 pub struct tl.types.PhoneCallDiscardReasonMigrateConferenceCall {
     pub slug: str
@@ -19070,6 +19388,7 @@ pub fn tl.types.JsonBool.read(mut r: tl.Reader) -> tl.types.JsonBool from {} fai
     let r_value = r.bool()?
     tl.types.JsonBool { value: r_value,  }
 }
+pub fn tl.types.JsonBool.id() -> u32 { 0xC7345E6A }
 /// `jsonNumber`
 pub struct tl.types.JsonNumber {
     pub value: f64
@@ -19082,6 +19401,7 @@ pub fn tl.types.JsonNumber.read(mut r: tl.Reader) -> tl.types.JsonNumber from {}
     let r_value = r.f64()?
     tl.types.JsonNumber { value: r_value,  }
 }
+pub fn tl.types.JsonNumber.id() -> u32 { 0x2BE0DFA4 }
 /// `jsonString`
 pub struct tl.types.JsonString {
     pub value: str
@@ -19094,6 +19414,7 @@ pub fn tl.types.JsonString.read(mut r: tl.Reader) -> tl.types.JsonString from {}
     let r_value = r.str()?
     tl.types.JsonString { value: r_value,  }
 }
+pub fn tl.types.JsonString.id() -> u32 { 0xB71E767A }
 /// `jsonArray`
 pub struct tl.types.JsonArray {
     /// Serialized `tl.enums.JSONValue`.
@@ -19107,6 +19428,7 @@ pub fn tl.types.JsonArray.read(mut r: tl.Reader) -> tl.types.JsonArray from {} f
     let r_value = { let v: Vec<tl.Raw> = []; for _ in 0..r.vec_len()? { v.push(tl.enums.JSONValue.read_raw(mut r)?) }; v }
     tl.types.JsonArray { value: r_value,  }
 }
+pub fn tl.types.JsonArray.id() -> u32 { 0xF7444763 }
 /// `jsonObject`
 pub struct tl.types.JsonObject {
     pub value: Vec<tl.enums.JSONObjectValue>
@@ -19119,6 +19441,7 @@ pub fn tl.types.JsonObject.read(mut r: tl.Reader) -> tl.types.JsonObject from {}
     let r_value = { let v: Vec<tl.enums.JSONObjectValue> = []; for _ in 0..r.vec_len()? { v.push(tl.enums.JSONObjectValue.read(mut r)?) }; v }
     tl.types.JsonObject { value: r_value,  }
 }
+pub fn tl.types.JsonObject.id() -> u32 { 0x99C1D49D }
 /// `pageTableCell`
 pub struct tl.types.PageTableCell {
     pub header: bool = false
@@ -24725,6 +25048,7 @@ pub fn tl.types.StoryItemDeleted.read(mut r: tl.Reader) -> tl.types.StoryItemDel
     let r_id = r.i32()?
     tl.types.StoryItemDeleted { id: r_id,  }
 }
+pub fn tl.types.StoryItemDeleted.id() -> u32 { 0x51E6EE4F }
 /// `storyItemSkipped`
 pub struct tl.types.StoryItemSkipped {
     pub close_friends: bool = false
@@ -24752,6 +25076,7 @@ pub fn tl.types.StoryItemSkipped.read(mut r: tl.Reader) -> tl.types.StoryItemSki
     let r_expire_date = r.i32()?
     tl.types.StoryItemSkipped { close_friends: r_close_friends, live: r_live, id: r_id, date: r_date, expire_date: r_expire_date,  }
 }
+pub fn tl.types.StoryItemSkipped.id() -> u32 { 0xFFADC913 }
 /// `storyItem`
 pub struct tl.types.StoryItem {
     pub pinned: bool = false
@@ -24844,6 +25169,7 @@ pub fn tl.types.StoryItem.read(mut r: tl.Reader) -> tl.types.StoryItem from {} f
     let r_music: Option<tl.enums.Document> = if r_flags & (1 << 20) != 0 { .Some(tl.enums.Document.read(mut r)?) } else { .None }
     tl.types.StoryItem { pinned: r_pinned, public: r_public, close_friends: r_close_friends, min: r_min, noforwards: r_noforwards, edited: r_edited, contacts: r_contacts, selected_contacts: r_selected_contacts, out: r_out, id: r_id, date: r_date, from_id: r_from_id, fwd_from: r_fwd_from, expire_date: r_expire_date, caption: r_caption, entities: r_entities, media: r_media, media_areas: r_media_areas, privacy: r_privacy, views: r_views, sent_reaction: r_sent_reaction, albums: r_albums, music: r_music,  }
 }
+pub fn tl.types.StoryItem.id() -> u32 { 0x16A4B93C }
 /// `stories.allStoriesNotModified`
 pub struct tl.types.stories.AllStoriesNotModified {
     pub state: str
@@ -28135,6 +28461,7 @@ pub fn tl.types.StarGift.read(mut r: tl.Reader) -> tl.types.StarGift from {} fai
     let r_background: Option<tl.enums.StarGiftBackground> = if r_flags & (1 << 13) != 0 { .Some(tl.enums.StarGiftBackground.read(mut r)?) } else { .None }
     tl.types.StarGift { limited: r_limited, sold_out: r_sold_out, birthday: r_birthday, require_premium: r_require_premium, limited_per_user: r_limited_per_user, peer_color_available: r_peer_color_available, auction: r_auction, new: r_new, id: r_id, sticker: r_sticker, stars: r_stars, availability_remains: r_availability_remains, availability_total: r_availability_total, availability_resale: r_availability_resale, convert_stars: r_convert_stars, first_sale_date: r_first_sale_date, last_sale_date: r_last_sale_date, upgrade_stars: r_upgrade_stars, resell_min_stars: r_resell_min_stars, title: r_title, released_by: r_released_by, per_user_total: r_per_user_total, per_user_remains: r_per_user_remains, locked_until_date: r_locked_until_date, auction_slug: r_auction_slug, gifts_per_round: r_gifts_per_round, auction_start_date: r_auction_start_date, upgrade_variants: r_upgrade_variants, background: r_background,  }
 }
+pub fn tl.types.StarGift.id() -> u32 { 0x313A9547 }
 /// `starGiftUnique`
 pub struct tl.types.StarGiftUnique {
     pub require_premium: bool = false
@@ -28259,6 +28586,7 @@ pub fn tl.types.StarGiftUnique.read(mut r: tl.Reader) -> tl.types.StarGiftUnique
     let r_craft_chance_permille: Option<i32> = if r_flags & (1 << 16) != 0 { .Some(r.i32()?) } else { .None }
     tl.types.StarGiftUnique { require_premium: r_require_premium, resale_ton_only: r_resale_ton_only, theme_available: r_theme_available, burned: r_burned, crafted: r_crafted, onchain_sale: r_onchain_sale, fixed_sale: r_fixed_sale, my_sale: r_my_sale, offer_min_amount: r_offer_min_amount, fee_bps: r_fee_bps, id: r_id, gift_id: r_gift_id, title: r_title, slug: r_slug, num: r_num, owner_id: r_owner_id, owner_name: r_owner_name, owner_address: r_owner_address, attributes: r_attributes, availability_issued: r_availability_issued, availability_total: r_availability_total, gift_address: r_gift_address, resell_amount: r_resell_amount, released_by: r_released_by, value_amount: r_value_amount, value_currency: r_value_currency, value_usd_amount: r_value_usd_amount, theme_peer: r_theme_peer, peer_color: r_peer_color, host_id: r_host_id, offer_min_stars: r_offer_min_stars, craft_chance_permille: r_craft_chance_permille,  }
 }
+pub fn tl.types.StarGiftUnique.id() -> u32 { 0x87214192 }
 /// `payments.starGifts`
 pub struct tl.types.payments.StarGifts {
     pub hash: i32

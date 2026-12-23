@@ -62,12 +62,20 @@ its type: `app.send_message(200i64, "hi")?`.
 ## The raw API
 
 Every method in the schema is a struct in `tl.fns` with a typed `send`. Constructors are in
-`tl.types`, and the enums that group them in `tl.enums`. Fields holding one of eight deeply nested
-types, such as `MessageMedia`, are stored as `tl.Raw`; decode them with
+`tl.types`, and the enums that group them in `tl.enums`. Fields holding one of nine large
+types, such as `MessageMedia` and `Update`, are stored as `tl.Raw`; decode them with
 `tl.enums.MessageMedia.from_raw(raw)`. The comment on `tl.Raw` explains why.
 
-`blood build hemogram.examples.ping.main -o ping && ./ping --test` checks the connection without
+`blood build hemogram.examples.ping.main -o ping --opt z && ./ping --test` checks the connection without
 an account.
+
+## Binary size
+
+Build with `--opt z` for the smallest binary: the echo bot is about 830 KB, against 1 MB by default.
+The cost is slower encryption, roughly 190 MB/s instead of 280. `--lto full` does not help.
+
+Decoders are linked only if used, so calling `tl.enums.Update.from_raw` or `MessageMedia.from_raw`
+adds the code for everything those can contain.
 
 ## Layout
 

@@ -52,7 +52,7 @@ test "an update becomes a message with its people filled in" {
     let raw = tl.types.Message { id: 3, peer_id: .User(tl.types.PeerUser { user_id: 5 }), date: 1, message: "/start  now " }
     let p = Peers.new()
     let events = p.events(.Updates(tl.types.Updates {
-        updates: [.NewMessage(tl.types.UpdateNewMessage { message: .Message(raw), pts: 1, pts_count: 1 })],
+        updates: [tl.enums.Update.NewMessage(tl.types.UpdateNewMessage { message: .Message(raw), pts: 1, pts_count: 1 }).to_raw()],
         users: [person(5, "Ana")], chats: [], date: 1, seq: 0,
     }))
     assert events.len() == 1

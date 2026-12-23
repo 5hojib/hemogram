@@ -158,24 +158,39 @@ pub fn Peers.events(mut p: Peers, u: tl.enums.Updates) -> Vec<Event> from {} {
     out
 }
 
-priv fn Peers.event(p: Peers, u: tl.enums.Update) -> Event from {} {
-    match u {
-        .NewMessage(x) => { if x.message is .Message(m) { return .Message(p.message(m)) } }
-        .NewChannelMessage(x) => { if x.message is .Message(m) { return .Message(p.message(m)) } }
-        .EditMessage(x) => { if x.message is .Message(m) { return .Edited(p.message(m)) } }
-        .EditChannelMessage(x) => { if x.message is .Message(m) { return .Edited(p.message(m)) } }
-        .DeleteMessages(x) => return .Deleted { chat: 0, ids: x.messages.clone() }
-        .DeleteChannelMessages(x) => return .Deleted { chat: -CHANNEL_MARK - x.channel_id, ids: x.messages.clone() }
-        .BotCallbackQuery(x) => {
-            return .Callback(Callback {
-                id: x.query_id,
-                from_user: p.user(x.user_id),
-                chat: p.chat(marked_id(x.peer)),
-                message_id: x.msg_id,
-                data: std.text.from_utf8_lossy(x.data ?? []),
-            })
-        }
-        _ => {}
+/// Decodes the kinds of update that have a friendly form, and passes the others on as they are.
+/// Matching ids instead of decoding a `tl.enums.Update` keeps some 150 decoders out of programs.
+priv fn Peers.event(p: Peers, u: tl.Raw) -> Event from {} {
+    let r = tl.Reader.new(u.data)
+    let known = try { p.friendly(u.id(), mut r)? } catch { tl.Bad { .. } => .None }
+    known ?? .Other(u.clone())
+}
+
+priv fn Peers.friendly(p: Peers, id: u32, mut r: tl.Reader) -> Option<Event> from {} fails { tl.Bad } {
+    let _ = r.u32()?
+    if id == tl.types.UpdateNewMessage.id() {
+        if tl.types.UpdateNewMessage.read(mut r)?.message is .Message(m) { return .Some(.Message(p.message(m))) }
+    } else if id == tl.types.UpdateNewChannelMessage.id() {
+        if tl.types.UpdateNewChannelMessage.read(mut r)?.message is .Message(m) { return .Some(.Message(p.message(m))) }
+    } else if id == tl.types.UpdateEditMessage.id() {
+        if tl.types.UpdateEditMessage.read(mut r)?.message is .Message(m) { return .Some(.Edited(p.message(m))) }
+    } else if id == tl.types.UpdateEditChannelMessage.id() {
+        if tl.types.UpdateEditChannelMessage.read(mut r)?.message is .Message(m) { return .Some(.Edited(p.message(m))) }
+    } else if id == tl.types.UpdateDeleteMessages.id() {
+        let x = tl.types.UpdateDeleteMessages.read(mut r)?
+        return .Some(.Deleted { chat: 0, ids: x.messages.clone() })
+    } else if id == tl.types.UpdateDeleteChannelMessages.id() {
+        let x = tl.types.UpdateDeleteChannelMessages.read(mut r)?
+        return .Some(.Deleted { chat: -CHANNEL_MARK - x.channel_id, ids: x.messages.clone() })
+    } else if id == tl.types.UpdateBotCallbackQuery.id() {
+        let x = tl.types.UpdateBotCallbackQuery.read(mut r)?
+        return .Some(.Callback(Callback {
+            id: x.query_id,
+            from_user: p.user(x.user_id),
+            chat: p.chat(marked_id(x.peer)),
+            message_id: x.msg_id,
+            data: std.text.from_utf8_lossy(x.data ?? []),
+        }))
     }
-    .Other(u.clone())
+    .None
 }

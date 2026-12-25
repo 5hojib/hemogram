@@ -1,9 +1,10 @@
-/// Fetching and copying messages, and checking channel membership: the pieces a file-store
-/// bot needs on top of [[Client.send_message]].
+/// Fetching messages by id, copying a message to another chat, and checking channel
+/// membership, on top of [[Client.send_message]].
 ///
 /// Copying re-sends a message's media by reference (the document or photo id Telegram already
-/// handed us), so nothing is downloaded or uploaded. The catch is `file_reference` expiry:
-/// when Telegram refuses a stale reference, copying falls back to forwarding the message.
+/// handed us), so nothing is downloaded or uploaded. When Telegram rejects a stale
+/// `file_reference`, the source message is re-fetched once for a fresh reference and the raw
+/// copy is retried; it never falls back to forwarding.
 namespace hemogram
 
 /// Whether the message carries media the server described.
@@ -58,25 +59,43 @@ fn input_media_of(m: Message) -> Option<hemogram.tl.enums.InputMedia> {
     }
 }
 
-/// Re-sends `m` to `to` without the forwarded-from header: text (with its entities) as a
-/// message, a document or photo by reference, and anything else by forwarding. The copy is
-/// silent, like a forward by a bot usually is.
+fn send_media_raw(mut c: Client, peer: hemogram.tl.enums.InputPeer, move media: hemogram.tl.enums.InputMedia, text: str, entities: Option<Vec<hemogram.tl.enums.MessageEntity>>) -> std.Result<Message, Error> from {} needs { Network } fails { Error } {
+    let sent = try hemogram.tl.fns.messages.SendMedia {
+        peer: peer.clone(),
+        media,
+        message: text.clone(),
+        random_id: random_id()?,
+        entities: entities.clone(),
+        silent: true,
+    }.send(mut c)
+    match sent {
+        .Ok(answer) => .Ok(c.sent_message(answer, peer, text)?)
+        .Err(e) => .Err(e)
+    }
+}
+
+/// Re-sends `m` to `to` without the forwarded-from header: a document or photo by
+/// reference (caption and entities kept, sent silently), or text re-sent as a message.
+/// When Telegram rejects a stale file reference, the source message is re-fetched once
+/// to obtain a fresh reference and the raw copy is retried. This never forwards.
 pub fn Client.copy_message<T: ToChat>(mut c: Client, m: Message, to: T) -> Message from {} needs { Network } fails { Error } {
     let peer = c.resolve(to)?
     let media_opt = input_media_of(m)
     if media_opt is .Some(media) {
-        let sent = try hemogram.tl.fns.messages.SendMedia {
-            peer: peer.clone(),
-            media,
-            message: m.text.clone(),
-            random_id: random_id()?,
-            entities: m.raw.entities.clone(),
-            silent: true,
-        }.send(mut c)
-        match sent {
-            .Ok(answer) => return c.sent_message(answer, peer, m.text)?
+        let first = send_media_raw(mut c, peer.clone(), move media, m.text.clone(), m.raw.entities.clone())?
+        match first {
+            .Ok(msg) => return msg
             .Err(e) => {
                 if !e.is_rpc("FILE_REFERENCE_EXPIRED") && !e.is_rpc("MEDIA_EMPTY") { fail e.clone() }
+                let fresh = try { c.get_messages(m.chat.id, [m.id])? } catch { _ => { fail e.clone() } }
+                if fresh.is_empty() { fail e.clone() }
+                let src = fresh[0].clone()
+                let .Some(media2) = input_media_of(src) else { fail e.clone() }
+                let second = send_media_raw(mut c, peer, move media2, src.text.clone(), src.raw.entities.clone())?
+                match second {
+                    .Ok(msg) => return msg
+                    .Err(e2) => fail e2.clone()
+                }
             }
         }
     }
@@ -90,14 +109,7 @@ pub fn Client.copy_message<T: ToChat>(mut c: Client, m: Message, to: T) -> Messa
         }.send(mut c)?
         return c.sent_message(answer, peer, m.text)?
     }
-    let from_peer = c.resolve_id(m.chat.id)?
-    let answer = hemogram.tl.fns.messages.ForwardMessages {
-        from_peer,
-        id: [m.id],
-        random_id: [random_id()?],
-        to_peer: peer.clone(),
-    }.send(mut c)?
-    c.sent_message(answer, peer, m.text)?
+    fail Error.Config { what: "copy_message: media cannot be copied as a raw document or photo" }
 }
 
 fn Peers.messages(mut p: Peers, answer: hemogram.tl.enums.messages.Messages, ids: Vec<i32>) -> Vec<Message> {

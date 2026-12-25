@@ -99,7 +99,9 @@ pub fn Client.copy_message<T: ToChat>(mut c: Client, m: Message, to: T) -> Messa
             }
         }
     }
-    if !m.has_media() {
+    // No copyable document/photo media. Re-send as text when there is text (also covers
+    // messages whose only "media" is a web-page preview).
+    if !m.text.is_empty() || !m.has_media() {
         let answer = hemogram.tl.fns.messages.SendMessage {
             peer: peer.clone(),
             message: m.text.clone(),

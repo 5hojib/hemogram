@@ -59,13 +59,14 @@ fn input_media_of(m: Message) -> Option<hemogram.tl.enums.InputMedia> {
     }
 }
 
-fn send_media_raw(mut c: Client, peer: hemogram.tl.enums.InputPeer, move media: hemogram.tl.enums.InputMedia, text: str, entities: Option<Vec<hemogram.tl.enums.MessageEntity>>) -> std.Result<Message, Error> from {} needs { Network } fails { Error } {
+fn send_media_raw(mut c: Client, peer: hemogram.tl.enums.InputPeer, move media: hemogram.tl.enums.InputMedia, text: str, entities: Option<Vec<hemogram.tl.enums.MessageEntity>>, reply_markup: Option<hemogram.tl.enums.ReplyMarkup>) -> std.Result<Message, Error> from {} needs { Network } fails { Error } {
     let sent = try hemogram.tl.fns.messages.SendMedia {
         peer: peer.clone(),
         media,
         message: text.clone(),
         random_id: random_id()?,
         entities: entities.clone(),
+        reply_markup: reply_markup.clone(),
         silent: true,
     }.send(mut c)
     match sent {
@@ -82,7 +83,7 @@ pub fn Client.copy_message<T: ToChat>(mut c: Client, m: Message, to: T) -> Messa
     let peer = c.resolve(to)?
     let media_opt = input_media_of(m)
     if media_opt is .Some(media) {
-        let first = send_media_raw(mut c, peer.clone(), move media, m.text.clone(), m.raw.entities.clone())?
+        let first = send_media_raw(mut c, peer.clone(), move media, m.text.clone(), m.raw.entities.clone(), m.raw.reply_markup.clone())?
         match first {
             .Ok(msg) => return msg
             .Err(e) => {
@@ -91,7 +92,7 @@ pub fn Client.copy_message<T: ToChat>(mut c: Client, m: Message, to: T) -> Messa
                 if fresh.is_empty() { fail e.clone() }
                 let src = fresh[0].clone()
                 let .Some(media2) = input_media_of(src) else { fail e.clone() }
-                let second = send_media_raw(mut c, peer, move media2, src.text.clone(), src.raw.entities.clone())?
+                let second = send_media_raw(mut c, peer, move media2, src.text.clone(), src.raw.entities.clone(), src.raw.reply_markup.clone())?
                 match second {
                     .Ok(msg) => return msg
                     .Err(e2) => fail e2.clone()
@@ -107,6 +108,7 @@ pub fn Client.copy_message<T: ToChat>(mut c: Client, m: Message, to: T) -> Messa
             message: m.text.clone(),
             random_id: random_id()?,
             entities: m.raw.entities.clone(),
+            reply_markup: m.raw.reply_markup.clone(),
             silent: true,
         }.send(mut c)?
         return c.sent_message(answer, peer, m.text)?
